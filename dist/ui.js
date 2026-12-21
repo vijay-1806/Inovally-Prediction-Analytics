@@ -4,7 +4,24 @@ export const money = n => '$' + num(Math.round(n))
 export const compactMoney = n => Math.abs(n) >= 1e6 ? (n < 0 ? '-' : '') + '$' + (Math.abs(n) / 1e6).toFixed(2) + 'M' : money(n)
 export const pct = (n, digits=2) => (100*n).toFixed(digits) + '%'
 export const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-export const panel = (title, body, extra='') => `<section class="card ${extra}"><h3>${title}</h3>${body}</section>`
+const headingIcons = {
+  gavel:'<g transform="rotate(-45 12 12)"><rect x="4" y="3" width="12" height="7" rx="1"/><path d="M7 3v7M13 3v7M9 10v10a1 1 0 0 0 2 0V10"/></g><path d="M2 22h11M4 19h7v3"/>',
+  money:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h.01M17 12h.01"/><circle cx="12" cy="12" r="3"/>',
+  win:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  loss:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
+  percent:'<path d="m5 19 14-14"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  bars:'<path d="M3 3v18h18M7 17v-5m5 5V8m5 9V4"/>',
+  pie:'<path d="M11 3a9 9 0 1 0 10 10H11Z"/><path d="M14 2v8h8a8 8 0 0 0-8-8Z"/>',
+  trend:'<path d="M3 3v18h18M6 15l5-5 4 3 5-7M16 6h4v4"/>',
+  factors:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--surface)"/><circle cx="16" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="18" r="2" fill="var(--surface)"/>',
+  compare:'<rect x="3" y="4" width="8" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/><path d="M6 8h2m-2 4h2m8-4h2m-2 4h2"/>',
+  reasons:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  scatter:'<path d="M3 3v18h18"/><circle cx="7" cy="15" r="1.5"/><circle cx="11" cy="10" r="1.5"/><circle cx="15" cy="14" r="1.5"/><circle cx="19" cy="6" r="1.5"/>',
+  projects:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 5V3h6v2M8 10h8m-8 4h8m-8 4h5"/>'
+}
+export const headingLabel = (title, icon) => icon ? `<span class="heading-label"><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${headingIcons[icon]}</svg><span>${title}</span></span>` : title
+export const panel = (title, body, extra='', icon) => `<section class="card ${extra}"><h3>${headingLabel(title,icon)}</h3>${body}</section>`
 export const chartNote = text => `<p class="chart-explanation">${text}</p>`
 export const pair = (left,right) => `<div class="pair">${left}${right}</div>`
 export const track = (width, color='coral', delayMs=0) => {
@@ -18,12 +35,12 @@ const formatKpi = value => {
   const [primary, secondary] = text.split(' / ')
   return `<span class="kpi-split"><span>${primary}</span><span class="kpi-sep">/</span><span class="kpi-secondary">${secondary}</span></span>`
 }
-export const cards = items => `<div class="cards">${items.map(([name,value,sub,color='',explanation='']) =>
-  `<div class="card metric ${color}"><div class="label">${name}</div><strong>${formatKpi(value)}</strong><small>${sub}</small>${explanation?`<p class="metric-explanation">${explanation}</p>`:''}</div>`).join('')}</div>`
+export const cards = items => `<div class="cards">${items.map(([name,value,sub,color='',explanation='',icon]) =>
+  `<div class="card metric ${color}"><div class="label">${headingLabel(name,icon)}</div><strong>${formatKpi(value)}</strong><small>${sub}</small>${explanation?`<p class="metric-explanation">${explanation}</p>`:''}</div>`).join('')}</div>`
 export const table = (heads,rows,kind='') => `<div class="scroll ${kind}"><table>
   <thead><tr>${heads.map(head=>`<th scope="col">${head}</th>`).join('')}</tr></thead>
   <tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-export const actions = (why,next) => pair(panel('What the numbers show',why,'why'),panel('How to win more',next,'next'))
+export const actions = (why,next) => pair(panel('What the numbers show',why,'why','bars'),panel('How to win more',next,'next','target'))
 export const bars = (rows,max=Math.max(...rows.map(row=>row[1]))) => {
   return rows.map(([label,amount,detail],i)=>{
     const tip=esc(`<b>${label}</b><br>${money(amount)}${detail?' · '+detail:''}`)

@@ -880,7 +880,8 @@ const reasonCopy = [
 const positiveReasons = new Set([9,10,11,12,14,15])
 const tip = html => `data-tip="${esc(html)}"`
 const question = text => `<div class="alpha-question"><span>Business question</span><strong>${esc(text)}</strong></div>`
-const questionPanel = (text, title, body, extra = '') => panel(title, question(text) + body, extra)
+const questionIcons = { 'Top loss reasons':'pie', 'Top win drivers':'bars', 'Quote size vs. margin gap':'scatter', 'What the numbers show':'bars', 'How to win more':'target', 'Won vs. lost averages':'compare', 'Win rate across all deal sizes':'trend' }
+const questionPanel = (text, title, body, extra = '') => panel(title, question(text) + body, extra, questionIcons[title])
 const dollars = n => '$' + n.toLocaleString('en-US', {maximumFractionDigits: 2, minimumFractionDigits: n % 1 ? 2 : 0})
 
 function reasonItems(rows, won) {
@@ -1026,10 +1027,10 @@ function evidence(data, key, rows) {
     return values.length ? values.reduce((a,b)=>a+b,0)/values.length : null
   }
   return question('How are large bids performing?') + cards([
-    ['Projects', num(count), `${won} won · ${lost} lost`],
-    ['Win rate', pct(won / count, 1), 'Share of bids won', 'success'],
-    ['Lost value', compactMoney(amount), money(amount) + ' missed value', 'risk'],
-    ['Avg. winning bid', money(size[0]), money(size[1]) + ' avg. loss']
+    ['Projects', num(count), `${won} won · ${lost} lost`, '', 'Unique closed projects in the selected quote-size tier.', 'projects'],
+    ['Win rate', pct(won / count, 1), 'Share of bids won', 'success', `${won} won ÷ ${count} total bids × 100.`, 'percent'],
+    ['Lost value', compactMoney(amount), money(amount) + ' missed value', 'risk', 'Sum of final quoted amounts for lost projects in the selected tier.', 'loss'],
+    ['Avg. winning bid', money(size[0]), money(size[1]) + ' avg. loss', '', 'Won quoted dollars ÷ won projects. Average loss uses lost dollars ÷ lost projects.', 'gavel']
   ]) +
   pair(
     questionPanel('Why are large bids lost?','Top loss reasons', reasonList(selected,false,amount,`Largest grouped reason: <b>${esc(lossReasons[0][0])}</b> · ${money(lossReasons[0][2])}`)),

@@ -64,6 +64,8 @@ export function explainGroup(title, rows, portfolio, membership) {
     ${table(['Metric','Calculation','Result'], [
       ['Total bids', `${num(won.length)} won + ${num(lost.length)} lost`, num(count)],
       ['Win rate', `${num(won.length)} ÷ ${num(count)} × 100`, pct(rate)],
+      ['Lost rate', `${num(lost.length)} ÷ ${num(count)} × 100`, pct(lost.length/count)],
+      ['Win value', `Sum of final quoted amounts for ${num(won.length)} won bids`, money(wonValue)],
       ['Dollar win rate', wonValue+lostValue ? `${money(wonValue)} ÷ ${money(wonValue+lostValue)} × 100` : 'No quoted dollars', wonValue+lostValue ? pct(wonValue/(wonValue+lostValue)) : '—'],
       ['Average win', won.length ? `${money(wonValue)} ÷ ${num(won.length)}` : 'No won bids', average(wonValue, won.length)],
       ['Average loss', lost.length ? `${money(lostValue)} ÷ ${num(lost.length)}` : 'No lost bids', average(lostValue, lost.length)],
@@ -170,9 +172,10 @@ export function installWorkspace(data) {
 export function decoratePage(key,data){
   const host=$('#page-brief')
   const large=data.rows.filter(r=>r.amount>=50000),won=large.filter(r=>r.won),lost=large.filter(r=>!r.won)
-  const [n,rate,winValue,lossValue]=totals(data.rows),sizeRatio=(lossValue/(n-data.rows.filter(r=>r.won).length))/(winValue/data.rows.filter(r=>r.won).length)
+  const [n,rate,winValue,lossValue]=totals(data.rows),winCount=data.rows.filter(r=>r.won).length
+  const avgWon=winValue/winCount,avgLost=lossValue/(n-winCount),sizeRatio=avgLost/avgWon
   const briefs={
-    sigma:['PORTFOLIO ECONOMICS',`Lost bids average ${sizeRatio.toFixed(2)}× the size of wins.`,`Winning ${pct(rate,1)} of projects captures ${pct(winValue/(winValue+lossValue),1)} of quoted value.`,'Explore projects'],
+    sigma:['PORTFOLIO PERFORMANCE','Win/loss performance and bid conversion',`Average lost bids are ${money(avgLost)}, compared with ${money(avgWon)} for won bids. Lost bids average ${sizeRatio.toFixed(2)}× the size of wins, and winning ${pct(rate,1)} of projects captures ${pct(winValue/(winValue+lossValue),1)} of quoted value.`,'Explore projects'],
     alpha:['LARGE-BID PERFORMANCE',`${won.length} wins from ${large.length} bids of $50K+.`,`${lost.length} lost bids total ${money(lost.reduce((s,r)=>s+r.amount,0))} in missed revenue.`,'Filter large bids']
   }
   const [eyebrow,title,desc,action]=briefs[key]
