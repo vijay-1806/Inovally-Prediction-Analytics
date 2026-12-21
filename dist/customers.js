@@ -1,7 +1,6 @@
 import { $, esc, num, money, compactMoney, pct, panel, pair, cards, field, get, table, chartNote, headingLabel } from './ui.js'
 import { showExplanation, download } from './workspace.js'
 
-const serviceLevels = new Set(['Service description', 'Service description tags', 'Industry directory service classification'])
 const pageSize = 20
 const researchStatuses = {
   'Reviewed public source': ['Public source reviewed', 'Business details checked against a public source.', true],
@@ -193,8 +192,6 @@ export async function customers(data) {
       (!needle || [account.name,account.businessType,account.specialization,...account.tags].some(value=>String(value).toLowerCase().includes(needle))))
     filtered = matching()
     const summary = summarize(filtered)
-    const classified = summarize(filtered.filter(account=>account.group!=='Unverified / review'))
-    const detailed = summarize(filtered.filter(account=>serviceLevels.has(account.detailLevel)))
     const hasFilters = Boolean(query || group || tag || status)
     $('#customer-match').textContent = hasFilters ? `${num(summary.accounts)} matching customers · ${num(summary.bids)} matching bids` : ''
     $('#customer-directory-reset').hidden = !hasFilters
@@ -205,17 +202,11 @@ export async function customers(data) {
     const valueText = quoteTotal ? `${pct(ratio(summary.won,quoteTotal),1)} of quoted dollars won.` : summary.bids ? 'All matching quote totals are $0.' : ''
     $('#customer-performance-context').textContent = `${scopeText} ${outcomeText} ${valueText}`
     $('#customer-directory-scope').textContent = `${num(summary.accounts)} customer accounts · ${hasFilters ? selectedFilters.join(' · ') : 'All research statuses'} · Up to ${pageSize} per page`
-    const descriptions = filtered.filter(account=>account.detailLevel==='Service description').length
-    const websiteTags = filtered.filter(account=>account.detailLevel==='Service description tags').length
-    const directoryProfiles = filtered.filter(account=>account.detailLevel==='Industry directory service classification').length
     $('#customer-kpis').innerHTML = cards([
       ['Win value',outcomeValue(summary,true).value==='—'?'—':compactMoney(summary.won),`${num(summary.wins)} won bids${summary.zeroWins?` · ${num(summary.zeroWins)} recorded at $0`:''}`,'success',`Final quotes for won bids.${quoteTotal?` ${pct(ratio(summary.won,quoteTotal),1)} of quoted dollars.`:''}`,'win'],
       ['Lost value',outcomeValue(summary,false).value==='—'?'—':compactMoney(summary.lost),`${num(summary.bids-summary.wins)} lost bids${summary.zeroLosses?` · ${num(summary.zeroLosses)} recorded at $0`:''}`,'risk',`Final quotes for lost bids.${quoteTotal?` ${pct(ratio(summary.lost,quoteTotal),1)} of quoted dollars.`:''}`,'loss'],
       ['Win rate',summary.bids?pct(winRate(summary),1):'—',`${num(summary.wins)} won bids`,'success','Won bids ÷ total closed bids.','percent'],
       ['Loss rate',summary.bids?pct(lossRate(summary),1):'—',`${num(summary.bids-summary.wins)} lost bids`,'risk','Lost bids ÷ total closed bids.','percent']
-    ])+cards([
-      ['Classified accounts',num(classified.accounts),`${pct(ratio(classified.accounts,summary.accounts),1)} of selected customers`,'',`Business types from public sources. ${num(detailed.accounts)} detailed · ${num(classified.accounts-detailed.accounts)} broad. ${num(summary.accounts-classified.accounts)} await account or identity review.`,'factors'],
-      ['Service profiles',num(detailed.accounts),`${num(detailed.bids)} linked bids`,'',`${num(descriptions)} service descriptions · ${num(websiteTags)} auto-extracted profiles · ${num(directoryProfiles)} directory profiles.`,'target']
     ])
     const companyMax = Math.max(1,...filtered.map(account=>Math.max(account.won,account.lost)))
     $('#customer-company-comparison').innerHTML = `<h2>${headingLabel('Customer wins and losses','bars')}</h2>${chartNote('Top eight customers in each chart by positive quote totals. Bars share the same dollar scale. Select a customer to view its bids and loss reasons.')}`+pair(
