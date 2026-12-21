@@ -120,7 +120,7 @@ Sigma answers: **"Why are lost bids bigger?"** (source code: `dist/sigma.js`).
   - Customer volume `20+ bids`: **`48.05%`** win rate (1,638 bids) vs. `1–4 bids`: **`26.08%`** (602 bids).
 
 ### Step 3 — Two-Factor Comparison
-- Combines any two dimensions simultaneously with presets (*Business Line + Project Size*, *Price/Margin + Labor Cost*, *Customer Group + Phase*), search filter, and sortable table.
+- Combines any two dimensions simultaneously with presets, search filter, and sortable table. The presets are *Business Line + Project Size*, *Price/Margin + Quoted Labor Value*, and *Customer Group + Days to Decision* when the optional internal labor cost and project phase fields are unavailable. When those fields are supplied, the corresponding presets use them directly.
 - Default preset (`SF New Construction` × `T1 $100K+`): **`$20.36M`** in lost bids (152 bids, 16.4% win rate).
 - Optional fields (`cost`, `phase`, `pricing`) show a fallback button switching to `labor`, `days`, or `volume` when no supplemental CSV is loaded.
 

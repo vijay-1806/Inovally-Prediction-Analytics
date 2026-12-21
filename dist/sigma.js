@@ -12,11 +12,6 @@ const factors = [
   ['Customer & Group','volume','customer','repeat','pricing','history','typical'],
   ['Business Line','line','type','structure']
 ]
-const presets = [
-  ['Business Line + Project Size','line','tier'],
-  ['Price/Margin + Labor Cost','gap','cost'],
-  ['Customer Group + Phase','repeat','phase']
-]
 const names = {
   tier:'Project size',gap:'Margin compared with target',band:'Margin tier',labor:'Quoted labor value',
   share:'Labor share of quote',phase:'Project phase',days:'Days from quote to decision',
@@ -203,6 +198,17 @@ function actionPlan(rows,reasons){
 
 export function sigma({rows,supplements}){
   loadDetails(supplements)
+  const unavailable=new Set(['cost','phase','pricing'].filter(key=>
+    rows.every(r=>['Not recorded','Unmatched',undefined,null,''].includes(dimensions[key][1](r)))))
+  const presets=[
+    ['Business Line + Project Size','line','tier'],
+    unavailable.has('cost') ?
+      ['Price/Margin + Quoted Labor Value','gap','labor'] :
+      ['Price/Margin + Labor Cost','gap','cost'],
+    unavailable.has('phase') ?
+      ['Customer Group + Days to Decision','repeat','days'] :
+      ['Customer Group + Phase','repeat','phase']
+  ]
   const reasons=recordedReasons(rows)
   const options=[...new Set([...factors.flatMap(f=>f.slice(1)),...Object.keys(dimensions)])].map(option)
   $('#page').innerHTML=`<div class="sigma">
@@ -297,7 +303,7 @@ export function sigma({rows,supplements}){
     choose('#scorePills',i)
     const [, ...keys]=factors[i]
     $('#measure').innerHTML=field('Group by','single',keys.map(option))
-    if(keys[0]==='phase'&&!rows.some(r=>dimensions.phase[1](r))) $('#single').value='days'
+    if(keys[0]==='phase'&&unavailable.has('phase')) $('#single').value='days'
     $('#single').onchange=()=>score($('#single').value)
     score($('#single').value)
   }
@@ -318,8 +324,11 @@ export function sigma({rows,supplements}){
     choose('#comboPills',presets.findIndex(p=>p[1]===a&&p[2]===b))
     groups=groupBy(rows,a,b)
     const keys=[a,b]
-    $('#combo-description').innerHTML=chartNote(keys.map(k=>esc(option(k)[1]+'. '+definitions[k])).join(' '))
-    const blank=keys.find(k=>['cost','phase','pricing'].includes(k)&&rows.every(r=>['Not recorded','Unmatched',undefined,null].includes(dimensions[k][1](r))))
+    const notes=keys.map(k=>option(k)[1]+'. '+definitions[k])
+    if(keys.includes('labor')&&unavailable.has('cost')) notes.push('Internal labor cost is unavailable. Quoted labor value measures the amount charged to the customer.')
+    if(keys.includes('days')&&unavailable.has('phase')) notes.push('Project phase is unavailable. Days to decision measures the elapsed time between quote and closing decision.')
+    $('#combo-description').innerHTML=chartNote(esc(notes.join(' ')))
+    const blank=keys.find(k=>unavailable.has(k))
     const alternatives={cost:['labor','Compare quoted labor value'],phase:['days','Compare days to decision'],pricing:['volume','Compare customer bid counts']}
     const note=$('#comparison')
     const top=groups.reduce((best,g)=>!best||g.lost>best.lost?g:best,null)
