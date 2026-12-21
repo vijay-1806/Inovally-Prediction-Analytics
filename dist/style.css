@@ -87,7 +87,7 @@
   --radius-pill: 9999px;
 
   --sidebar-w: 272px;
-  --topbar-h: 76px;
+  --topbar-h: 88px;
   --pad-outer: clamp(20px, 2.2vw, 32px);
   --gap-grid: clamp(18px, 1.5vw, 24px);
   --pad-card: clamp(22px, 1.7vw, 28px);
@@ -443,8 +443,8 @@ details[open] > summary { margin-bottom: 14px; }
 .solid-brand img {
   display: block;
   width: 100%;
-  max-width: 144px;
-  height: 48px;
+  max-width: 168px;
+  height: 56px;
   object-fit: contain;
   transition: transform 200ms var(--ease-spring);
 }
@@ -568,8 +568,8 @@ details[open] > summary { margin-bottom: 14px; }
 .profile-avatar {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   flex-shrink: 0;
   background: linear-gradient(135deg, #1e3a8a, #0f172a);
@@ -609,7 +609,7 @@ details[open] > summary { margin-bottom: 14px; }
   display: block;
   margin-top: 2px;
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 0.9vw + 0.75rem, 1.5rem);
+  font-size: clamp(1.375rem, 1vw + 0.75rem, 1.625rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -625,7 +625,7 @@ details[open] > summary { margin-bottom: 14px; }
 }
 
 .workspace-search {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 12px 0 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -695,9 +695,9 @@ kbd {
 }
 
 .header-button {
-  width: 40px;
+  width: 44px;
   flex-shrink: 0;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -742,8 +742,8 @@ kbd {
 }
 .partner-brand img {
   display: block;
-  width: 78px;
-  height: 40px;
+  width: 96px;
+  height: 52px;
   padding: 5px 8px;
   object-fit: contain;
   border-radius: var(--radius-sm);
@@ -970,12 +970,6 @@ tr:hover td:first-child .explain-cue,
 .cards > .card { margin: 0; }
 .sigma .cards {
   grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-.sigma .cards .metric {
-  padding: clamp(14px, 1.3vw, 24px);
-}
-.sigma .cards .metric strong {
-  font-size: clamp(1.5rem, 2vw, 2.5rem);
 }
 
 .pair {
@@ -1509,6 +1503,8 @@ td .track { height: 6px; margin: 6px 0 0; }
   width: 22px;
   height: 22px;
   min-height: 0;
+  flex-shrink: 0;
+  margin-left: auto;
   padding: 0;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
@@ -1516,22 +1512,12 @@ td .track { height: 6px; margin: 6px 0 0; }
   color: var(--muted);
   font: italic 700 0.8125rem Georgia, serif;
 }
-.sig-info:hover {
+.sig-info:hover:not(:disabled),
+.sig-info:focus-visible {
   border-color: var(--solid);
   background: var(--solid-soft);
   color: var(--solid);
 }
-#snapshot {
-  max-width: min(400px, 92vw);
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow-float);
-  font-size: var(--text-ui);
-}
-#snapshot b { display: block; margin-bottom: 8px; font-size: 1rem; }
 
 .sig-tools {
   display: flex;
@@ -2048,6 +2034,65 @@ td .track { height: 6px; margin: 6px 0 0; }
 .chart-bar:hover { opacity: 0.78; }
 .chart-dot, .scatter-dot { cursor: pointer; transition: r 150ms var(--ease-spring), opacity 150ms ease; }
 .scatter-dot:hover, .scatter-dot:focus-visible { r: 8; opacity: 1; stroke: var(--ink); stroke-width: 2; outline: none; }
+
+/* Sigma chart hover depth */
+.sigma .donut-svg {
+  overflow: visible;
+  max-width: 100%;
+  height: auto;
+}
+.sigma .donut-top { font-size: 19px; }
+.sigma .donut-sub { font-size: 13px; }
+.sigma .donut-seg {
+  transition: stroke-width 200ms var(--ease-spring), filter 200ms ease, opacity 180ms ease;
+}
+.sigma .donut-svg:has(.donut-seg:is(:hover,:focus-visible)) .donut-seg:not(:hover,:focus-visible) {
+  opacity: .48;
+}
+.sigma .donut-seg:is(:hover,:focus-visible) {
+  stroke-width: 34px;
+  opacity: 1;
+  filter: brightness(1.13) drop-shadow(2px 5px 3px #0f172a66);
+  outline: none;
+}
+.sigma .chart-bar-group {
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+.sigma .chart-bar-art {
+  transition: transform 180ms var(--ease-spring), filter 180ms ease;
+}
+.sigma .svg-chart:has(.chart-bar-group:is(:hover,:focus-visible)) .chart-bar-group:not(:hover,:focus-visible) {
+  opacity: .5;
+}
+.sigma .chart-bar-group:focus-visible { outline: none; }
+.sigma .chart-bar-group:is(:hover,:focus-visible) .chart-bar-art {
+  transform: translateY(-3px);
+  filter: brightness(1.12) drop-shadow(3px 4px 2px #0f172a70);
+}
+.sigma .chart-bar-group:is(:hover,:focus-visible) .chart-bar {
+  opacity: 1;
+  stroke: #ffffff55;
+  stroke-width: 1;
+}
+.sigma .chart-dot:is(:hover,:focus-visible) {
+  r: 6.5;
+  filter: drop-shadow(1px 3px 2px #0f172a70);
+}
+.sigma :is(.mini-line,.reason-row) .track {
+  overflow: visible;
+}
+.sigma :is(.mini-line,.reason-row) .track > div {
+  transition: translate 180ms var(--ease-spring), scale 180ms var(--ease-spring), filter 180ms ease, box-shadow 180ms ease;
+}
+.sigma :is(.mini-line,.reason-row):is(:hover,:focus-within) .track > div {
+  translate: 0 -2px;
+  scale: 1 1.12;
+  filter: brightness(1.1);
+  box-shadow: 0 4px 6px #0f172a42, inset 0 2px 2px #ffffff55;
+}
+.sigma .chart-axis,
+.sigma .chart-axis-title { font-size: 15px; }
 .svg-mini-legend {
   display: flex;
   flex-wrap: wrap;
@@ -3300,15 +3345,22 @@ body[data-route="lineage"] .topbar {
   :root { --sidebar-w: 288px; }
 }
 
+@media (max-width: 1760px) {
+  .sigma .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sigma .cards > .card { grid-column: span 2; }
+  .sigma .cards > .card:nth-child(n+4) { grid-column: span 3; }
+}
+
 @media (max-width: 1380px) {
   .journey-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .core-grid { grid-template-columns: 1fr; }
   .cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sigma .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1180px) {
   :root { --sidebar-w: 236px; }
+  .workspace-search { width: 44px; padding: 0; }
+  .workspace-search .search-label { display: none; }
   .workspace-search kbd { display: none; }
   .lw-split-organized { grid-template-columns: 1fr; }
   .lw-organizer {
@@ -3337,11 +3389,18 @@ body[data-route="lineage"] .topbar {
 
 @media (max-width: 960px) {
   .sigma .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sigma .cards > .card:nth-child(n) { grid-column: span 1; }
+  .sigma .cards > .card:last-child { grid-column: 1 / -1; }
   .cohort-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cohort-metrics, .planning-layout .cohort-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .report-grid { grid-template-columns: 1fr; }
-  .workspace-search { width: 40px; padding: 0; }
-  .workspace-search .search-label { display: none; }
+  .topbar { gap: 10px; }
+  .title-block .app-title { font-size: 1.25rem; }
+  .header-actions { gap: 6px; }
+  .workspace-search, .header-button { width: 40px; min-height: 40px; }
+  .header-profile { gap: 6px; }
+  .header-profile .profile-avatar { width: 36px; height: 36px; }
+  .partner-brand img { width: 80px; height: 48px; }
 }
 
 @media (max-width: 780px) {
@@ -3353,7 +3412,7 @@ body[data-route="lineage"] .topbar {
     padding: 16px;
   }
   .solid-brand { height: auto; padding: 0 0 12px; margin: 0 0 12px; }
-  .solid-brand img { max-width: 126px; height: 42px; }
+  .solid-brand img { max-width: 150px; height: 50px; }
   .sidebar > .workspace-label, .sidebar-profile, .nav-arrow { display: none; }
   .sidebar nav {
     display: grid;
@@ -3365,7 +3424,7 @@ body[data-route="lineage"] .topbar {
   .workspace { margin-left: 0; }
   .topbar { flex-wrap: wrap; padding: 12px 16px; gap: 10px; }
   .header-actions { width: 100%; justify-content: space-between; gap: 8px; }
-  .partner-brand img { width: 62px; height: 40px; }
+  .partner-brand img { width: 80px; height: 48px; }
   .decision-hero { flex-direction: column; align-items: flex-start; }
   .decision-hero-actions { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
   .journey-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3520,8 +3579,8 @@ body[data-route="alpha"] #solid-tip { max-width: min(365px, calc(100vw - 20px));
   body[data-route="alpha"] .alpha-reason-title { font-size: 15px; }
 }
 
-/* Alpha executive typography and chart presentation */
-body[data-route="alpha"] {
+/* Shared dashboard typography */
+body:is([data-route="alpha"],[data-route="sigma"]) {
   --text-h1: clamp(32px, 2.5vw, 38px);
   --text-h2: 22px;
   --text-h3: 20px;
@@ -3532,16 +3591,26 @@ body[data-route="alpha"] {
   --text-meta: 15px;
   --text-micro: 14px;
 }
-body[data-route="alpha"] #page,
-body[data-route="alpha"] #page-brief { font-size: 16px; line-height: 1.55; }
-body[data-route="alpha"] .decision-hero h1 { font-size: var(--text-h1); font-weight: 750; letter-spacing: -.035em; line-height: 1.15; }
-body[data-route="alpha"] .decision-hero p { font-size: 16px; }
-body[data-route="alpha"] .metric strong { font-size: var(--text-kpi); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-body[data-route="alpha"] .metric .label,
-body[data-route="alpha"] .metric small { font-size: 15px; }
-body[data-route="alpha"] #page .card > h3 { font-size: 21px; font-weight: 650; }
-body[data-route="alpha"] #page :is(p,li,small,td,th,.chart-caption,.chart-explanation,.alpha-highlight,.alpha-question span,.alpha-question strong,.alpha-list-head,.alpha-margin-guide div,.alpha-snapshot dt,.alpha-snapshot dd small) { font-size: 15px; line-height: 1.5; }
-body[data-route="alpha"] #page :is(button,.legend,.svg-mini-legend) { font-size: 15px; }
+body:is([data-route="alpha"],[data-route="sigma"]) #page,
+body:is([data-route="alpha"],[data-route="sigma"]) #page-brief { font-size: 16px; line-height: 1.55; }
+body:is([data-route="alpha"],[data-route="sigma"]) .decision-hero h1 { font-size: var(--text-h1); font-weight: 750; letter-spacing: -.035em; line-height: 1.15; }
+body:is([data-route="alpha"],[data-route="sigma"]) .decision-hero p { font-size: 16px; }
+body:is([data-route="alpha"],[data-route="sigma"]) .cards { grid-auto-rows: 1fr; }
+body:is([data-route="alpha"],[data-route="sigma"]) .cards > .metric {
+  min-height: 220px;
+  padding: var(--pad-card);
+}
+body:is([data-route="alpha"],[data-route="sigma"]) .metric strong { font-size: var(--text-kpi); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+body:is([data-route="alpha"],[data-route="sigma"]) .metric .label,
+body:is([data-route="alpha"],[data-route="sigma"]) .metric small { font-size: 15px; }
+body:is([data-route="alpha"],[data-route="sigma"]) #page .card > h3 { font-size: 21px; font-weight: 650; }
+body:is([data-route="alpha"],[data-route="sigma"]) #page :is(p,li,small,td,th,.chart-caption,.chart-explanation) { font-size: 15px; line-height: 1.5; }
+body:is([data-route="alpha"],[data-route="sigma"]) #page :is(button,.legend,.svg-mini-legend) { font-size: 15px; }
+body:is([data-route="alpha"],[data-route="sigma"]) #solid-tip { font-size: 15px; max-width: min(400px,calc(100vw - 20px)); line-height: 1.5; }
+body:is([data-route="alpha"],[data-route="sigma"]) #explanation-dialog :is(p,td,th,small,button,span) { font-size: 15px; }
+
+/* Alpha chart presentation */
+body[data-route="alpha"] #page :is(.alpha-highlight,.alpha-question span,.alpha-question strong,.alpha-list-head,.alpha-margin-guide div,.alpha-snapshot dt,.alpha-snapshot dd small) { font-size: 15px; line-height: 1.5; }
 body[data-route="alpha"] #page .alpha-question strong { font-size: 16px; }
 body[data-route="alpha"] #page .alpha-reason-title,
 body[data-route="alpha"] #page .alpha-reason-metrics strong,
@@ -3555,8 +3624,7 @@ body[data-route="alpha"] .alpha-reason-swatch { display: inline-block; width: 12
 body[data-route="alpha"] #page .alpha-win-reason .alpha-reason-metrics span { border-radius: 20px; background: var(--emerald-soft); color: var(--emerald-text); padding: 3px 8px; font-weight: 650; }
 body[data-route="alpha"] #page .alpha-win-reason .alpha-bar-track { grid-column: 1/-1; }
 body[data-route="alpha"] #page .card:has(.alpha-win-reason) .alpha-reason-list { max-height: 865px; }
-body[data-route="alpha"] #solid-tip { font-size: 15px; max-width: min(400px,calc(100vw - 20px)); line-height: 1.5; }
-body[data-route="alpha"] :is(#alpha-method-dialog,#explanation-dialog) :is(p,td,th,small,button,span) { font-size: 15px; }
+body[data-route="alpha"] #alpha-method-dialog :is(p,td,th,small,button,span) { font-size: 15px; }
 body[data-route="alpha"] .alpha-donut {
   position: relative;
   width: min(100%,380px);
