@@ -28,6 +28,7 @@ ALLOWLISTED_ASSETS = frozenset(
         "/sigma.js",
         "/alpha.js",
         "/insights.js",
+        "/customers.js",
         "/explorer.js",
         "/charts.js",
         "/ui.js",
@@ -35,6 +36,7 @@ ALLOWLISTED_ASSETS = frozenset(
         "/assets/solid-logo.png",
         "/assets/innovalley-logo.webp",
         "/data/dashboard_data.json",
+        "/data/customer_intelligence.json",
         "/data/supplements.json",
         "/data/evidence/meta.json",
     }

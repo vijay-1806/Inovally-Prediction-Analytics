@@ -1,11 +1,11 @@
 import { $, esc, get, money, num, pct, table, totals, chartNote } from './ui.js'
 
-const routes=[['sigma','Sigma','Portfolio economics'],['alpha','Alpha','Large-bid performance'],['insights','Insights from Inno Valley','Executive takeaways & data gaps']]
+const routes=[['sigma','Sigma','Portfolio economics'],['alpha','Alpha','Large-bid performance'],['insights','Insights from Inno Valley','Executive takeaways & data gaps'],['customers','Customer Intelligence','Customer profiles & segments']]
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value))
 const metric=(label,value,sub='')=>`<div class="cohort-metric"><small>${label}</small><strong>${value}</strong><span>${sub}</span></div>`
 const csvCell=v=>{let text=String(v??'');if(/^[=+@-]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"'}
-function download(name,rows){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(csvCell).join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+export function download(name,rows){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(csvCell).join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 export function confidence(n,p){if(!n)return [0,1];const z=1.95996398454,d=1+z*z/n,mid=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return [Math.max(0,mid-h),Math.min(1,mid+h)]}
 
 export function showExplanation(title, content) {
