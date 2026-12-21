@@ -72,7 +72,7 @@ export function donutChart(slices, { centerTop = '', centerSub = '', size = 196,
     const tip = `<b>${esc(s.label)}</b><br>${esc(formatVal(s.value))} · ${share}%${s.extra ? '<br>' + esc(s.extra) : ''}`
     const el = `<circle cx="96" cy="96" r="${r}" fill="none" stroke="${s.color}" stroke-width="${sw}"
       stroke-dasharray="${Math.max(1.5, len - 2).toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"
-      transform="rotate(-90 96 96)" class="donut-seg" ${tipAttr(tip)}/>`
+      transform="rotate(-90 96 96)" class="donut-seg" tabindex="0" aria-label="${esc(s.label + ', ' + formatVal(s.value) + ', ' + share + '%')}" ${tipAttr(tip)}/>`
     offset += len
     return el
   }).join('')
@@ -175,8 +175,15 @@ export function trendChart(series, mode = 'dollars') {
     const wy = yAt(wv), wh = padT + ph - wy
     const ly = yAt(wv + lv), lh = wy - ly
     const tip = `<b>${esc(d.label)}</b><br>Won: ${mode === 'count' ? num(wv) : shortMoney(wv)}<br>Lost: ${mode === 'count' ? num(lv) : shortMoney(lv)}<br>Win rate: ${pct(d.rate, 1)}`
-    return `<rect x="${(cx - bw / 2).toFixed(1)}" y="${wy.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, wh).toFixed(1)}" fill="var(--teal)" class="chart-bar" ${tipAttr(tip)}/>
-      <rect x="${(cx - bw / 2).toFixed(1)}" y="${ly.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, lh).toFixed(1)}" rx="2" fill="var(--solid)" opacity="0.82" class="chart-bar" ${tipAttr(tip)}/>`
+    const label = `${d.label}, won ${mode === 'count' ? num(wv) : money(wv)}, lost ${mode === 'count' ? num(lv) : money(lv)}`
+    const hitHeight = Math.max(8, wh + lh)
+    return `<g class="chart-bar-group" tabindex="0" aria-label="${esc(label)}" ${tipAttr(tip)}>
+      <rect x="${(cx - bw / 2).toFixed(1)}" y="${(padT+ph-hitHeight).toFixed(1)}" width="${bw.toFixed(1)}" height="${hitHeight.toFixed(1)}" fill="transparent"/>
+      <g class="chart-bar-art" pointer-events="none">
+        <rect x="${(cx - bw / 2).toFixed(1)}" y="${wy.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, wh).toFixed(1)}" fill="var(--teal)" class="chart-bar"/>
+        <rect x="${(cx - bw / 2).toFixed(1)}" y="${ly.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, lh).toFixed(1)}" rx="2" fill="var(--solid)" opacity="0.82" class="chart-bar"/>
+      </g>
+    </g>`
   }).join('')
   return `<div class="svg-mini-legend"><span><i style="background:var(--teal)"></i>Won ${mode === 'count' ? 'bids' : 'quoted $'}</span><span><i style="background:var(--solid)"></i>Lost ${mode === 'count' ? 'bids' : 'quoted $'}</span></div>
     <svg viewBox="0 0 ${W} ${H}" class="svg-chart" role="img" aria-label="Quarterly bid outcomes trend">

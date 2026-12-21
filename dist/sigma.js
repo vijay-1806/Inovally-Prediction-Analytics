@@ -1,7 +1,7 @@
 import { $, num, money, compactMoney, pct, esc, panel, pair, cards, table, track, miniBars, field, syncSlidingPill, chartNote, headingLabel } from './ui.js'
 import { dimensions, groupBy, loadDetails, stats } from './explorer.js'
 import { donutChart, trendChart } from './charts.js'
-import { explainGroup } from './workspace.js'
+import { explainGroup, showExplanation } from './workspace.js'
 
 const factors = [
   ['Sales Team','sales','estimator','owner'],
@@ -73,21 +73,61 @@ const plain = value=>labels[value]||value
 const millions = n=>'$'+(n/1e6).toFixed(1)+'M'
 const heading=(title,sub,icon)=>`<div class="step"><div><h2>${headingLabel(title,icon)}</h2>${sub?`<small>${sub}</small>`:''}</div></div>`
 const pills=(items,id)=>`<div class="tier-controls" id="${id}">${items.map(([label],i)=>`<button data-choice="${i}" aria-pressed="${i===0}">${esc(label)}</button>`).join('')}</div>`
-const info=`<button class="sig-info" aria-label="Compare the original brief with this report" popovertarget="snapshot">i</button>
-  <div id="snapshot" popover><b>Why the averages changed</b>
-  <p>The brief used 3,490 bids totaling $129.2M, with average losses of $49.7K and wins of $19.7K.</p>
-  <p>These 3,491 closed bids average $46,336.88 lost and $22,008.55 won. The reason for the snapshot difference remains unconfirmed.</p></div>`
+const kpiLabel=(title,icon,key)=>headingLabel(title,icon)+`<button type="button" class="sig-info" data-kpi-info="${key}" aria-label="View details for ${esc(title)}" title="View details">i</button>`
+const exactMoney=value=>value.toLocaleString('en-US',{style:'currency',currency:'USD'})
+
+function explainKpi(key,rows){
+  const s=stats(rows),total=s.won+s.lost
+  const countFormula=(n)=>`${num(n)} ÷ ${num(s.count)} × 100`
+  const dollarFormula=(value)=>`${exactMoney(value)} ÷ ${exactMoney(total)} × 100`
+  const details={
+    total:['Total quoted','Combined final quoted value across all unique closed Salesforce opportunities.',[
+      ['Won quoted value',`Sum of ${num(s.wins)} won quotes`,exactMoney(s.won)],
+      ['Lost quoted value',`Sum of ${num(s.losses)} lost quotes`,exactMoney(s.lost)],
+      ['Total quoted',`${exactMoney(s.won)} + ${exactMoney(s.lost)}`,exactMoney(total)]
+    ]],
+    won:['Win value','Total final quoted dollars for opportunities recorded as Won.',[
+      ['Win value',`Sum of ${num(s.wins)} won quotes`,exactMoney(s.won)],
+      ['Average winning bid',`${exactMoney(s.won)} ÷ ${num(s.wins)}`,exactMoney(s.avgWon)],
+      ['Share of total quoted value',dollarFormula(s.won),pct(s.dollarRate)]
+    ]],
+    lost:['Lost value','Total final quoted dollars for opportunities recorded as Lost.',[
+      ['Lost value',`Sum of ${num(s.losses)} lost quotes`,exactMoney(s.lost)],
+      ['Average lost bid',`${exactMoney(s.lost)} ÷ ${num(s.losses)}`,exactMoney(s.avgLost)],
+      ['Share of total quoted value',dollarFormula(s.lost),pct(s.lost/total)]
+    ]],
+    winRate:['Win rate','The percentage of closed opportunities that were won, measured both by project count and quoted value.',[
+      ['Count win rate',countFormula(s.wins),pct(s.rate)],
+      ['Dollar win rate',dollarFormula(s.won),pct(s.dollarRate)]
+    ]],
+    lossRate:['Lost rate','The percentage of closed opportunities that were lost, measured both by project count and quoted value.',[
+      ['Count loss rate',countFormula(s.losses),pct(s.losses/s.count)],
+      ['Dollar loss rate',dollarFormula(s.lost),pct(s.lost/total)]
+    ]]
+  }
+  const [title,description,calculations]=details[key]
+  const tiers=groupBy(rows,'tier').sort((a,b)=>b.a.localeCompare(a.a))
+  showExplanation(title,`<p>${description}</p>
+    <h3>How this metric is calculated</h3>
+    ${table(['Measure','Calculation','Result'],calculations,'explanation-table')}
+    <h3>Breakdown by deal size</h3>
+    ${table(['Deal size','Bids','Won','Lost','Win value','Lost value','Win rate','Lost rate'],tiers.map(g=>[
+      esc(plain(g.a)),num(g.count),num(g.wins),num(g.losses),money(g.won),money(g.lost),pct(g.rate),pct(g.losses/g.count)
+    ]))}
+    ${key==='total'?'<h3>Original brief comparison</h3><p>The brief used 3,490 bids totaling $129.2M, with average losses of $49.7K and wins of $19.7K. The current 3,491 closed bids average $46,336.88 lost and $22,008.55 won. The reason for the snapshot difference remains unconfirmed.</p>':''}
+    <p class="chart-caption">Source: the project-level Salesforce dataset, counting each opportunity once using its final Won or Lost outcome. The dashboard rounds dollar values for display.</p>`)
+}
 
 function core(rows){
   const s=stats(rows)
   const total=s.won+s.lost
   return heading('Bid outcomes by deal size','Compare the amount won and lost, conversion rates, and average bid sizes.','bars')+
     cards([
-      [headingLabel('Total quoted','money')+info,compactMoney(total),num(s.count)+' closed bids','','Sum of final quoted amounts for all won and lost projects.'],
-      ['Win value',compactMoney(s.won),num(s.wins)+' won bids','success','Sum of final quoted amounts for projects marked Won.','win'],
-      ['Lost value',compactMoney(s.lost),num(s.losses)+' lost bids','risk','Sum of final quoted amounts for projects marked Lost.','loss'],
-      ['Win rate (count)',pct(s.rate,1),pct(s.dollarRate,1)+' dollar win rate','success',`${num(s.wins)} ÷ ${num(s.count)} bids. Dollar win rate is ${compactMoney(s.won)} ÷ ${compactMoney(total)} quoted.`,'percent'],
-      ['Lost rate (count)',pct(s.losses/s.count,1),pct(s.lost/total,1)+' dollar loss rate','risk',`${num(s.losses)} ÷ ${num(s.count)} bids. Dollar loss rate is ${compactMoney(s.lost)} ÷ ${compactMoney(total)} quoted.`,'percent']
+      [kpiLabel('Total quoted','money','total'),compactMoney(total),num(s.count)+' closed bids','','Sum of final quoted amounts for all won and lost projects.'],
+      [kpiLabel('Win value','win','won'),compactMoney(s.won),num(s.wins)+' won bids','success','Sum of final quoted amounts for projects marked Won.'],
+      [kpiLabel('Lost value','loss','lost'),compactMoney(s.lost),num(s.losses)+' lost bids','risk','Sum of final quoted amounts for projects marked Lost.'],
+      [kpiLabel('Win rate (count)','percent','winRate'),pct(s.rate,1),pct(s.dollarRate,1)+' dollar win rate','success',`${num(s.wins)} ÷ ${num(s.count)} bids. Dollar win rate is ${compactMoney(s.won)} ÷ ${compactMoney(total)} quoted.`],
+      [kpiLabel('Lost rate (count)','percent','lossRate'),pct(s.losses/s.count,1),pct(s.lost/total,1)+' dollar loss rate','risk',`${num(s.losses)} ÷ ${num(s.count)} bids. Dollar loss rate is ${compactMoney(s.lost)} ÷ ${compactMoney(total)} quoted.`]
     ])+`<div class="core-grid">
     ${panel(headingLabel('Average bid size','gavel'),chartNote('Total quoted dollars for each outcome divided by its number of projects. Bar lengths compare the two averages.')+miniBars([['Won',22008.55,'$22,009','1,476 bids'],['Lost',46336.88,'$46,337','2,015 bids']],'outcome'))}
     <section class="card"><h3>${headingLabel('Win rate by deal size','bars')}</h3><p class="card-sub">Under $50K wins 47% of the time; $100K+ wins only 17%.</p>
@@ -172,6 +212,9 @@ export function sigma({rows,supplements}){
     ${heading('Combined factor analysis','Compare deal outcomes and values across combinations of two factors.','compare')}
     ${panel(headingLabel('Two-Factor Comparison','compare'),chartNote('Projects are grouped by both selected drivers simultaneously. '+tableDescription)+pills(presets,'comboPills')+'<div class="inputs">'+field('First driver','primary',options)+field('Second driver','secondary',options)+'<label>Search<input id="groupSearch" type="search" placeholder="Filter rows…"></label></div><p id="comparison" aria-live="polite"></p><div id="combo-description"></div><div id="combined"></div>')}
     ${actionPlan(rows,reasons)}</div>`
+  $('#page').querySelectorAll('[data-kpi-info]').forEach(button=>{
+    button.onclick=()=>explainKpi(button.dataset.kpiInfo,rows)
+  })
   $('#page').querySelectorAll('[data-reason]').forEach(button=>{
     button.onclick=()=>{
       const reason=reasons[Number(button.dataset.reason)]
@@ -184,7 +227,7 @@ export function sigma({rows,supplements}){
     const sub=rows.filter(r=>r.tier===t&&!r.won)
     return {label:t==='T1'?'T1 · $100K+':t==='T2'?'T2 · $50K–$100K':'T3 · Under $50K',value:sub.reduce((s,r)=>s+r.amount,0),color:tierColors[t],extra:`${num(sub.length)} lost bids`}
   })
-  $('#sig-donut').innerHTML=donutChart(tierLoss,{centerTop:'$93.4M',centerSub:'Lost value',size:204,formatVal:money})
+  $('#sig-donut').innerHTML=donutChart(tierLoss,{centerTop:'$93.4M',centerSub:'Lost value',size:230,formatVal:money})
   const qMap=new Map()
   for(const r of rows){
     if(!r.date||r.date.length<7) continue
