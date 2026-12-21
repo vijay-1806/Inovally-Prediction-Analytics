@@ -71,6 +71,23 @@ function performanceChart(groups, filter, selected) {
     }).join('')}</div>`
 }
 
+function companyValueChart(accounts, won, max) {
+  const key = won ? 'won' : 'lost'
+  const ranked = accounts.filter(account=>account[key]>0).sort((a,b)=>b[key]-a[key] || a.name.localeCompare(b.name)).slice(0,8)
+  if (!ranked.length) return `<p class="customer-empty">No positive ${key} quote value in this selection.</p>`
+  return `<div class="customer-company-chart">${ranked.map(account=>{
+    const amount = account[key]
+    const count = won ? account.wins : account.bids-account.wins
+    const rate = won ? winRate(account) : lossRate(account)
+    const tip = `<b>${esc(account.name)}</b><br>${money(amount)} ${key} quoted value<br>${num(count)} ${key} bids · ${pct(rate)} ${won?'win':'loss'} rate<br>${num(account.bids)} total bids<br>${num(won?account.zeroWins:account.zeroLosses)} ${key} bids recorded at $0`
+    return `<button type="button" class="customer-company-row" data-customer-id="${esc(account.accountId)}" data-company-outcome="${key}" data-tip="${esc(tip)}" aria-label="View ${esc(account.name)}, ${money(amount)} ${key} quote value">
+      <span class="customer-company-heading"><b>${esc(account.name)}</b><strong class="${won?'good':'customer-loss-text'}">${compactMoney(amount)}</strong></span>
+      <span class="customer-company-track" aria-hidden="true"><i class="${won?'customer-bar-won':'customer-bar-lost'}" style="width:${100*amount/max}%"></i></span>
+      <small>${num(count)} ${key} bids · ${pct(rate,1)} ${won?'win':'loss'} rate</small>
+      </button>`
+  }).join('')}</div>`
+}
+
 function sourceLink(url, label) {
   if (!url) return ''
   try {
@@ -147,8 +164,9 @@ export async function customers(data) {
       ${field('Research status','customer-status',[['','All research statuses'],...statuses.map(status=>[status,statusLabel(status)])])}
       <button type="button" id="customer-reset">Reset filters</button></div><p id="customer-match" role="status"></p></section>
     <section class="customer-performance-summary"><h2>${headingLabel('Customer bid performance','bars')}</h2><p class="chart-explanation" id="customer-performance-context"></p><div id="customer-kpis"></div></section>
+    <div id="customer-company-comparison"></div>
     <div id="customer-segments"></div>
-    <section class="card customer-directory" id="customer-directory"><div class="customer-section-head"><div><h3>${headingLabel('Customer directory','projects')}</h3><p class="chart-explanation">Open a customer for sources and bids. Rates use bid counts. Values sum final quotes. Bids recorded at $0 still count toward rates. A dash means every quote for that outcome is $0.</p></div><div class="customer-directory-actions"><button type="button" data-customer-clear="all" id="customer-directory-reset" hidden>← All customers</button><button id="customer-export" type="button">Export CSV ↓</button></div></div><div id="customer-table"></div></section>
+    <section class="card customer-directory" id="customer-directory"><div class="customer-section-head"><div><h3>${headingLabel('Customer directory','projects')}</h3><p class="chart-explanation">Open a customer for sources and bids. Rates use bid counts. Values sum final quotes. Bids recorded at $0 still count toward rates. A dash means every quote for that outcome is $0.</p></div><div class="customer-directory-actions"><button type="button" data-customer-clear="all" id="customer-directory-reset" hidden>← All customers</button><button id="customer-export" type="button">Export CSV ↓</button></div></div><p id="customer-directory-scope" class="customer-directory-scope" role="status"></p><div id="customer-table"></div></section>
     </div>`
   const controls = ['query','group','tag','status'].map(name=>$('#customer-'+name))
   const cols = [['name','Customer'],['businessType','Business type'],['specialization','Specialization'],['bids','Total bids'],['rate','Win rate'],['lossRate','Loss rate'],['won','Win value'],['lost','Lost value']]
@@ -160,7 +178,7 @@ export async function customers(data) {
     page = Math.min(page,totalPages)
     const start = (page-1)*pageSize
     const rows = sorted.slice(start,start+pageSize)
-    $('#customer-table').innerHTML = rows.length ? `<div class="scroll customer-table-scroll"><table class="customer-table"><thead><tr>${cols.map(([key,label])=>`<th scope="col" aria-sort="${sortKey===key?(direction===1?'ascending':'descending'):'none'}"><button type="button" class="table-sort" data-customer-sort="${key}">${label}${sortKey===key?(direction===1?' ↑':' ↓'):''}</button></th>`).join('')}</tr></thead><tbody>${rows.map(account=>`<tr><td><button type="button" class="project-link" data-customer-id="${esc(account.accountId)}">${esc(account.name)}</button><div class="customer-row-evidence">${statusBadge(account.status)}</div></td><td>${esc(account.businessType)}</td><td>${esc(account.specialization || 'Pending review')}</td><td>${num(account.bids)}<small class="customer-cell-note"><span class="good">${num(account.wins)} won</span> · ${num(account.bids-account.wins)} lost</small></td><td>${pct(winRate(account),2)}</td><td>${pct(lossRate(account),2)}</td><td>${outcomeCell(account,true)}</td><td>${outcomeCell(account,false)}</td></tr>`).join('')}</tbody></table></div><div class="pagination"><span>Showing accounts ${num(start+1)}–${num(start+rows.length)}</span><div><button data-customer-page="${page-1}" ${page===1?'disabled':''}>← Previous</button><span>${page} / ${totalPages}</span><button data-customer-page="${page+1}" ${page===totalPages?'disabled':''}>Next →</button></div></div>` : '<p class="customer-empty">No customers match these filters. Try another search or reset the filters.</p>'
+    $('#customer-table').innerHTML = rows.length ? `<div class="scroll customer-table-scroll"><table class="customer-table"><thead><tr>${cols.map(([key,label])=>`<th scope="col" aria-sort="${sortKey===key?(direction===1?'ascending':'descending'):'none'}"><button type="button" class="table-sort" data-customer-sort="${key}">${label}${sortKey===key?(direction===1?' ↑':' ↓'):''}</button></th>`).join('')}</tr></thead><tbody>${rows.map(account=>`<tr><td><button type="button" class="project-link" data-customer-id="${esc(account.accountId)}">${esc(account.name)}</button><div class="customer-row-evidence">${statusBadge(account.status)}</div></td><td>${esc(account.businessType)}</td><td>${esc(account.specialization || 'Pending review')}</td><td>${num(account.bids)}<small class="customer-cell-note"><span class="good">${num(account.wins)} won</span> · ${num(account.bids-account.wins)} lost</small></td><td>${pct(winRate(account),2)}</td><td>${pct(lossRate(account),2)}</td><td>${outcomeCell(account,true)}</td><td>${outcomeCell(account,false)}</td></tr>`).join('')}</tbody></table></div><div class="pagination"><span>Showing ${num(start+1)}–${num(start+rows.length)} of ${num(sorted.length)} matching accounts</span><div><button data-customer-page="${page-1}" ${page===1?'disabled':''}>← Previous</button><span>Page ${page} of ${totalPages}</span><button data-customer-page="${page+1}" ${page===totalPages?'disabled':''}>Next →</button></div></div>` : '<p class="customer-empty">No customers match these filters. Try another search or reset the filters.</p>'
     $('#customer-export').disabled = !rows.length
   }
 
@@ -186,15 +204,23 @@ export async function customers(data) {
     const outcomeText = summary.bids ? `${pct(winRate(summary),1)} of bids won · ${pct(lossRate(summary),1)} lost.` : 'No closed bids match these filters.'
     const valueText = quoteTotal ? `${pct(ratio(summary.won,quoteTotal),1)} of quoted dollars won.` : summary.bids ? 'All matching quote totals are $0.' : ''
     $('#customer-performance-context').textContent = `${scopeText} ${outcomeText} ${valueText}`
+    $('#customer-directory-scope').textContent = `${num(summary.accounts)} customer accounts · ${hasFilters ? selectedFilters.join(' · ') : 'All research statuses'} · Up to ${pageSize} per page`
     const descriptions = filtered.filter(account=>account.detailLevel==='Service description').length
     const websiteTags = filtered.filter(account=>account.detailLevel==='Service description tags').length
     const directoryProfiles = filtered.filter(account=>account.detailLevel==='Industry directory service classification').length
     $('#customer-kpis').innerHTML = cards([
-      ['Win value',outcomeValue(summary,true).value==='—'?'—':compactMoney(summary.won),`${num(summary.wins)} won bids${summary.zeroWins?` · ${num(summary.zeroWins)} recorded at $0`:''}`,'success',`Final quotes for won bids.${quoteTotal?` ${pct(ratio(summary.won,quoteTotal),1)} of ${compactMoney(quoteTotal)} quoted.`:''}`,'win'],
+      ['Win value',outcomeValue(summary,true).value==='—'?'—':compactMoney(summary.won),`${num(summary.wins)} won bids${summary.zeroWins?` · ${num(summary.zeroWins)} recorded at $0`:''}`,'success',`Final quotes for won bids.${quoteTotal?` ${pct(ratio(summary.won,quoteTotal),1)} of quoted dollars.`:''}`,'win'],
+      ['Lost value',outcomeValue(summary,false).value==='—'?'—':compactMoney(summary.lost),`${num(summary.bids-summary.wins)} lost bids${summary.zeroLosses?` · ${num(summary.zeroLosses)} recorded at $0`:''}`,'risk',`Final quotes for lost bids.${quoteTotal?` ${pct(ratio(summary.lost,quoteTotal),1)} of quoted dollars.`:''}`,'loss'],
+      ['Win rate',summary.bids?pct(winRate(summary),1):'—',`${num(summary.wins)} won bids`,'success','Won bids ÷ total closed bids.','percent'],
+      ['Loss rate',summary.bids?pct(lossRate(summary),1):'—',`${num(summary.bids-summary.wins)} lost bids`,'risk','Lost bids ÷ total closed bids.','percent']
+    ])+cards([
       ['Classified accounts',num(classified.accounts),`${pct(ratio(classified.accounts,summary.accounts),1)} of selected customers`,'',`Business types from public sources. ${num(detailed.accounts)} detailed · ${num(classified.accounts-detailed.accounts)} broad. ${num(summary.accounts-classified.accounts)} await account or identity review.`,'factors'],
-      ['Service profiles',num(detailed.accounts),`${num(detailed.bids)} linked bids`,'',`${num(descriptions)} service descriptions · ${num(websiteTags)} auto-extracted profiles · ${num(directoryProfiles)} directory profiles.`,'target'],
-      ['Win rate',summary.bids?pct(winRate(summary),1):'—',`${num(summary.wins)} wins · ${num(summary.bids-summary.wins)} losses`,'success',`Wins ÷ closed bids. ${summary.bids?pct(lossRate(summary),1)+' lost. ':''}${outcomeValue(summary,false).value==='—'?'Lost quotes recorded at $0.':compactMoney(summary.lost)+' lost quotes.'}`,'percent']
+      ['Service profiles',num(detailed.accounts),`${num(detailed.bids)} linked bids`,'',`${num(descriptions)} service descriptions · ${num(websiteTags)} auto-extracted profiles · ${num(directoryProfiles)} directory profiles.`,'target']
     ])
+    const companyMax = Math.max(1,...filtered.map(account=>Math.max(account.won,account.lost)))
+    $('#customer-company-comparison').innerHTML = `<h2>${headingLabel('Customer wins and losses','bars')}</h2>${chartNote('Top eight customers in each chart by positive quote totals. Bars share the same dollar scale. Select a customer to view its bids and loss reasons.')}`+pair(
+      panel('Top customers by won value',companyValueChart(filtered,true,companyMax),'customer-company-panel','win'),
+      panel('Top customers by lost value',companyValueChart(filtered,false,companyMax),'customer-company-panel','loss'))
     const clearSelection = (kind, selected, label) => selected ? `<div class="customer-selection"><span>Selected: ${esc(label || selected)}</span><button type="button" data-customer-clear="${kind}">← All ${kind==='group'?'business types':kind==='tag'?'specializations':'research statuses'}</button></div>` : ''
     const groups = segments(matching('group'),account=>[account.group]).sort((a,b)=>b.bids-a.bids)
     const rankedServices = segments(matching('tag'),account=>account.tags).sort((a,b)=>b.bids-a.bids)
@@ -207,9 +233,9 @@ export async function customers(data) {
     const coverageByStatus = new Map(segments(coverageAccounts,account=>[account.status]).map(item=>[item.label,item]))
     const coverage = statuses.map(label=>coverageByStatus.get(label) || {label,...summarize([])}).sort((a,b)=>b.accounts-a.accounts || a.label.localeCompare(b.label))
     $('#customer-coverage').innerHTML = panel('Research coverage and evidence',
-      chartNote('One research status per customer. Counts reflect other filters. Select a status to filter or clear.')+
-      clearSelection('status',status,statusLabel(status))+
-      `<div class="customer-coverage-grid">${coverage.map(item=>`<button type="button" data-customer-filter="status" data-label="${esc(item.label)}" aria-pressed="${item.label===status}" class="customer-coverage-item">${statusBadge(item.label)}<small class="customer-evidence-description">${esc(statusDescription(item.label))}</small><span class="customer-coverage-metrics"><span><strong>${num(item.accounts)}</strong><small>Customers</small></span><span><strong>${num(item.bids)}</strong><small>Closed bids</small></span></span><small class="customer-coverage-share">${pct(ratio(item.accounts,coverageAccounts.length),1)} of customers</small></button>`).join('')}</div>`+
+      chartNote('One research status per account. All eligible categories stay visible for switching. The directory shows only matching accounts.')+
+      clearSelection('status',status,`${statusLabel(status)} · ${num(summary.accounts)} matching accounts`)+
+      `<div class="customer-coverage-grid">${coverage.map(item=>`<button type="button" data-customer-filter="status" data-label="${esc(item.label)}" aria-pressed="${item.label===status}" class="customer-coverage-item">${statusBadge(item.label)}<small class="customer-evidence-description">${esc(statusDescription(item.label))}</small><span class="customer-coverage-metrics"><span><strong>${num(item.accounts)}</strong><small>Customer accounts</small></span><span><strong>${num(item.bids)}</strong><small>Closed bids</small></span></span><small class="customer-coverage-share">${pct(ratio(item.accounts,coverageAccounts.length),1)} of customers</small></button>`).join('')}</div>`+
       `<p class="chart-caption">Research date ${esc(research.researchDate)} · Final Won/Lost outcomes</p>`,'customer-coverage','pie')
     renderTable()
   }

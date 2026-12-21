@@ -4046,3 +4046,24 @@ body[data-route="customers"] #page .customer-cell-note { font-size:12px; line-he
 .customer-coverage-item { gap:8px; }
 .customer-coverage-metrics { padding-top:8px; }
 body[data-route="customers"] #page #customer-kpis .metric { min-height:0; }
+.customer-directory-scope { padding:9px 12px; margin:0 0 12px; background:var(--surface-subtle); border:1px solid var(--line); border-radius:8px; color:var(--ink-secondary); font-weight:600; }
+/* Customer-level quote value rankings */
+#customer-kpis > .cards:nth-child(2) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#customer-kpis > .cards:nth-child(2) .metric { grid-template-rows:auto auto auto auto; }
+.customer-company-chart { display:grid; gap:6px; }
+.customer-company-row { display:grid; grid-template-columns:minmax(0,1fr); justify-content:stretch; justify-items:stretch; gap:6px; padding:10px 8px; background:transparent; border:1px solid transparent; border-radius:8px; color:var(--ink); width:100%; text-align:left; }
+.customer-company-row:hover:not(:disabled), .customer-company-row:focus-visible { background:var(--surface-hover); border-color:var(--line-strong); color:var(--ink); }
+.customer-company-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:9px; }
+.customer-company-heading b { overflow-wrap:anywhere; font-weight:650; }
+.customer-company-heading strong { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.customer-loss-text { color:var(--solid); }
+.customer-company-track { height:10px; border-radius:5px; background:var(--surface-subtle); box-shadow:inset 0 1px 2px #0f172a18; overflow:hidden; transition:transform 180ms ease,filter 180ms ease; }
+.customer-company-track i { height:100%; display:block; border-radius:5px; }
+.customer-company-row:is(:hover,:focus-visible) .customer-company-track { transform:translateY(-1px); filter:drop-shadow(0 3px 2px #0f172a30); }
+.customer-company-row small { color:var(--muted); font-weight:400; }
+@media(max-width:560px) { #customer-kpis > .cards:nth-child(2) { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { .customer-company-track { transition:none; } }
+
+#customer-company-comparison { scroll-margin-top:calc(var(--topbar-h) + 20px); }
+#customer-company-comparison > h2 { margin:0 0 5px; font-size:var(--text-h2); font-weight:650; }
+#customer-company-comparison > .chart-explanation { margin:0 0 14px; }
