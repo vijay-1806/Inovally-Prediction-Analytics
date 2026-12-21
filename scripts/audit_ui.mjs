@@ -13,7 +13,7 @@ const load=async(file,extra)=>{
   const src=fs.readFileSync('dist/'+file,'utf8').replaceAll(/from '\.\/(.*?)'/g,(_,f)=>"from '"+pathToFileURL(process.cwd()+'/dist/'+f).href+"'")+extra
   return import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'))
 }
-const alpha=await load('alpha.js','\nexport {evidence, matchingProjects, reasonItems, cohortRows, projectTableRows, projectCsv, filteredProjects, snapshot, alphaScatter, heroContext}; export function setAuditReasonEvidence(d){projectReasons=d.projects;groupedPriceValues=d.groupedPrice}')
+const alpha=await load('alpha.js','\nexport {evidence, matchingProjects, reasonItems, cohortRows, projectTableRows, projectCsv, filteredProjects, snapshot, alphaScatter, heroContext, spotlightMetrics, spotlight, networkModel, networkMarkup, networkRows}; export function setAuditReasonEvidence(d){projectReasons=d.projects;groupedPriceValues=d.groupedPrice}')
 alpha.setAuditReasonEvidence(data.reasonEvidence)
 assert(alpha.heroContext(data.rows).includes("21.4%")&&alpha.heroContext(data.rows).includes("76.9%")&&alpha.heroContext(data.rows).includes("$71.78M"))
 let reasons=0,points=0
@@ -31,6 +31,32 @@ for(const tier of ['both','T1','T2']){
     assert.equal(alpha.projectCsv(selection.projects,selection).split('\r\n').length,item.count+1)
     assert(alpha.snapshot(selection.projects[0]).includes('Project Snapshot'))
     reasons++
+  }
+  const large=subset.filter(r=>r.amount>=200000)
+  const spotlight=alpha.spotlightMetrics(subset)
+  assert.equal(spotlight.count,large.length)
+  assert.deepEqual(new Set(spotlight.wins.map(r=>r.id)),new Set(large.filter(r=>r.won).map(r=>r.id)))
+  assert.equal(Math.round(spotlight.wonValue*100),Math.round(large.filter(r=>r.won).reduce((sum,r)=>sum+r.amount,0)*100))
+  assert.equal(Math.round(spotlight.lostValue*100),Math.round(large.filter(r=>!r.won).reduce((sum,r)=>sum+r.amount,0)*100))
+  assert.equal((html.match(/data-alpha-spotlight-project="/g)||[]).length,spotlight.wins.length)
+  assert.equal(html.includes('class="alpha-threshold-line"'),tier!=='T2')
+  for(const filter of ['all','large','wins','losses']){
+    const model=alpha.networkModel(data.rows,tier,filter)
+    const expected=subset.filter(r=>filter==='large'?r.amount>=200000:filter==='wins'?Boolean(r.won):filter==='losses'?!r.won:true)
+    assert.deepEqual(new Set(model.projects.map(r=>r.id)),new Set(expected.map(r=>r.id)))
+    const graph=alpha.networkMarkup(model,filter)
+    assert(!graph.includes('NaN')&&!graph.includes('undefined'))
+    assert.equal((graph.match(/data-alpha-network-project="/g)||[]).length,expected.length)
+    assert.equal((graph.match(/class="alpha-network-link tier-link"/g)||[]).length,expected.length)
+    for(const hub of model.hubs){
+      const {projects,attributed}=alpha.matchingProjects(expected,tier,hub.key,hub.won)
+      assert.deepEqual(new Set(hub.projects.map(r=>r.id)),new Set(projects.map(r=>r.id)))
+      assert.equal(Math.round(hub.value*100),Math.round(projects.reduce((s,r)=>s+attributed(r),0)*100))
+      const hubId='hub-'+Number(hub.won)+'-'+hub.key
+      const connected=[...graph.matchAll(new RegExp('data-network-from="'+hubId+'" data-network-to="project-(\\d+)"','g'))].map(m=>Number(m[1]))
+      assert.deepEqual(new Set(connected),new Set(projects.map(r=>r.id)))
+      assert(graph.includes('data-drill-reason="'+hub.key+'" data-drill-won="'+Number(hub.won)+'"'))
+    }
   }
   const eligible=subset.filter(r=>r.gap!=null&&r.amount>0)
   assert.equal((html.match(/data-alpha-project="/g)||[]).length,eligible.length)

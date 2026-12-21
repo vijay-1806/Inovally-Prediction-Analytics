@@ -8,6 +8,7 @@ import { explainGroup, showExplanation } from './workspace.js'
 let projectReasons = {}
 let groupedPriceValues = {}
 
+const spotlightThreshold = 200000
 const tierNames = ['T1 · $100K+', 'T2 · $50K to under $100K', 'T3 · Under $50K']
 const reviewActions = {
   both:'Show comparable work and confirm crew availability before offering a price reduction.',
@@ -240,14 +241,16 @@ function alphaScatter(points) {
   const x=v=>left+Math.log10(v/minX)/Math.log10(maxX/minX)*width
   const y=v=>top+(maxY-Math.max(minY,Math.min(maxY,v)))/(maxY-minY)*height
   const zero=y(0)
+  const thresholdVisible = spotlightThreshold>=minX && spotlightThreshold<=maxX
   const xTicks=[50000,100000,200000,400000,800000,1500000].filter(t=>t>=minX&&t<=maxX)
   const yTicks=[minY,Math.round(minY/10)*5,0,maxY]
-  return `<div class="svg-mini-legend"><span><i style="background:var(--emerald)"></i>Won bid</span><span><i style="background:var(--solid)"></i>Lost bid</span><span>Dashed line = target margin</span></div>
+  return `<div class="svg-mini-legend"><span><i style="background:var(--emerald)"></i>Won bid</span><span><i style="background:var(--solid)"></i>Lost bid</span><span>Horizontal dashed line = target margin</span>${thresholdVisible?'<span><i class="alpha-threshold-key"></i>$200K threshold</span>':''}</div>
     <div class="alpha-scatter-scroll"><svg viewBox="0 0 ${W} ${H}" class="alpha-scatter" aria-label="Large-bid quoted prices and difference from planned profit margin">
     <rect x="${left}" y="${top}" width="${width}" height="${zero-top}" rx="5" fill="var(--emerald)" fill-opacity=".08"/>
     <rect x="${left}" y="${zero}" width="${width}" height="${top+height-zero}" rx="5" fill="var(--solid)" fill-opacity=".07"/>
     ${[...new Set(yTicks)].map(t=>`<line x1="${left}" y1="${y(t)}" x2="${W-right}" y2="${y(t)}" class="${t===0?'chart-ref':'chart-grid'}"/><text x="${left-9}" y="${y(t)+5}" text-anchor="end" class="chart-axis">${t>0?'+':''}${t} pp</text>`).join('')}
     ${xTicks.map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top+height}" class="chart-grid"/><text x="${x(t)}" y="${H-33}" text-anchor="middle" class="chart-axis">${t>=1e6?'$'+(t/1e6)+'M':'$'+(t/1000)+'K'}</text>`).join('')}
+    ${thresholdVisible?`<line x1="${x(spotlightThreshold)}" x2="${x(spotlightThreshold)}" y1="${top}" y2="${top+height}" class="alpha-threshold-line"/><text x="${x(spotlightThreshold)+7}" y="${top-7}" class="alpha-threshold-label">$200K threshold</text>`:''}
     ${[...points].sort((a,b)=>Number(a.won)-Number(b.won)).map(p=>`<circle cx="${x(p.x)}" cy="${y(p.y)}" r="${p.won?6:5}" fill="${p.won?'var(--emerald)':'var(--solid)'}" class="scatter-dot" tabindex="0" role="button" aria-label="${esc(p.label)}" data-alpha-project="${p.id}" ${tip(`<b>${esc(p.label)}</b><br>${dollars(p.x)}<br>Quoted margin: ${marginText(p.margin)} · Target: ${marginText(p.target)}<br>Difference from target: ${gapText(p.y)}<br>${p.won?'Won':'Lost'} · Click to inspect`)}/>`).join('')}
     <text x="${left+width/2}" y="${H-5}" text-anchor="middle" class="chart-axis-title">Quoted price (scale grows by multiples)</text>
     <text x="17" y="${top+height/2}" text-anchor="middle" transform="rotate(-90 17 ${top+height/2})" class="chart-axis-title">Quoted margin vs target (pp)</text>
@@ -340,6 +343,230 @@ function heroContext(rows) {
   return `Large bids ($50K+) represent ${pct(largeCount/totalProjects,1)} of projects and ${pct(largeLostValue/allLostValue,1)} of lost quoted dollars (${compactMoney(largeLostValue)}).`
 }
 
+function spotlightMetrics(rows) {
+  const projects = rows.filter(r=>r.amount>=spotlightThreshold)
+  const [count,rate,wonValue,lostValue] = totals(projects)
+  const wins = projects.filter(r=>r.won).sort((a,b)=>b.amount-a.amount)
+  const losses = projects.filter(r=>!r.won)
+  const quality = wins.filter(r=>groupedReasons.quality.ids.some(id=>recordedReasonIds(r).includes(id))).length
+  const averageGap = bids=>{
+    const values = bids.filter(r=>r.gap!=null).map(r=>r.gap)
+    return values.length?values.reduce((sum,n)=>sum+n,0)/values.length:null
+  }
+  return {projects,count,rate,wonValue,lostValue,wins,losses,quality,winGap:averageGap(wins),lossGap:averageGap(losses)}
+}
+
+function spotlight(rows) {
+  const m = spotlightMetrics(rows)
+  const gapLabel = gap=>gap==null?'Unavailable':`${gap>0?'+':''}${gap.toFixed(1)} pp`
+  const takeaway = m.wins.length
+    ? `${num(m.quality)} of ${num(m.wins.length)} wins cite quality or experience. Average margin gaps: ${gapLabel(m.winGap)} won vs. ${gapLabel(m.lossGap)} lost.`
+    : 'No $200K+ wins in this deal-size selection.'
+  return `<section class="alpha-spotlight" aria-labelledby="alpha-spotlight-title">
+    <div class="alpha-spotlight-heading"><div><h3 id="alpha-spotlight-title">$200K+ winning bids</h3><p>Closed bids of $200,000 or more in the selected deal-size group.</p></div><span class="alpha-spotlight-badge">${num(m.count)} projects</span></div>
+    <div class="alpha-spotlight-kpis">
+      ${executiveStat(num(m.wins.length),'Won bids')}${executiveStat(num(m.losses.length),'Lost bids')}${executiveStat(m.count?pct(m.rate,1):'—','Win rate')}${executiveStat(dollars(m.wonValue),'Won quotes')}${executiveStat(dollars(m.lostValue),'Lost quotes')}
+    </div>
+    <p class="alpha-spotlight-takeaway">${esc(takeaway)}</p>
+    ${m.wins.length?`<div class="alpha-spotlight-projects">${m.wins.map(r=>{
+      const ids = recordedReasonIds(r)
+      const drivers = ids.filter(id=>positiveReasons.has(id))
+      const other = ids.filter(id=>!positiveReasons.has(id))
+      return `<button type="button" class="alpha-spotlight-project" data-alpha-spotlight-project="${r.id}" aria-haspopup="dialog">
+        <span class="alpha-spotlight-project-head"><span class="outcome-pill won">Won</span><strong>${dollars(r.amount)}</strong></span>
+        <b class="alpha-spotlight-name">${esc(r.name||'Unnamed project')}</b>
+        <span class="alpha-spotlight-margin">${marginText(r.margin)} quoted / ${marginText(r.target)} target <b class="alpha-gap-badge ${r.gap==null?'':r.gap<0?'below':'above'}">${gapText(r.gap)}</b></span>
+        <span class="alpha-spotlight-driver-label">Recorded win drivers</span>
+        <span class="alpha-spotlight-tags">${drivers.map(id=>`<span>${esc(reasonCopy[id][0])}</span>`).join('')||'No confirmed win driver recorded'}</span>
+        ${other.length?`<small>Other recorded tags: ${esc(other.map(id=>reasonCopy[id][0]).join(', '))}</small>`:''}
+        <span class="alpha-spotlight-open">Inspect project ↗</span>
+      </button>`
+    }).join('')}</div>`:`<div class="alpha-spotlight-empty">${m.count?'No winning projects at or above $200K.':'No bids at or above $200K in this tier. Select All $50K+ or T1 to inspect them.'}</div>`}
+    <p class="chart-caption">Recorded reasons can overlap. Historical margin differences are descriptive.</p>
+  </section>`
+}
+
+const networkFilters = [['all','All $50K+'],['large','$200K+ Only'],['wins','Wins Only'],['losses','Losses Only']]
+const networkFilterLabel = filter=>networkFilters.find(([id])=>id===filter)?.[1]||networkFilters[0][1]
+function networkRows(rows, filter) {
+  return rows.filter(r=>filter==='large'?r.amount>=spotlightThreshold:filter==='wins'?Boolean(r.won):filter==='losses'?!r.won:true)
+}
+
+// Use the same grouped and raw CRM reason selections as Alpha's drill-down.
+function networkModel(rows, tier, filter='all') {
+  const projects = networkRows(cohortRows(rows,tier),filter)
+  const hubs = [true,false].flatMap(won=>{
+    const groups = Object.entries(groupedReasons).filter(([,reason])=>reason.won===won)
+    const groupedIds = new Set(groups.flatMap(([,reason])=>reason.ids))
+    const raw = reasonItems(projects,won).filter(item=>positiveReasons.has(item.id)===won&&!groupedIds.has(item.id))
+    const candidates = [...groups.map(([key])=>key),...raw.map(item=>String(item.id))]
+    return candidates.map(key=>{
+      const selection = matchingProjects(projects,tier,key,won)
+      return {key,won,label:selection.reason.label,projects:selection.projects,value:selection.projects.reduce((sum,r)=>sum+selection.attributed(r),0)}
+    }).filter(hub=>hub.projects.length).sort((a,b)=>won?b.projects.length-a.projects.length:b.value-a.value).slice(0,6)
+  })
+  const tiers = ['T1','T2'].map(key=>({key,projects:projects.filter(r=>r.tier===key)})).filter(group=>group.projects.length)
+  return {projects,hubs,tiers}
+}
+
+const networkWidth = 1200, networkHeight = 720
+function networkMarkup(model,filter) {
+  if (!model.projects.length) return '<div class="alpha-network-empty">No projects match this filter and selected deal-size tier.</div>'
+  const nodes = [], links = []
+  const projectNodes = new Map()
+  const maxAmount = Math.max(...model.projects.map(r=>r.amount))
+  const quoteTotal = bids=>bids.reduce((sum,r)=>sum+r.amount,0)
+  const summary = bids=>`${num(bids.length)} projects · ${dollars(quoteTotal(bids))}`
+  const nodeGroup = (id,attrs,content)=>`<g data-network-node="${id}" class="alpha-network-node" ${attrs}>${content}</g>`
+  const link = (a,b,kind)=>links.push(`<line class="alpha-network-link ${kind}" data-network-from="${a.id}" data-network-to="${b.id}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`)
+  const wrapLabel = text=>{
+    const lines = ['']
+    for (const word of text.split(' ')) {
+      const last = lines.length-1
+      if (lines[last] && (lines[last]+' '+word).length>22) lines.push(word)
+      else lines[last]+=(lines[last]?' ':'')+word
+    }
+    return lines
+  }
+  for (const [index,tier] of model.tiers.entries()) {
+    const top = model.tiers.length===1?150:90+index*295
+    const height = model.tiers.length===1?420:245
+    const center = {id:'tier-'+tier.key,x:600,y:top+height/2}
+    const [n,rate,wonValue,lostValue] = totals(tier.projects)
+    nodes.push(nodeGroup(center.id,`tabindex="0" aria-label="${esc(tierLabels[tier.key])}" ${tip(`<b>${esc(tierLabels[tier.key])}</b><br>${summary(tier.projects)}<br>${pct(rate,1)} won · ${dollars(wonValue)} won quotes<br>${dollars(lostValue)} lost quotes`)}`,`<rect class="alpha-network-tier" x="537" y="${center.y-35}" width="126" height="70" rx="10"/><text x="600" y="${center.y-13}" text-anchor="middle" class="alpha-network-tier-title">${tier.key}</text><text x="600" y="${center.y+7}" text-anchor="middle" class="alpha-network-count">${tier.key==='T1'?'$100K+':'$50K–&lt;$100K'}</text><text x="600" y="${center.y+26}" text-anchor="middle" class="alpha-network-count">${num(n)} bids</text>`))
+    for (const won of [true,false]) {
+      const bids = tier.projects.filter(r=>Boolean(r.won)===won).sort((a,b)=>b.amount-a.amount||a.id-b.id)
+      if (!bids.length) continue
+      const x0 = won?282:672, width=246
+      const cols = Math.max(1,Math.ceil(Math.sqrt(bids.length*width/height)))
+      const rowCount = Math.ceil(bids.length/cols)
+      const stepX = width/cols, stepY=height/rowCount
+      const kind = won?'won':'lost'
+      bids.forEach((r,i)=>{
+        const x=x0+(i%cols+.5)*stepX,y=top+(Math.floor(i/cols)+.5)*stepY
+        const id='project-'+r.id, point={id,x,y}
+        projectNodes.set(r.id,point)
+        const radius=Math.min(7.2,Math.max(3.3,3.3+4*Math.sqrt(r.amount/maxAmount)),Math.max(2.8,Math.min(stepX,stepY)*.39))
+        nodes.push(nodeGroup(id,`role="button" tabindex="0" data-alpha-network-project="${r.id}" aria-haspopup="dialog" aria-label="${esc((r.name||'Unnamed project')+' · '+dollars(r.amount)+' · '+kind)}" ${tip(`<b>${esc(r.name||'Unnamed project')}</b><br>${dollars(r.amount)} · ${won?'Won':'Lost'}<br>${esc(tierLabels[r.tier])}<br>Margin gap: ${gapText(r.gap)}<br>Click to inspect project`)}`,`<circle class="alpha-network-project ${kind}" cx="${x}" cy="${y}" r="${radius}"/>`))
+        link(center,point,'tier-link')
+      })
+    }
+  }
+  for (const won of [true,false]) {
+    const hubs = model.hubs.filter(hub=>hub.won===won)
+    hubs.forEach((hub,i)=>{
+      const point={id:'hub-'+Number(won)+'-'+hub.key,x:won?232:968,y:95+(i+.5)*530/hubs.length}
+      const radius=12+Math.min(9,Math.sqrt(hub.projects.length)*.7)
+      const kind=won?'won':'lost', labelX=won?207:993
+      const lines=wrapLabel(hub.label)
+      const textY=point.y-(lines.length-1)*10-2
+      nodes.push(nodeGroup(point.id,`role="button" tabindex="0" ${drillTrigger(hub.key,won)} data-network-filter="${filter}" aria-label="${esc(hub.label+' · '+num(hub.projects.length)+' projects')}" ${tip(`<b>${esc(hub.label)}</b><br>${num(hub.projects.length)} matching ${kind} projects<br>${dollars(hub.value)} ${won?'won quotes':'attributed lost quotes'}<br>Click to inspect linked projects`)}`,
+        `<circle cx="${point.x}" cy="${point.y}" r="${radius+5}" class="alpha-network-halo ${kind}"/><circle cx="${point.x}" cy="${point.y}" r="${radius}" class="alpha-network-hub ${kind}"/><text x="${labelX}" y="${textY}" text-anchor="${won?'end':'start'}" class="alpha-network-hub-label">${lines.map((line,j)=>`<tspan x="${labelX}" dy="${j?20:0}">${esc(line)}</tspan>`).join('')}<tspan x="${labelX}" dy="20" class="alpha-network-count">${num(hub.projects.length)} projects</tspan></text>`))
+      hub.projects.forEach(r=>link(point,projectNodes.get(r.id),kind+'-link'))
+    })
+  }
+  return `<div class="alpha-network-viewport"><svg class="alpha-network-svg" viewBox="0 0 ${networkWidth} ${networkHeight}" aria-label="Relationship network of ${num(model.projects.length)} bids, tiers and leading recorded reasons">
+    <text x="24" y="38" class="alpha-network-column won">WIN DRIVERS</text><text x="294" y="38" class="alpha-network-column won">WON BIDS</text><text x="600" y="38" text-anchor="middle" class="alpha-network-column">DEAL SIZE</text><text x="680" y="38" class="alpha-network-column lost">LOST BIDS</text><text x="1176" y="38" text-anchor="end" class="alpha-network-column lost">LOSS REASONS</text>
+    <g class="alpha-network-links">${links.join('')}</g><g class="alpha-network-nodes">${nodes.join('')}</g>
+  </svg></div>`
+}
+
+function networkPanel() {
+  return `<section class="card alpha-network-card" aria-labelledby="alpha-network-title">
+    <div class="alpha-network-heading"><div><h3 id="alpha-network-title">Win/loss relationship network</h3><p class="alpha-card-intro">Explore individual bids, deal-size tiers and leading recorded reasons. Select a hub to see its matching projects.</p></div></div>
+    <div class="alpha-network-controls"><div role="group" aria-label="Filter relationship network" class="alpha-network-filters">${networkFilters.map(([key,label])=>`<button type="button" data-network-filter-button="${key}" aria-pressed="${key==='all'}">${label}</button>`).join('')}</div><div class="alpha-network-navigation"><button type="button" data-network-zoom="out" aria-label="Zoom out">−</button><button type="button" data-network-zoom="in" aria-label="Zoom in">+</button><button type="button" data-network-reset>Reset view</button></div></div>
+    <div class="alpha-network-legend"><span><i class="alpha-network-legend-dot tier"></i> Deal-size tier</span><span><i class="alpha-network-legend-dot won"></i> Won project</span><span><i class="alpha-network-legend-dot lost"></i> Lost project</span><span><i class="alpha-network-legend-dot hub"></i> Reason / driver hub</span><span>Dot size follows quote value</span></div>
+    <div class="alpha-network-summary" aria-live="polite"></div><div class="alpha-network-graph"></div>
+    <p class="chart-caption">Hover to highlight direct connections. Drag to pan and scroll to zoom. Every project connects to its tier; hubs show the leading outcome-appropriate recorded reasons.</p>
+  </section>`
+}
+
+function installNetwork(root,rows,tier,filter='all') {
+  const graph=root.querySelector('.alpha-network-graph')
+  const summary=root.querySelector('.alpha-network-summary')
+  let currentFilter=filter, view={x:0,y:0,w:networkWidth,h:networkHeight}
+  let svg=null, nodes=[], links=[], drag=null, suppressClick=false
+  const applyView=()=>{
+    view.x=Math.max(0,Math.min(networkWidth-view.w,view.x))
+    view.y=Math.max(0,Math.min(networkHeight-view.h,view.y))
+    svg?.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`)
+  }
+  function resetView() {
+    view={x:0,y:0,w:networkWidth,h:networkHeight}
+    applyView()
+  }
+  function highlight(id) {
+    const connected=new Set(id?[id]:[])
+    links.forEach(line=>{
+      const a=line.dataset.networkFrom,b=line.dataset.networkTo
+      const active=Boolean(id&&(a===id||b===id))
+      line.classList.toggle('is-connected',active)
+      if(active){connected.add(a);connected.add(b)}
+    })
+    nodes.forEach(node=>node.classList.toggle('is-connected',connected.has(node.dataset.networkNode)))
+    svg?.classList.toggle('has-highlight',Boolean(id))
+  }
+  function zoom(factor,clientX,clientY) {
+    if(!svg) return
+    const matrix=svg.getScreenCTM()
+    if(!matrix) return
+    const point=svg.createSVGPoint()
+    point.x=clientX;point.y=clientY
+    const anchor=point.matrixTransform(matrix.inverse())
+    const w=Math.max(networkWidth/5,Math.min(networkWidth,view.w*factor))
+    const ratio=w/view.w
+    view={x:anchor.x+(view.x-anchor.x)*ratio,y:anchor.y+(view.y-anchor.y)*ratio,w,h:networkHeight*w/networkWidth}
+    applyView()
+  }
+  function render() {
+    const model=networkModel(rows,tier,currentFilter)
+    const [n,rate,wonValue,lostValue]=totals(model.projects)
+    summary.textContent=`${tierLabels[tier]} · ${num(n)} projects · ${num(model.projects.filter(r=>r.won).length)} won · ${num(model.projects.filter(r=>!r.won).length)} lost${n?' · '+pct(rate,1)+' won · '+compactMoney(wonValue+lostValue)+' quoted':''}`
+    graph.innerHTML=networkMarkup(model,currentFilter)
+    svg=graph.querySelector('svg')
+    nodes=[...graph.querySelectorAll('[data-network-node]')]
+    links=[...graph.querySelectorAll('[data-network-from]')]
+    resetView()
+    root.querySelectorAll('[data-network-filter-button]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.networkFilterButton===currentFilter)))
+    root.querySelectorAll('[data-network-zoom],[data-network-reset]').forEach(button=>button.disabled=!svg)
+    if(!svg)return
+    svg.addEventListener('pointerover',event=>{if(!drag?.started)highlight(event.target.closest('[data-network-node]')?.dataset.networkNode)})
+    svg.addEventListener('pointerout',event=>{const node=event.target.closest('[data-network-node]');if(node&&!node.contains(event.relatedTarget))highlight(null)})
+    svg.addEventListener('focusin',event=>highlight(event.target.closest('[data-network-node]')?.dataset.networkNode))
+    svg.addEventListener('focusout',()=>highlight(null))
+    svg.addEventListener('wheel',event=>{event.preventDefault();zoom(Math.exp(event.deltaY*.0015),event.clientX,event.clientY)},{passive:false})
+    svg.addEventListener('pointerdown',event=>{
+      if(event.button!==0)return
+      drag={id:event.pointerId,x:event.clientX,y:event.clientY,started:false}
+      suppressClick=false
+    })
+    svg.addEventListener('pointermove',event=>{
+      if(!drag||drag.id!==event.pointerId)return
+      if(event.buttons===0&&event.pointerType==='mouse'){drag=null;return}
+      const dx=event.clientX-drag.x,dy=event.clientY-drag.y
+      if(!drag.started&&Math.hypot(dx,dy)<5)return
+      if(!drag.started){drag.started=true;svg.setPointerCapture(event.pointerId);highlight(null)}
+      const scale=svg.getScreenCTM()?.a||1
+      view.x-=dx/scale;view.y-=dy/scale
+      drag.x=event.clientX;drag.y=event.clientY
+      applyView()
+    })
+    const endDrag=()=>{suppressClick=Boolean(drag?.started);drag=null}
+    svg.addEventListener('pointerup',endDrag)
+    svg.addEventListener('pointercancel',endDrag)
+    svg.addEventListener('pointerleave',()=>{if(!drag?.started)drag=null})
+    svg.addEventListener('click',event=>{if(suppressClick){event.stopPropagation();event.preventDefault();suppressClick=false}},true)
+  }
+  root.querySelectorAll('[data-network-filter-button]').forEach(button=>button.onclick=()=>{currentFilter=button.dataset.networkFilterButton;render()})
+  root.querySelector('[data-network-reset]').onclick=resetView
+  root.querySelectorAll('[data-network-zoom]').forEach(button=>button.onclick=()=>{
+    if(!svg)return
+    const rect=svg.getBoundingClientRect()
+    zoom(button.dataset.networkZoom==='in'?.8:1.25,rect.left+rect.width/2,rect.top+rect.height/2)
+  })
+  render()
+}
+
 function evidence(data, key, rows) {
   const { won, lost, amount, lossReasons, winReasons, averages, missingTargets } = data[key]
   const count = won + lost
@@ -379,7 +606,7 @@ function evidence(data, key, rows) {
   questionPanel('Dots below 0 pp show bids quoted below target profit margin, revealing where pricing concessions occur.','Quote size vs. margin gap',
     `<div class="alpha-margin-guide"><div><b>+${maxGap} pp · Above target</b><span>Above planned profit margin</span></div><div><b>0 pp · At target</b><span>Matches planned margin</span></div><div><b>−${Math.abs(minGap)} pp · Below target</b><span>Below planned profit margin</span></div></div>`+
     chartNote('pp = percentage points · Click any dot to inspect the project · Price scale grows by multiples.')+
-    alphaScatter(scatterPts)+`<small class="chart-caption">${num(scatterPts.length)} of ${num(count)} projects with a recorded price and margin gap.</small><div id="alpha-snapshot" class="alpha-snapshot" hidden aria-live="polite"></div>`) +
+    alphaScatter(scatterPts)+`<small class="chart-caption">${num(scatterPts.length)} of ${num(count)} projects with a recorded price and margin gap.</small><div id="alpha-snapshot" class="alpha-snapshot" hidden aria-live="polite"></div>`+spotlight(selected)) + networkPanel() +
   pair(
     questionPanel(`Lost bids average ${money(size[1])} versus ${money(size[0])} for wins, concentrating more quoted value in each loss.`,'Won vs. lost averages',chartNote('Hover over a measure for details. Click underlined measures for calculations.')+
       table(['Measure','Won','Lost'],[size,margin,gap.map(n=>-n),scopes].map((values,i)=>[
@@ -406,6 +633,7 @@ export function alpha({ alphaData, rows, reasonEvidence }) {
       <button type="button" class="method-btn" id="alpha-methodology">How the figures are calculated</button>
     </div>
     <div id="evidence"></div>
+    <dialog id="alpha-project-dialog" class="workspace-dialog alpha-project-dialog" aria-label="Project Snapshot"><div class="alpha-snapshot"></div></dialog>
     <dialog id="alpha-drill-dialog" class="alpha-drill-dialog workspace-dialog" aria-labelledby="alpha-drill-title">
       <div class="alpha-drill-header">
         <div class="alpha-drill-heading"><div><div class="alpha-drill-badges" data-drill-badges></div><h2 id="alpha-drill-title"></h2><p data-drill-count></p></div><button type="button" data-drill-close aria-label="Close project drill-down">×</button></div>
@@ -428,6 +656,8 @@ export function alpha({ alphaData, rows, reasonEvidence }) {
   const buttons = bar.querySelectorAll('[data-tier]')
   const box = $('#evidence')
   const dialog = $('#alpha-drill-dialog')
+  const projectDialog = $('#alpha-project-dialog')
+  let projectTrigger = null
   const search = dialog.querySelector('[data-drill-search]')
   const sort = dialog.querySelector('[data-drill-sort]')
   const tier = dialog.querySelector('[data-drill-tier]')
@@ -455,13 +685,13 @@ export function alpha({ alphaData, rows, reasonEvidence }) {
   }
 
   function renderDrill() {
-    selection = matchingProjects(rows,currentTier,drill.key,drill.won)
+    selection = matchingProjects(networkRows(rows,drill.filter),currentTier,drill.key,drill.won)
     const {reason,cohort,projects,attributed} = selection
     const quoted = projects.reduce((sum,r)=>sum+r.amount,0)
     const attributedValue = projects.reduce((sum,r)=>sum+attributed(r),0)
     const outcome = reason.won?'won':'lost'
     dialog.dataset.outcome = outcome
-    dialog.querySelector('[data-drill-badges]').innerHTML = `<span class="outcome-pill ${outcome}">${outcome.toUpperCase()}</span><span class="alpha-drill-tier-badge">${tierLabels[currentTier]}</span>`
+    dialog.querySelector('[data-drill-badges]').innerHTML = `<span class="outcome-pill ${outcome}">${outcome.toUpperCase()}</span><span class="alpha-drill-tier-badge">${tierLabels[currentTier]}</span>${drill.filter&&drill.filter!=='all'?'<span class="alpha-drill-tier-badge">'+networkFilterLabel(drill.filter)+'</span>':''}`
     dialog.querySelector('#alpha-drill-title').textContent = reason.label
     dialog.querySelector('[data-drill-count]').textContent = `Showing ${num(projects.length)} of ${num(cohort.length)} ${outcome} projects — ${reason.label}`
     dialog.querySelector('[data-drill-kpis]').innerHTML = [
@@ -478,7 +708,7 @@ export function alpha({ alphaData, rows, reasonEvidence }) {
   }
 
   function openDrill(target) {
-    drill = {key:target.dataset.drillReason,won:target.dataset.drillWon==='1',trigger:target}
+    drill = {key:target.dataset.drillReason,won:target.dataset.drillWon==='1',trigger:target,filter:target.dataset.networkFilter||'all'}
     search.value = ''
     sort.value = 'high'
     renderDrill()
@@ -532,6 +762,7 @@ export function alpha({ alphaData, rows, reasonEvidence }) {
   })
 
   function select(key, animate = true) {
+    const networkFilter=box.querySelector('[data-network-filter-button][aria-pressed="true"]')?.dataset.networkFilterButton||'all'
     currentTier = key
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tier === key)))
     syncSlidingPill(bar, 'button[aria-pressed="true"]', 'x')
@@ -539,6 +770,7 @@ export function alpha({ alphaData, rows, reasonEvidence }) {
     const tooltip = $('#solid-tip')
     if (tooltip) tooltip.hidden = true
     box.innerHTML = evidence(alphaData, key, rows)
+    installNetwork(box.querySelector('.alpha-network-card'),rows,key,networkFilter)
     const subset = cohortRows(rows,key)
     if (drill && dialog.open) renderDrill()
     box.querySelectorAll('[data-average]').forEach(button=>{
@@ -559,6 +791,24 @@ export function alpha({ alphaData, rows, reasonEvidence }) {
       box.classList.add('view-enter')
     }
   }
+  function inspectNetworkProject(target) {
+    const id=Number(target.dataset.alphaSpotlightProject??target.dataset.alphaNetworkProject)
+    const project=rows.find(r=>r.id===id)
+    if(!project)return
+    projectTrigger=target
+    projectDialog.querySelector('.alpha-snapshot').innerHTML=snapshot(project)
+    const tooltip=$('#solid-tip')
+    if(tooltip)tooltip.hidden=true
+    projectDialog.showModal()
+    projectDialog.querySelector('[data-close-snapshot]').focus({preventScroll:true})
+  }
+  projectDialog.addEventListener('click',event=>{
+    if(event.target===projectDialog||event.target.closest('[data-close-snapshot]'))projectDialog.close()
+  })
+  projectDialog.addEventListener('close',()=>{
+    if(projectTrigger?.isConnected)projectTrigger.focus({preventScroll:true})
+    projectTrigger=null
+  })
   function inspect(point) {
     const project = rows[Number(point.dataset.alphaProject)]
     const card = box.querySelector('#alpha-snapshot')
@@ -614,6 +864,8 @@ export function alpha({ alphaData, rows, reasonEvidence }) {
       openDrill(trigger)
       return
     }
+    const project = event.target.closest('[data-alpha-spotlight-project],[data-alpha-network-project]')
+    if(project){inspectNetworkProject(project);return}
     const point = event.target.closest('[data-alpha-project]')
     if (point) inspect(point)
     if (event.target.closest('[data-close-snapshot]')) {
@@ -630,6 +882,8 @@ export function alpha({ alphaData, rows, reasonEvidence }) {
       openDrill(trigger)
       return
     }
+    const networkProject = event.target.closest('[data-alpha-network-project]')
+    if(networkProject&&['Enter',' '].includes(event.key)){event.preventDefault();inspectNetworkProject(networkProject);return}
     const point = event.target.closest('[data-alpha-project]')
     if (point && ['Enter',' '].includes(event.key)) {
       event.preventDefault()
