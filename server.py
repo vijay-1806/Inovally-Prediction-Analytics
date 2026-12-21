@@ -264,14 +264,16 @@ class StandaloneHandler(SimpleHTTPRequestHandler):
         url = urlsplit(self.path)
         if self.headers.get("Host") not in self._allowed_hosts():
             return self.send_error(403)
+        if url.path in ("/supplements", "/data/supplements.json"):
+            return self.send_json(
+                json.dumps(self.server.application.supplemental_data()).encode("utf-8")
+            )
         if url.path in ALLOWLISTED_ASSETS or EVIDENCE_CHUNK_RE.match(url.path):
             return super().do_GET()
         params = parse_qs(url.query)
         try:
             if url.path == "/data":
                 body = self.server.application.data_bytes
-            elif url.path == "/supplements":
-                body = json.dumps(self.server.application.supplemental_data()).encode("utf-8")
             elif url.path == "/project-evidence":
                 body = self.server.application.project_evidence(int(params["id"][0]))
             else:

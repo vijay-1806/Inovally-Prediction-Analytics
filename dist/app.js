@@ -36,7 +36,7 @@ $('#resume-dashboard').addEventListener('click', () => {
 if (sessionStorage.getItem('solidDashboardClosed') === 'true') logoutDialog.showModal()
 
 async function start(){
-  const [data, supplements] = await Promise.all([get('/data'),get('/supplements')])
+  const [data, supplements] = await Promise.all([get('./data/dashboard_data.json'),get('./data/supplements.json')])
   data.supplements = supplements
   setPricing(supplements.pricingError ? null : supplements.pricing ?? JSON.parse(sessionStorage.getItem('solidPricing') || 'null'))
   data.rows.forEach((r,id)=>{r.id=id; r.scopes ??= []})

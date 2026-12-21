@@ -15,11 +15,11 @@ export function installWorkspace(data) {
   const dialog=$('#workspace-dialog'),body=$('#workspace-dialog-body'),command=$('#command-dialog'),cq=$('#command-query')
   let filters={query:'',line:'',tier:'',outcome:''},sort='amount',direction=-1,pins=read('solidReviewPins',[]),notes=read('solidReviewNotes',{}),selectedCommand=0,commands=[],currentPage=1,request=0,evidenceMetaPromise=null,evidenceChunks=new Map()
   async function loadEvidence(id){
-    evidenceMetaPromise ??= get('/data/evidence/meta.json')
+    evidenceMetaPromise ??= get('./data/evidence/meta.json')
     const meta=await evidenceMetaPromise
     const chunkIndex=Math.floor(id/meta.chunkSize), offset=id%meta.chunkSize
     if(!Number.isInteger(id)||id<0||id>=meta.count) throw new Error('Unknown project')
-    if(!evidenceChunks.has(chunkIndex)) evidenceChunks.set(chunkIndex,get('/data/evidence/'+chunkIndex+'.json'))
+    if(!evidenceChunks.has(chunkIndex)) evidenceChunks.set(chunkIndex,get('./data/evidence/'+chunkIndex+'.json'))
     const chunk=await evidenceChunks.get(chunkIndex)
     const item=chunk[offset]
     return {...item,fields:item.fields.map(([name,value])=>({name,value,description:meta.descriptions[name]}))}

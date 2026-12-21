@@ -1,7 +1,14 @@
 # Sigma & Alpha Dashboard (Inovally Prediction Analytics)
 
 Standalone copy of the **Sigma Dashboard** and **Alpha Dashboard**.
-Works both locally with Python's standard library (zero extra packages) and directly on **Vercel** as a fast static deployment (zero Python runtime or build step required).
+Works both locally with Python's standard library (zero extra packages) and on **GitHub Pages** (pure static deployment using relative paths so it works under a repo subpath).
+
+## GitHub Pages
+
+Deployed automatically from `./dist` via [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `main`.
+
+- All asset and data fetches use relative paths (`./style.css`, `./app.js`, `./assets/...`, `./data/...`), so the site works cleanly at `https://<user>.github.io/<repo>/`.
+- Project detail modals lazy-load chunked JSON files from `./data/evidence/` (100 projects per chunk).
 
 ## Run locally
 
@@ -10,17 +17,6 @@ python3 server.py
 ```
 
 Open **http://localhost:8766/** (pass a custom port as `python3 server.py 9000` or `PORT=9000`).
-
-## Deploy to Vercel
-
-1. Import this repository in Vercel.
-2. Keep the default settings — [vercel.json](vercel.json) configures everything automatically:
-   - **Framework Preset:** Other (`null`)
-   - **Build Command:** *(empty)*
-   - **Output Directory:** `dist`
-3. Deploy. `.vercelignore` excludes the local-only `server.py` and `/data`, while keeping `dist/` (including `dist/data/` and `dist/data/evidence/`) deployed as static assets.
-
-Rewrites map `/data` → `/data/dashboard_data.json` and `/supplements` → `/data/supplements.json`. Project detail modals lazy-load chunked JSON files from `/data/evidence/` (100 projects per chunk).
 
 ## Included
 
