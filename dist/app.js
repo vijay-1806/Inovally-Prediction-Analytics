@@ -42,7 +42,7 @@ if (sessionStorage.getItem('solidDashboardClosed') === 'true') logoutDialog.show
 async function start(){
   const [data, supplements] = await Promise.all([get('./data/dashboard_data.json'),get('./data/supplements.json')])
   data.supplements = supplements
-  setPricing(supplements.pricingError ? null : supplements.pricing ?? JSON.parse(sessionStorage.getItem('solidPricing') || 'null'))
+  setPricing(supplements.pricingError ? null : supplements.pricing ?? null)
   data.rows.forEach((r,id)=>{r.id=id; r.scopes ??= []})
   installTooltips()
   installWorkspace(data)
@@ -119,7 +119,7 @@ async function start(){
   })
   window.addEventListener('hashchange',render)
   render()
-  $('#live-status').textContent = 'Live'
+  $('#live-status').textContent = 'Locked snapshot'
   $('#live-status').classList.add('connected')
 }
 if (!sessionStorage.getItem('solidDashboardClosed')) {

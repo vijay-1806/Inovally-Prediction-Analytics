@@ -30,7 +30,7 @@ const definitions = {
   gap:'Quoted margin minus target margin, in percentage points. Groups are at or above target, up to 5 points below, over 5 to 10 below, and over 10 below.',
   band:'Compares quoted margin against the project’s target and minimum margin. At or above target, minimum to below target, and below minimum form the recorded bands.',
   price:'Groups by final quoted amount. '+sizeBands,
-  base:'Groups by original quote amount before later revisions. '+sizeBands,
+  base:'Groups by authoritative non-change-order bid value. This is not a frozen initial quote snapshot. '+sizeBands,
   margin:'Groups by project-level dollar-weighted quoted gross margin. '+marginBands,
   target:'Groups by dollar-weighted target gross margin. '+marginBands,
   floor:'Groups by dollar-weighted minimum gross margin. '+marginBands,
@@ -39,17 +39,17 @@ const definitions = {
   share:'Quoted labor divided by final quote. Groups are under 50%, 50–under 75%, 75–under 100%, 100%, and over 100%. Zero-dollar quotes have no recorded share.',
   crew:'Groups by recorded crew type: employees, contractors or mixed crews.',
   expense:'Groups by total estimated expense, which can include later changes. '+sizeBands,
-  scopes:'Each project appears under every recorded work scope it includes. Scope rows overlap and their dollars cannot be added.',
+  scopes:'Each project appears under every historical recorded scope name. This may include scope names from prior revisions; authoritative scope counts are separate. Scope rows overlap and their dollars cannot be added.',
   scopeCount:'Groups by the number of distinct work scopes recorded for a project.',
   phase:'Groups by project phase supplied through the optional project-details CSV.',
-  days:'Elapsed days from first quote to final decision. '+timeBands+' This is a historical, post-outcome measure.',
+  days:'Maximum recorded quote-to-close duration across authoritative primary rows. '+timeBands+' This is a historical, post-outcome measure.',
   prep:'Elapsed days to first quote. '+timeBands,
-  revisions:'Groups by recorded number of quote versions, with five or more grouped together.',
+  revisions:'Groups by the number of historical clean scope rows per opportunity, including revisions, with five or more grouped together.',
   volume:'Groups accounts by total bids in the locked portfolio: 1–4, 5–19 and 20+.',
   customer:'Groups by the recorded customer account name.',
   repeat:'Groups customers with one bid versus multiple bids in the locked portfolio.',
   pricing:'Groups by Green, Yellow or Red customer pricing level from a supplemental CRM export.',
-  history:'Groups by the recorded customer conversion-history segment using the locked portfolio.',
+  history:'Groups by the account’s full historical portfolio conversion; this is not a quote-time customer history measure.',
   typical:'Groups customers by their average quote across the locked portfolio. '+sizeBands,
   line:'Groups by recorded business line, such as single-family remodeling or new construction.',
   type:'Groups by recorded project type.',
@@ -109,8 +109,8 @@ function explainKpi(key,rows){
     ${table(['Deal size','Bids','Won','Lost','Win value','Lost value','Win rate','Lost rate'],tiers.map(g=>[
       esc(plain(g.a)),num(g.count),num(g.wins),num(g.losses),money(g.won),money(g.lost),pct(g.rate),pct(g.losses/g.count)
     ]))}
-    ${key==='total'?'<h3>Original brief comparison</h3><p>The brief used 3,490 bids totaling $129.2M, with average losses of $49.7K and wins of $19.7K. The current 3,491 closed bids average $46,336.88 lost and $22,008.55 won. The reason for the snapshot difference remains unconfirmed.</p>':''}
-    <p class="chart-caption">Source: the project-level Salesforce dataset, counting each opportunity once using its final Won or Lost outcome. The dashboard rounds dollar values for display.</p>`)
+    ${key==='total'?'<p>The earlier brief used a different snapshot whose underlying records are not available for reconciliation. Current figures use the audited raw export.</p>':''}
+    <p class="chart-caption">Source: the project-level Salesforce dataset, counting each opportunity once using its final Won or Lost outcome. Compact KPI values are rounded; dollar amounts in tables retain cents where present.</p>`)
 }
 
 function core(rows){
@@ -124,11 +124,11 @@ function core(rows){
       [kpiLabel('Win rate (count)','percent','winRate'),pct(s.rate,1),pct(s.dollarRate,1)+' dollar win rate','success',`${num(s.wins)} ÷ ${num(s.count)} bids. Dollar win rate is ${compactMoney(s.won)} ÷ ${compactMoney(total)} quoted.`],
       [kpiLabel('Lost rate (count)','percent','lossRate'),pct(s.losses/s.count,1),pct(s.lost/total,1)+' dollar loss rate','risk',`${num(s.losses)} ÷ ${num(s.count)} bids. Dollar loss rate is ${compactMoney(s.lost)} ÷ ${compactMoney(total)} quoted.`]
     ])+`<div class="core-grid">
-    ${panel(headingLabel('Average bid size','gavel'),chartNote('Total quoted dollars for each outcome divided by its number of projects. Bar lengths compare the two averages.')+miniBars([['Won',22008.55,'$22,009','1,476 bids'],['Lost',46336.88,'$46,337','2,015 bids']],'outcome'))}
-    <section class="card"><h3>${headingLabel('Win rate by deal size','bars')}</h3><p class="card-sub">Under $50K wins 47% of the time; $100K+ wins only 17%.</p>
+    ${panel(headingLabel('Average bid size','gavel'),chartNote('Total quoted dollars for each outcome divided by its number of projects. Bar lengths compare the two averages.')+miniBars([['Won',s.avgWon,money(s.avgWon),num(s.wins)+' bids'],['Lost',s.avgLost,money(s.avgLost),num(s.losses)+' bids']],'outcome'))}
+    <section class="card"><h3>${headingLabel('Win rate by deal size','bars')}</h3><p class="card-sub">Under $50K wins ${pct(groupBy(rows,'tier').find(g=>g.a.startsWith('T3')).rate,1)} of the time; $100K+ wins ${pct(groupBy(rows,'tier').find(g=>g.a.startsWith('T1')).rate,1)}.</p>
     ${chartNote(definitions.tier+' '+tableDescription)}<div id="sizes"></div></section></div>
     <div class="pair">
-      ${panel(headingLabel('Where lost dollars concentrate','pie'), chartNote('Each slice is the sum of lost project quote values in its tier divided by total portfolio lost value. The center is total lost value.')+`<div id="sig-donut"></div><small class="chart-caption">Bids of $50K+ represent 77% of lost value.</small>`)}
+      ${panel(headingLabel('Where lost dollars concentrate','pie'), chartNote('Each slice is the sum of lost project quote values in its tier divided by total portfolio lost value. The center is total lost value.')+`<div id="sig-donut"></div><small class="chart-caption">Bids of $50K+ represent ${pct(stats(rows.filter(r=>r.amount>=50000)).lost/s.lost,1)} of lost value.</small>`)}
       ${panel(headingLabel('Quarterly bidding trend','trend'), `<div class="tier-controls has-sliding-pill" id="trendMode"><button data-tmode="dollars" aria-pressed="true">Dollars</button><button data-tmode="count" aria-pressed="false">Bid count</button><button data-tmode="rate" aria-pressed="false">Win rate</button></div><div id="trend-description"></div><div id="sig-trend"></div>`)}
     </div>`
 }
@@ -189,10 +189,10 @@ function actionPlan(rows,reasons){
   const actions=[
     ['Check $50K+ bids before estimating','Confirm the budget, decision maker and award date before committing estimating hours.',`Bids of $50K+ accounted for ${pct(large.lost/portfolio.lost,1)} of portfolio lost value. Within those large bids, ${num(largeStalled.losses)} stalled projects represented ${compactMoney(largeStalled.lost)} in lost quotes. Earlier qualification can help identify bids that are unlikely to progress.`],
     ['Offer tiered scope options','Price essential work and optional upgrades separately so the buyer can stay within budget.',`Price or budget reasons were recorded on ${num(reasons[1].projects.length)} lost projects with ${compactMoney(reasons[1].value)} in combined quoted value. Separate scope options give customers more flexibility to fit their budget.`],
-    ['Fast-track repeat customers','Prioritize large bids from returning customers with a record of awarding Solid similar work.',`Solid won ${num(repeat.wins)} of ${num(repeat.count)} large bids (${pct(repeat.rate,1)}) from customers with multiple bids in the dataset, compared with ${num(single.wins)} of ${num(single.count)} (${pct(single.rate,1)}) for one-bid customers. This historical comparison supports reviewing customer history when prioritizing bids.`]
+    ['Review repeat-customer history','Prioritize large bids from returning customers with a record of awarding Solid similar work.',`Solid won ${num(repeat.wins)} of ${num(repeat.count)} large bids (${pct(repeat.rate,1)}) from customers with multiple bids in the dataset, compared with ${num(single.wins)} of ${num(single.count)} (${pct(single.rate,1)}) for one-bid customers. This historical comparison supports reviewing customer history when prioritizing bids.`]
   ]
   return heading('Loss drivers and actions to increase won value','Sales teams recorded these reasons. Each bid counts once per reason and may appear in several bars.','target')+
-    pair(panel(headingLabel('Top 3 reasons we lose','reasons'),chartNote('Each bar sums the full quoted amount of lost projects tagged with a matching reason. Click a reason to inspect its calculations and projects.')+reasons.map((reason,i)=>`<div class="reason-row"><div class="spread"><button class="explain-label" data-reason="${i}" title="View supporting projects" aria-label="Explain ${esc(reason.label)}">${esc(reason.label)}<span class="explain-cue" aria-hidden="true">↗</span></button><b>${millions(reason.value)}</b></div>${track(100*reason.value/Math.max(1,...reasons.map(r=>r.value)),'coral',i*60)}<p class="reason-description">${reason.description} <strong>${num(reason.projects.length)} lost bids · ${pct(reason.value/portfolio.lost,1)} of lost quote value.</strong></p></div>`).join(''),'sig-reasons'),
+    pair(panel(headingLabel('Three tracked loss-reason groups','reasons'),chartNote('Each bar sums the full quoted amount of lost projects tagged with a matching reason. Click a reason to inspect its calculations and projects.')+reasons.map((reason,i)=>`<div class="reason-row"><div class="spread"><button class="explain-label" data-reason="${i}" title="View supporting projects" aria-label="Explain ${esc(reason.label)}">${esc(reason.label)}<span class="explain-cue" aria-hidden="true">↗</span></button><b>${millions(reason.value)}</b></div>${track(100*reason.value/Math.max(1,...reasons.map(r=>r.value)),'coral',i*60)}<p class="reason-description">${reason.description} <strong>${num(reason.projects.length)} lost bids · ${pct(reason.value/portfolio.lost,1)} of lost quote value.</strong></p></div>`).join(''),'sig-reasons'),
       panel(headingLabel('Actions to raise the amount won','target'),actions.map(([title,body,evidence])=>`<div class="sig-action"><b>${title}</b><div>${body}</div><p class="action-evidence"><strong>Why this action</strong> ${evidence}</p></div>`).join('')))
 }
 
@@ -231,9 +231,9 @@ export function sigma({rows,supplements}){
   const tierColors={T1:'#dc2626',T2:'#d97706',T3:'#0d9488'}
   const tierLoss=['T1','T2','T3'].map(t=>{
     const sub=rows.filter(r=>r.tier===t&&!r.won)
-    return {label:t==='T1'?'T1 · $100K+':t==='T2'?'T2 · $50K–$100K':'T3 · Under $50K',value:sub.reduce((s,r)=>s+r.amount,0),color:tierColors[t],extra:`${num(sub.length)} lost bids`}
+    return {label:t==='T1'?'T1 · $100K+':t==='T2'?'T2 · $50K–under $100K':'T3 · Under $50K',value:sub.reduce((s,r)=>s+r.amount,0),color:tierColors[t],extra:`${num(sub.length)} lost bids`}
   })
-  $('#sig-donut').innerHTML=donutChart(tierLoss,{centerTop:'$93.4M',centerSub:'Lost value',size:230,formatVal:money})
+  $('#sig-donut').innerHTML=donutChart(tierLoss,{centerTop:millions(tierLoss.reduce((sum,t)=>sum+t.value,0)),centerSub:'Lost value',size:230,formatVal:money})
   const qMap=new Map()
   for(const r of rows){
     if(!r.date||r.date.length<7) continue

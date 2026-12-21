@@ -49,10 +49,10 @@ export const dimensions = {
   customer:['Customer',r=>r.customer],
   repeat:['Customer group · repeat bids',r=>r.customerBids===1?'One bid':'Multiple bids'],
   volume:['Customer group · bid count',r=>r.customerBids>=20?'20+ bids':r.customerBids>=5?'5–19 bids':'1–4 bids'],
-  history:['Customer group · past wins',r=>r.history],
+  history:['Customer group · historical conversion',r=>r.history],
   typical:['Customer group · average bid',r=>sizeBand(r.customerAverage)],
   price:['Total quoted price',r=>sizeBand(r.amount)],
-  base:['Original quote amount',r=>sizeBand(r.base)],
+  base:['Base bid amount (excluding change orders)',r=>sizeBand(r.base)],
   margin:['Quoted margin',r=>marginBand(r.margin)],
   target:['Target margin',r=>marginBand(r.target)],
   floor:['Minimum margin',r=>marginBand(r.floor)],
@@ -71,12 +71,12 @@ export const dimensions = {
   expense:['Total estimated expense',r=>sizeBand(r.expense)],
   crew:['Crew type',r=>({W2:'Employees','1099':'Contractors',Both:'Mixed crew'})[r.crew]],
   scopes:['Scope of work',r=>r.scopes.length?r.scopes:[unknown]],
-  scopeCount:['Number of scopes',r=>r.scopeCount===0?unknown:String(r.scopeCount)],
+  scopeCount:['Number of scopes',r=>r.scopeCount==null?unknown:String(r.scopeCount)],
   type:['Project type',r=>r.type],
   structure:['Bid structure',r=>({FB:'Fixed bid',HB:'Hourly bid'})[r.structure]],
   prep:['Days to first quote',r=>timing(r.prep)],
-  days:['Quote to close',r=>timing(r.days)],
-  revisions:['Quote versions',r=>r.revisions>=5?'5 or more':String(r.revisions)],
+  days:['Recorded quote to close',r=>timing(r.days)],
+  revisions:['Historical scope records',r=>r.revisions>=5?'5 or more':String(r.revisions)],
   season:['Quote season',r=>r.season],
   year:['Quote year',r=>r.date?.slice(0,4)],
   month:['Quote month',r=>r.date?.slice(0,7)]
@@ -91,7 +91,7 @@ const presets = [
   ['Quote season','season',''],
   ['Customer history','history',''],
   ['Project type & scope count','type','scopeCount'],
-  ['Quote versions & turnaround','revisions','prep'],
+  ['Historical scope records & turnaround','revisions','prep'],
   ['Phase & labor cost','phase','cost'],
   ['Price tier & labor share','band','share'],
   ['Customer & repeat bids','customer','volume'],
@@ -109,7 +109,7 @@ export function stats(rows){
 
 function labels(row,key){
   const value = dimensions[key][1](row) ?? unknown
-  return Array.isArray(value)?value:[value]
+  return Array.isArray(value)?[...new Set(value)]:[value]
 }
 
 export function groupBy(rows, first, second){
@@ -127,7 +127,7 @@ export function groupBy(rows, first, second){
 }
 
 export function loadDetails(supplements={}){
-  extra ??= supplements.detailsError ? {} : supplements.details ?? JSON.parse(sessionStorage.getItem('solidDetails')||'{}')
+  extra = supplements.detailsError ? {} : supplements.details ?? {}
 }
 
 export function explorer(){
@@ -223,11 +223,11 @@ export function setupExplorer(rows,phaseOne=false,supplements={}){
     if(keys.has('pricing')) notes.unshift('Unmatched projects have no verified customer level.')
     if(keys.has('scopes')) notes.unshift('Scope rows show whole projects and can overlap. Do not add their dollar totals.')
     if(['sales','owner','estimator'].some(key=>keys.has(key))) notes.unshift('Compare similar project sizes and scopes before using team results for coaching.')
-    if(keys.has('volume')||keys.has('typical')) notes.unshift('Customer groups use each account’s full history across all 3,491 projects.')
+    if(keys.has('volume')||keys.has('typical')) notes.unshift('Customer groups use each account’s full history across the locked portfolio.')
     if(keys.has('labor')||keys.has('expense')) notes.unshift('Quoted labor value and total expense can include later changes.')
     if(keys.has('year')) notes.push('2023 and 2026 cover partial years. Undated bids appear separately.')
     if(keys.has('season')) notes.unshift('Minnesota winter runs November through March by quote date. Older start dates are unreliable.')
-    if(keys.has('days')||keys.has('revisions')) notes.unshift('Final closing time and quote versions describe past projects and can include later changes.')
+    if(keys.has('days')||keys.has('revisions')) notes.unshift('Recorded closing duration and historical scope rows describe past projects and can include later revisions.')
     $('#groupNotes').innerHTML=`<small>${notes.join(' ')}</small>`
     renderTable()
   }

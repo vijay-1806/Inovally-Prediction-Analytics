@@ -1,5 +1,7 @@
 # Sigma & Alpha Dashboard — Data & Metric Explanation Guide
 
+> **Audit update:** The original interface descriptions in this guide predate the current Alpha drill-down and Insights features. For current figures, corrected field definitions, complete source traceability and validation limitations, use the [authenticity audit](AUTHENTICITY_AUDIT.md) and [detailed reconciliation](AUTHENTICITY_RECONCILIATION.md).
+
 This guide explains **every number, chart, table, filter, label, formula, and caveat** currently displayed on the **Sigma** and **Alpha** dashboards — without requiring any ML models, Python libraries, or access to the upstream pipeline repository.
 
 All supporting non-ML reference tables and lineage metadata live in [`docs/reference/`](reference/).

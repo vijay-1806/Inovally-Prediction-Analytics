@@ -1,8 +1,8 @@
 export const $ = selector => document.querySelector(selector)
 export const num = n => n.toLocaleString('en-US')
-export const money = n => '$' + num(Math.round(n))
+export const money = n => n == null || !Number.isFinite(n) ? '—' : n.toLocaleString('en-US', {style:'currency',currency:'USD',minimumFractionDigits:Math.abs(n-Math.round(n))<1e-8?0:2,maximumFractionDigits:2})
 export const compactMoney = n => Math.abs(n) >= 1e6 ? (n < 0 ? '-' : '') + '$' + (Math.abs(n) / 1e6).toFixed(2) + 'M' : money(n)
-export const pct = (n, digits=2) => (100*n).toFixed(digits) + '%'
+export const pct = (n, digits=2) => n == null || !Number.isFinite(n) ? '—' : (100*n).toFixed(digits) + '%'
 export const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const headingIcons = {
   gavel:'<g transform="rotate(-45 12 12)"><rect x="4" y="3" width="12" height="7" rx="1"/><path d="M7 3v7M13 3v7M9 10v10a1 1 0 0 0 2 0V10"/></g><path d="M2 22h11M4 19h7v3"/>',
@@ -48,9 +48,6 @@ export const bars = (rows,max=Math.max(...rows.map(row=>row[1]))) => {
     <b>${money(amount)}</b><small>${detail}</small></div>`
   }).join('')
 }
-export const flags = `<details><summary>Two open questions for the Salesforce team</summary>
-  <ol><li>Why does the Salesforce snapshot show $129.2M across 3,490 projects while the locked file shows $125.85M across 3,491?</li>
-  <li>Can Salesforce provide Customer Pricing Level (Green / Yellow / Red) and a labor-cost-only field? Both are missing from the locked exports.</li></ol></details>`
 export const field = (label,id,options) => `<label>${label}<select id="${id}" name="${id}">${options.map(option=>{
   const [value,name] = Array.isArray(option) ? option : [option,option]
   return `<option value="${esc(value)}">${esc(name)}</option>`

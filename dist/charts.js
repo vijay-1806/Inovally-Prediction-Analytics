@@ -174,7 +174,7 @@ export function trendChart(series, mode = 'dollars') {
     const lv = mode === 'count' ? d.count - d.wins : d.lostVal
     const wy = yAt(wv), wh = padT + ph - wy
     const ly = yAt(wv + lv), lh = wy - ly
-    const tip = `<b>${esc(d.label)}</b><br>Won: ${mode === 'count' ? num(wv) : shortMoney(wv)}<br>Lost: ${mode === 'count' ? num(lv) : shortMoney(lv)}<br>Win rate: ${pct(d.rate, 1)}`
+    const tip = `<b>${esc(d.label)}</b><br>Won: ${mode === 'count' ? num(wv) : money(wv)}<br>Lost: ${mode === 'count' ? num(lv) : money(lv)}<br>Win rate: ${pct(d.rate, 1)}`
     const label = `${d.label}, won ${mode === 'count' ? num(wv) : money(wv)}, lost ${mode === 'count' ? num(lv) : money(lv)}`
     const hitHeight = Math.max(8, wh + lh)
     return `<g class="chart-bar-group" tabindex="0" aria-label="${esc(label)}" ${tipAttr(tip)}>
