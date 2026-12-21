@@ -1,5 +1,5 @@
-import { $, num, money, pct, esc, panel, pair, cards, table, track, miniBars, field, syncSlidingPill, chartNote } from './ui.js'
-import { dimensions, groupBy, loadDetails } from './explorer.js'
+import { $, num, money, compactMoney, pct, esc, panel, pair, cards, table, track, miniBars, field, syncSlidingPill, chartNote, headingLabel } from './ui.js'
+import { dimensions, groupBy, loadDetails, stats } from './explorer.js'
 import { donutChart, trendChart } from './charts.js'
 import { explainGroup } from './workspace.js'
 
@@ -63,7 +63,7 @@ const definitions = {
   year:'Groups by first-quote calendar year. 2023 and 2026 are partial years.',
   month:'Groups by first-quote calendar month.'
 }
-const tableDescription = 'Each row counts the projects matching its group. Win rate is won bids ÷ total bids. Average win and loss are the respective quoted dollars ÷ outcome counts. Lost value sums all lost quotes in the group; the red bar is relative to the largest loss value in this table. Click a group name to see calculations, deal sizes and recorded loss reasons.'
+const tableDescription = 'Each row counts the projects matching its group. Win and lost rates are the respective outcome counts ÷ total bids. Win value sums won quotes and lost value sums lost quotes. The red bar compares lost values across the table. Click a group name to see average bid sizes, calculations and recorded loss reasons.'
 const labels = {
   'T1 · $100K+':'$100K+', 'T2 · $50K to under $100K':'$50K to under $100K','T3 · Under $50K':'Under $50K',
   'Floor to Target':'Minimum to below target','Above Target':'At or above target','Below Floor':'Below minimum',
@@ -71,43 +71,48 @@ const labels = {
 }
 const plain = value=>labels[value]||value
 const millions = n=>'$'+(n/1e6).toFixed(1)+'M'
-const heading=(number,title,sub)=>`<div class="step"><span>${number}</span><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div></div>`
+const heading=(title,sub,icon)=>`<div class="step"><div><h2>${headingLabel(title,icon)}</h2>${sub?`<small>${sub}</small>`:''}</div></div>`
 const pills=(items,id)=>`<div class="tier-controls" id="${id}">${items.map(([label],i)=>`<button data-choice="${i}" aria-pressed="${i===0}">${esc(label)}</button>`).join('')}</div>`
 const info=`<button class="sig-info" aria-label="Compare the original brief with this report" popovertarget="snapshot">i</button>
   <div id="snapshot" popover><b>Why the averages changed</b>
   <p>The brief used 3,490 bids totaling $129.2M, with average losses of $49.7K and wins of $19.7K.</p>
   <p>These 3,491 closed bids average $46,336.88 lost and $22,008.55 won. The reason for the snapshot difference remains unconfirmed.</p></div>`
 
-function core(){
-  return heading(1,'Wins vs. losses by deal size','Larger projects account for most missed revenue.')+
+function core(rows){
+  const s=stats(rows)
+  const total=s.won+s.lost
+  return heading('Bid outcomes by deal size','Compare the amount won and lost, conversion rates, and average bid sizes.','bars')+
     cards([
-      ['Total quoted '+info,'$125.85M','3,491 closed bids','','Sum of final quoted amounts for all won and lost projects.'],
-      ['Lost value','$93.37M','2,015 lost bids','risk','Sum of final quoted amounts for projects marked Lost.'],
-      ['Win rate (count)','42.3%','25.8% dollar win rate · 1,476 wins','success','1,476 ÷ 3,491 bids. Dollar win rate is $32.48M won ÷ $125.85M quoted.'],
-      ['Loss vs. win size','2.11×','$24,328 larger on average','','Average lost bid ($46,336.88) ÷ average won bid ($22,008.55).']
+      [headingLabel('Total quoted','money')+info,compactMoney(total),num(s.count)+' closed bids','','Sum of final quoted amounts for all won and lost projects.'],
+      ['Win value',compactMoney(s.won),num(s.wins)+' won bids','success','Sum of final quoted amounts for projects marked Won.','win'],
+      ['Lost value',compactMoney(s.lost),num(s.losses)+' lost bids','risk','Sum of final quoted amounts for projects marked Lost.','loss'],
+      ['Win rate (count)',pct(s.rate,1),pct(s.dollarRate,1)+' dollar win rate','success',`${num(s.wins)} ÷ ${num(s.count)} bids. Dollar win rate is ${compactMoney(s.won)} ÷ ${compactMoney(total)} quoted.`,'percent'],
+      ['Lost rate (count)',pct(s.losses/s.count,1),pct(s.lost/total,1)+' dollar loss rate','risk',`${num(s.losses)} ÷ ${num(s.count)} bids. Dollar loss rate is ${compactMoney(s.lost)} ÷ ${compactMoney(total)} quoted.`,'percent']
     ])+`<div class="core-grid">
-    ${panel('<span class="bid-card-title"><svg class="bid-gavel" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="4" y="3" width="12" height="7" rx="1"/><path d="M7 3v7M13 3v7M9 10v10a1 1 0 0 0 2 0V10"/></g><path d="M2 22h11M4 19h7v3"/></svg>Average bid size</span>',chartNote('Total quoted dollars for each outcome divided by its number of projects. Bar lengths compare the two averages.')+miniBars([['Won',22008.55,'$22,009','1,476 bids'],['Lost',46336.88,'$46,337','2,015 bids']],'outcome'))}
-    <section class="card"><h3>Win rate by deal size</h3><p class="card-sub">Under $50K wins 47% of the time; $100K+ wins only 17%.</p>
+    ${panel(headingLabel('Average bid size','gavel'),chartNote('Total quoted dollars for each outcome divided by its number of projects. Bar lengths compare the two averages.')+miniBars([['Won',22008.55,'$22,009','1,476 bids'],['Lost',46336.88,'$46,337','2,015 bids']],'outcome'))}
+    <section class="card"><h3>${headingLabel('Win rate by deal size','bars')}</h3><p class="card-sub">Under $50K wins 47% of the time; $100K+ wins only 17%.</p>
     ${chartNote(definitions.tier+' '+tableDescription)}<div id="sizes"></div></section></div>
     <div class="pair">
-      ${panel('Where lost dollars concentrate', chartNote('Each slice is the sum of lost project quote values in its tier divided by total portfolio lost value. The center is total lost value.')+`<div id="sig-donut"></div><small class="chart-caption">Bids of $50K+ represent 77% of lost value.</small>`)}
-      ${panel('Quarterly bidding trend', `<div class="tier-controls has-sliding-pill" id="trendMode"><button data-tmode="dollars" aria-pressed="true">Dollars</button><button data-tmode="count" aria-pressed="false">Bid count</button><button data-tmode="rate" aria-pressed="false">Win rate</button></div><div id="trend-description"></div><div id="sig-trend"></div>`)}
+      ${panel(headingLabel('Where lost dollars concentrate','pie'), chartNote('Each slice is the sum of lost project quote values in its tier divided by total portfolio lost value. The center is total lost value.')+`<div id="sig-donut"></div><small class="chart-caption">Bids of $50K+ represent 77% of lost value.</small>`)}
+      ${panel(headingLabel('Quarterly bidding trend','trend'), `<div class="tier-controls has-sliding-pill" id="trendMode"><button data-tmode="dollars" aria-pressed="true">Dollars</button><button data-tmode="count" aria-pressed="false">Bid count</button><button data-tmode="rate" aria-pressed="false">Win rate</button></div><div id="trend-description"></div><div id="sig-trend"></div>`)}
     </div>`
 }
 
 function showTable(id,groups,rows,keys,initial='lost'){
   const box=$(id)
-  const columns=[['group','Group'],['count','Total Bids'],['rate','Win Rate'],['avgWon','Avg Win / Avg Loss'],['lost','Lost Value']]
+  const columns=[['group','Group'],['count','Total Bids'],['rate','Win Rate'],['lostRate','Lost Rate'],['won','Win Value'],['lost','Lost Value']]
   let key=initial,dir=-1
   const max=Math.max(1,...groups.map(g=>g.lost))
-  for(const g of groups) g.group=[plain(g.a),plain(g.b)].filter(Boolean).join(' · ')
+  for(const g of groups){
+    g.group=[plain(g.a),plain(g.b)].filter(Boolean).join(' · ')
+    g.lostRate=g.losses/g.count
+  }
   function draw(){
     const sorted=[...groups]
     if(key) sorted.sort((a,b)=>a[key]==null||b[key]==null ? Number(a[key]==null)-Number(b[key]==null) :
       dir*(key==='group'?a.group.localeCompare(b.group):a[key]-b[key]))
-    const avg=n=>n==null?'—':money(n)
     box.innerHTML=table(columns.map(([k,title])=>`<button data-key="${k}" aria-label="Sort by ${title}" title="Sort by ${title}">${title}</button>`),
-      sorted.map((g,i)=>[`<button class="explain-label" data-explain-row="${i}" aria-label="Explain ${esc(g.group)}" title="View explanation">${esc(g.group)}<span class="explain-cue" aria-hidden="true">↗</span></button>`,num(g.count),pct(g.rate),`<span class="good">${avg(g.avgWon)}</span> / ${avg(g.avgLost)}`,
+      sorted.map((g,i)=>[`<button class="explain-label" data-explain-row="${i}" aria-label="Explain ${esc(g.group)}" title="View explanation">${esc(g.group)}<span class="explain-cue" aria-hidden="true">↗</span></button>`,num(g.count),pct(g.rate),pct(g.lostRate),`<span class="good">${money(g.won)}</span>`,
         money(g.lost)+track(100*g.lost/max)]),'sig-table')
     box.querySelectorAll('[data-explain-row]').forEach(button=>{
       button.onclick=()=>{
@@ -129,32 +134,50 @@ function showTable(id,groups,rows,keys,initial='lost'){
   draw()
 }
 
-function actionPlan(rows){
-  const reasons=[
-    ['Stalled / No Decision','On hold without explanation','No decision after 60 days'],
-    ['Price / Over Budget','Price above competitors','Over the owner’s budget'],
-    ['Regular subcontractor or in-house crew','Regular subcontractor or in-house crew']
-  ].map(([label,...tags])=>[label,rows.reduce((sum,r)=>sum+(!r.won&&r.lossReasons.some(reason=>tags.includes(reason))?r.amount:0),0)])
+function recordedReasons(rows){
+  return [
+    ['Stalled / No Decision','Project placed on hold or no award decision after 60 days.','On hold without explanation','No decision after 60 days'],
+    ['Price / Over Budget','The recorded quote exceeded competitor pricing or the owner’s budget.','Price above competitors','Over the owner’s budget'],
+    ['Regular subcontractor or in-house crew','The customer chose its regular subcontractor or an internal crew.','Regular subcontractor or in-house crew']
+  ].map(([label,description,...tags])=>{
+    const projects=rows.filter(r=>!r.won&&r.lossReasons.some(reason=>tags.includes(reason)))
+    return {label,description,tags,projects,value:projects.reduce((sum,r)=>sum+r.amount,0)}
+  })
+}
+
+function actionPlan(rows,reasons){
+  const portfolio=stats(rows)
+  const large=stats(rows.filter(r=>r.amount>=50000))
+  const largeStalled=stats(reasons[0].projects.filter(r=>r.amount>=50000))
+  const repeat=stats(rows.filter(r=>r.amount>=50000&&r.customerBids>1))
+  const single=stats(rows.filter(r=>r.amount>=50000&&r.customerBids===1))
   const actions=[
-    ['Check $50K+ bids before estimating','Confirm the budget, decision maker and award date before committing estimating hours.'],
-    ['Offer tiered scope options','Price essential work and optional upgrades separately so the buyer can stay within budget.'],
-    ['Fast-track repeat customers','Prioritize large bids from returning customers who have awarded Solid similar work.']
+    ['Check $50K+ bids before estimating','Confirm the budget, decision maker and award date before committing estimating hours.',`Bids of $50K+ accounted for ${pct(large.lost/portfolio.lost,1)} of portfolio lost value. Within those large bids, ${num(largeStalled.losses)} stalled projects represented ${compactMoney(largeStalled.lost)} in lost quotes. Earlier qualification can help identify bids that are unlikely to progress.`],
+    ['Offer tiered scope options','Price essential work and optional upgrades separately so the buyer can stay within budget.',`Price or budget reasons were recorded on ${num(reasons[1].projects.length)} lost projects with ${compactMoney(reasons[1].value)} in combined quoted value. Separate scope options give customers more flexibility to fit their budget.`],
+    ['Fast-track repeat customers','Prioritize large bids from returning customers with a record of awarding Solid similar work.',`Solid won ${num(repeat.wins)} of ${num(repeat.count)} large bids (${pct(repeat.rate,1)}) from customers with multiple bids in the dataset, compared with ${num(single.wins)} of ${num(single.count)} (${pct(single.rate,1)}) for one-bid customers. This historical comparison supports reviewing customer history when prioritizing bids.`]
   ]
-  return heading(4,'Why do we lose, and how can we win larger deals?','Sales teams recorded these reasons. Each bid counts once per reason and may appear in several bars.')+
-    pair(panel('Top 3 reasons we lose',chartNote('Each bar sums the full quoted amount of lost projects tagged with a matching reason. Stalled combines holds and no decisions after 60 days; price combines competitor pricing and over-budget tags. Bar lengths are relative to the largest category.')+reasons.map(([label,n],i)=>`<div data-tip="${esc(`<b>${label}</b><br>${money(n)} in lost quote value`)}"><div class="spread"><span>${label}</span><b>${millions(n)}</b></div>${track(100*n/reasons[0][1],'coral',i*60)}</div>`).join(''),'sig-reasons'),
-      panel('Top 3 actions to raise won deal size',actions.map(([title,body],i)=>`<div class="sig-action"><b>${i+1}. ${title}</b><div>${body}</div></div>`).join('')))
+  return heading('Loss drivers and actions to increase won value','Sales teams recorded these reasons. Each bid counts once per reason and may appear in several bars.','target')+
+    pair(panel(headingLabel('Top 3 reasons we lose','reasons'),chartNote('Each bar sums the full quoted amount of lost projects tagged with a matching reason. Click a reason to inspect its calculations and projects.')+reasons.map((reason,i)=>`<div class="reason-row"><div class="spread"><button class="explain-label" data-reason="${i}" title="View supporting projects" aria-label="Explain ${esc(reason.label)}">${esc(reason.label)}<span class="explain-cue" aria-hidden="true">↗</span></button><b>${millions(reason.value)}</b></div>${track(100*reason.value/Math.max(1,...reasons.map(r=>r.value)),'coral',i*60)}<p class="reason-description">${reason.description} <strong>${num(reason.projects.length)} lost bids · ${pct(reason.value/portfolio.lost,1)} of lost quote value.</strong></p></div>`).join(''),'sig-reasons'),
+      panel(headingLabel('Actions to raise the amount won','target'),actions.map(([title,body,evidence])=>`<div class="sig-action"><b>${title}</b><div>${body}</div><p class="action-evidence"><strong>Why this action</strong> ${evidence}</p></div>`).join('')))
 }
 
 export function sigma({rows,supplements}){
   loadDetails(supplements)
+  const reasons=recordedReasons(rows)
   const options=[...new Set([...factors.flatMap(f=>f.slice(1)),...Object.keys(dimensions)])].map(option)
   $('#page').innerHTML=`<div class="sigma">
-    ${core()}
-    ${heading(2,'Performance by business driver','Select a category to compare win rates and lost dollars.')}
-    ${panel('Driver Scorecard',chartNote(tableDescription)+pills(factors,'scorePills')+'<div class="sig-tools"><strong id="finding" aria-live="polite"></strong><div id="measure"></div></div><div id="score-description"></div><div id="scores"></div>')}
-    ${heading(3,'Compare two drivers together','Spot where specific combinations outperform or fall behind.')}
-    ${panel('Two-Factor Comparison',chartNote('Projects are grouped by both selected drivers simultaneously. '+tableDescription)+pills(presets,'comboPills')+'<div class="inputs">'+field('First driver','primary',options)+field('Second driver','secondary',options)+'<label>Search<input id="groupSearch" type="search" placeholder="Filter rows…"></label></div><p id="comparison" aria-live="polite"></p><div id="combo-description"></div><div id="combined"></div>')}
-    ${actionPlan(rows)}</div>`
+    ${core(rows)}
+    ${heading('Individual factor analysis','Analyze sales team, price, labor cost, scope, phase, customers and customer groups, and business line.','factors')}
+    ${panel(headingLabel('Driver Scorecard','factors'),chartNote(tableDescription)+pills(factors,'scorePills')+'<div class="sig-tools"><strong id="finding" aria-live="polite"></strong><div id="measure"></div></div><div id="score-description"></div><div id="scores"></div>')}
+    ${heading('Combined factor analysis','Compare deal outcomes and values across combinations of two factors.','compare')}
+    ${panel(headingLabel('Two-Factor Comparison','compare'),chartNote('Projects are grouped by both selected drivers simultaneously. '+tableDescription)+pills(presets,'comboPills')+'<div class="inputs">'+field('First driver','primary',options)+field('Second driver','secondary',options)+'<label>Search<input id="groupSearch" type="search" placeholder="Filter rows…"></label></div><p id="comparison" aria-live="polite"></p><div id="combo-description"></div><div id="combined"></div>')}
+    ${actionPlan(rows,reasons)}</div>`
+  $('#page').querySelectorAll('[data-reason]').forEach(button=>{
+    button.onclick=()=>{
+      const reason=reasons[Number(button.dataset.reason)]
+      explainGroup(reason.label,reason.projects,rows,'Lost projects with one or more of these recorded reason tags: '+reason.tags.join(', ')+'.')
+    }
+  })
   showTable('#sizes',groupBy(rows,'tier').sort((a,b)=>b.a.localeCompare(a.a)),rows,['tier'],null)
   const tierColors={T1:'#dc2626',T2:'#d97706',T3:'#0d9488'}
   const tierLoss=['T1','T2','T3'].map(t=>{
@@ -197,20 +220,33 @@ export function sigma({rows,supplements}){
   }
   function score(key){
     const groups=groupBy(rows,key).sort((a,b)=>b.lost-a.lost)
-    const top=groups[0]
-    const label=plain(top.a)
-    const insights={
-      sales:'Two salespeople handled $48.2M in lost bids. Compare project sizes before judging individual results.',
-      line:'Single-family new construction lost $35.72M, compared with $29.05M for single-family remodeling.',
-      gap:'Bids more than 10 percentage points below target margin won only 28.1% of the time.',
-      scopes:'Bids including windows lost $73.53M. Scopes overlap, so their loss amounts cannot be added.',
-      labor:'Bids with $100K+ in quoted labor won 15.6%. Quoted labor is the customer price, not internal cost.',
-      share:'Labor share is quoted labor divided by the total quote. Zero-dollar quotes have no share.',
-      days:'Bids that closed in 31–60 days won 22.8% of the time.',
-      volume:'Solid won 48.05% of bids from customers requesting 20+ quotes, versus 26.08% for those requesting 1–4.'
+    const recorded=groups.filter(g=>plain(g.a)!=='Not recorded')
+    const featured={
+      gap:['Over 10 points below'],
+      scopes:['Windows'],
+      labor:['$100K+'],
+      days:['31–60 days'],
+      volume:['20+ bids','1–4 bids']
+    }[key]
+    const selected=featured ? featured.map(label=>recorded.find(g=>g.a===label)).filter(Boolean) :
+      recorded.slice(0,['sales','line'].includes(key)?2:1)
+    const describe=g=>{
+      const label=plain(g.a)
+      const subject={
+        gap:label==='Over 10 points below'?'Bids over 10 percentage points below target margin':label,
+        scopes:'Bids including '+label,
+        labor:'Bids with '+label+' in quoted labor',
+        days:'Bids closed in '+label,
+        volume:'Customers with '+label
+      }[key] || label
+      return `${subject} accounted for ${compactMoney(g.lost)} in lost bids and had a ${pct(g.rate,1)} win rate.`
     }
-    $('#finding').textContent=insights[key]|| (label==='Not recorded' ? 'Groups reflect the details recorded on closed bids.' :
-      label+' accounted for '+millions(top.lost)+' in losses and won '+pct(top.rate,1)+' of bids.')
+    let finding=selected.map(describe).join(' ')
+    if(selected.length===1){
+      const g=selected[0]
+      if(g.avgWon!=null&&g.avgLost!=null) finding+=` Average won bid was ${money(g.avgWon)} and average lost bid was ${money(g.avgLost)}.`
+    }
+    $('#finding').textContent=finding || option(key)[1]+' is unavailable in the current dataset.'
     $('#score-description').innerHTML=chartNote(esc(definitions[key])+' Missing values are shown as Not recorded.')
     showTable('#scores',groups,rows,[key])
   }
@@ -243,7 +279,10 @@ export function sigma({rows,supplements}){
     const blank=keys.find(k=>['cost','phase','pricing'].includes(k)&&rows.every(r=>['Not recorded','Unmatched',undefined,null].includes(dimensions[k][1](r))))
     const alternatives={cost:['labor','Compare quoted labor value'],phase:['days','Compare days to decision'],pricing:['volume','Compare customer bid counts']}
     const note=$('#comparison')
-    note.textContent=keys.includes('scopes')?'A bid can include several scopes. Do not add the rows.':a==='line'&&b==='tier'?'Single-family new construction bids of $100K+ accounted for $20.36M in losses.':''
+    const top=groups.reduce((best,g)=>!best||g.lost>best.lost?g:best,null)
+    note.textContent=blank ? option(blank)[1]+' is unavailable in the current dataset. ' :
+      top ? `${plain(top.a)} · ${plain(top.b)} accounted for ${compactMoney(top.lost)} in lost bids, with a ${pct(top.rate,1)} win rate. ` : ''
+    if(keys.includes('scopes')) note.textContent+='A bid can include several scopes. Do not add the rows.'
     if(blank){
       const [alt,label]=alternatives[blank]
       if(!keys.includes(alt)){

@@ -43,7 +43,6 @@ async function start(){
   installTooltips()
   installWorkspace(data)
 
-  const banner = $('.dataset-banner').innerHTML
   const footer = $('footer').innerHTML
   const icons = {sigma:'▥',alpha:'◈'}
   const descriptions={sigma:'Portfolio economics',alpha:'Large-bid insights'}
@@ -78,8 +77,6 @@ async function start(){
     const screen = $('#screen')
     screen.classList.remove('view-enter')
     screen.innerHTML = '<div id="page-brief"></div><div id="page"></div>'
-    $('.dataset-banner').hidden = false
-    $('.dataset-banner').innerHTML = banner
     $('footer').hidden = false
     $('footer').innerHTML = footer
     const content = view(data)
