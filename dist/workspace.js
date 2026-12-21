@@ -172,10 +172,10 @@ export function installWorkspace(data) {
 export function decoratePage(key,data){
   const host=$('#page-brief')
   const large=data.rows.filter(r=>r.amount>=50000),won=large.filter(r=>r.won),lost=large.filter(r=>!r.won)
-  const [n,rate,winValue,lossValue]=totals(data.rows),winCount=data.rows.filter(r=>r.won).length
-  const avgWon=winValue/winCount,avgLost=lossValue/(n-winCount),sizeRatio=avgLost/avgWon
+  const [n,,winValue,lossValue]=totals(data.rows),winCount=data.rows.filter(r=>r.won).length
+  const quotedValue=value=>value.toLocaleString('en-US',{style:'currency',currency:'USD'})
   const briefs={
-    sigma:['PORTFOLIO PERFORMANCE','Win/loss performance and bid conversion',`Average lost bids are ${money(avgLost)}, compared with ${money(avgWon)} for won bids. Lost bids average ${sizeRatio.toFixed(2)}× the size of wins, and winning ${pct(rate,1)} of projects captures ${pct(winValue/(winValue+lossValue),1)} of quoted value.`,'Explore projects'],
+    sigma:['PORTFOLIO PERFORMANCE','Win/loss performance and bid conversion',`Of ${num(n)} closed bids, ${num(winCount)} were won and ${num(n-winCount)} were lost. Won bids totaled ${quotedValue(winValue)} and lost bids totaled ${quotedValue(lossValue)} in quoted value.`,'Explore projects'],
     alpha:['LARGE-BID PERFORMANCE',`${won.length} wins from ${large.length} bids of $50K+.`,`${lost.length} lost bids total ${money(lost.reduce((s,r)=>s+r.amount,0))} in missed revenue.`,'Filter large bids']
   }
   const [eyebrow,title,desc,action]=briefs[key]
