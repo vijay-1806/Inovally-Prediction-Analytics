@@ -4038,3 +4038,11 @@ body[data-route="customers"] #page .customer-cell-note { font-size:12px; line-he
 #customer-kpis .metric strong { align-self:start; }
 #customer-kpis .metric .metric-explanation { align-self:start; }
 @media(max-width:560px) { #customer-kpis .metric { grid-template-rows:auto auto auto auto; } }
+/* Compact, scan-friendly customer summaries. */
+.customer-chart-insight { padding:10px 12px; }
+.customer-chart-insight p { display:grid; gap:3px; }
+.customer-chart-insight p + p { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+.customer-chart-insight .customer-insight-label { font-weight:600; color:var(--muted); }
+.customer-coverage-item { gap:8px; }
+.customer-coverage-metrics { padding-top:8px; }
+body[data-route="customers"] #page #customer-kpis .metric { min-height:0; }

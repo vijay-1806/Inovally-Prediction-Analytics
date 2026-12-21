@@ -4,13 +4,13 @@ import { showExplanation, download } from './workspace.js'
 const serviceLevels = new Set(['Service description', 'Service description tags', 'Industry directory service classification'])
 const pageSize = 20
 const researchStatuses = {
-  'Reviewed public source': ['Public source reviewed', 'Business details were reviewed against the linked public source.', true],
-  'Web service tags - review advised': ['Website services · review needed', 'Service descriptions were extracted automatically from a public company website or industry profile. Check the linked source to confirm the exact services.', false],
-  'Matched public business record': ['License / registration matched', 'A matching public license or registration record supports the business type. Specialization describes the license scope.', true],
-  'Matched public industry profile': ['Industry profile matched', 'A matching public industry directory supports the business classification and services.', true],
-  'Probable public match - review identity': ['Possible company match', 'A public company profile was found. Confirm that it belongs to this Salesforce account.', false],
-  'Account type requires review': ['Account type needs review', 'The recorded name appears to be a person or project account. Confirm the account type before assigning a business classification.', false],
-  'Needs identity review': ['Company not identified', 'A reliable public company match has yet to be established.', false]
+  'Reviewed public source': ['Public source reviewed', 'Business details checked against a public source.', true],
+  'Web service tags - review advised': ['Website services · review needed', 'Services extracted from public profiles. Check the source to confirm.', false],
+  'Matched public business record': ['License / registration matched', 'Business type matched to a public license. Services reflect license scope.', true],
+  'Matched public industry profile': ['Industry profile matched', 'Business and services matched to an industry directory.', true],
+  'Probable public match - review identity': ['Possible company match', 'Possible public match. Confirm company identity.', false],
+  'Account type requires review': ['Account type needs review', 'Likely a person or project. Confirm account type.', false],
+  'Needs identity review': ['Company not identified', 'Public company match pending.', false]
 }
 const ratio = (n, total) => total ? n / total : 0
 const winRate = account => ratio(account.wins, account.bids)
@@ -59,9 +59,9 @@ function performanceChart(groups, filter, selected) {
   const max = Math.max(...groups.map(group => group.bids), 1)
   const highestVolume = groups.reduce((top,group)=>group.bids>top.bids?group:top)
   const highestLost = groups.reduce((top,group)=>group.lost>top.lost?group:top)
-  const volumeText = `<b>${esc(highestVolume.label)}</b> has the most bids shown (${num(highestVolume.bids)}). ${num(highestVolume.wins)} were won (${pct(winRate(highestVolume),1)}) and ${num(highestVolume.bids-highestVolume.wins)} were lost. The lost quoted total is ${compactMoney(highestVolume.lost)}${highestVolume.zeroLosses?`, including ${num(highestVolume.zeroLosses)} ${highestVolume.zeroLosses===1?'bid':'bids'} recorded at $0`:''}.`
-  const lostText = highestLost.label!==highestVolume.label && highestLost.lost>0 ? `<p><b>${esc(highestLost.label)}</b> has the largest lost quoted value among the groups shown (${compactMoney(highestLost.lost)}).</p>` : ''
-  return `<div class="customer-chart-insight"><p>${volumeText}</p>${lostText}</div><div class="customer-chart-legend legend"><span><i class="dot teal"></i>Won bids</span><span><i class="dot coral"></i>Lost bids</span></div>
+  const volumeText = `<p><small class="customer-insight-label">Most bids shown</small><b>${esc(highestVolume.label)}</b><span>${num(highestVolume.bids)} bids · ${num(highestVolume.wins)} won (${pct(winRate(highestVolume),1)}) · ${compactMoney(highestVolume.lost)} lost quotes</span></p>`
+  const lostText = highestLost.label!==highestVolume.label && highestLost.lost>0 ? `<p><small class="customer-insight-label">Highest lost quoted value shown</small><b>${esc(highestLost.label)}</b><span>${compactMoney(highestLost.lost)} lost quotes</span></p>` : ''
+  return `<div class="customer-chart-insight">${volumeText}${lostText}</div><div class="customer-chart-legend legend"><span><i class="dot teal"></i>Won bids</span><span><i class="dot coral"></i>Lost bids</span></div>
     <div class="customer-chart">${groups.map(group => {
       const tip = `<b>${esc(group.label)}</b><br>${num(group.accounts)} customers · ${num(group.bids)} bids<br>${num(group.wins)} won · ${num(group.bids-group.wins)} lost<br>Win rate ${pct(winRate(group))}<br>Loss rate ${pct(lossRate(group))}<br>Won quote value ${outcomeValue(group,true).value}<br>Lost quote value ${outcomeValue(group,false).value}<br>${num(group.zeroWins+group.zeroLosses)} bids with $0 quote totals`
       return `<button type="button" class="customer-chart-row" data-customer-filter="${filter}" data-label="${esc(group.label)}" aria-pressed="${group.label===selected}" data-tip="${esc(tip)}" aria-label="Filter by ${esc(group.label)}, ${num(group.bids)} bids, ${pct(winRate(group),1)} won">
@@ -98,19 +98,19 @@ function openProfile(account, researchDate) {
     ${cards([
       ['Total bids',num(account.bids),`${num(account.wins)} won · ${num(account.bids-account.wins)} lost`,'','','projects'],
       ['Win rate',pct(winRate(account)),`${pct(lossRate(account))} loss rate`,'',`${num(account.wins)} won and ${num(account.bids-account.wins)} lost out of ${num(account.bids)} bids.`,'percent'],
-      ['Win value',win.value==='—'?'—':compactMoney(account.won),win.note || money(account.won),'success','Sum of recorded final quoted amounts for won bids.','win'],
-      ['Lost value',loss.value==='—'?'—':compactMoney(account.lost),loss.note || money(account.lost),'risk','Sum of recorded final quoted amounts for lost bids.','loss']
+      ['Win value',win.value==='—'?'—':compactMoney(account.won),win.note || money(account.won),'success','Final quoted value of won bids.','win'],
+      ['Lost value',loss.value==='—'?'—':compactMoney(account.lost),loss.note || money(account.lost),'risk','Final quoted value of lost bids.','loss']
     ])}
-    ${account.zeroWins+account.zeroLosses?chartNote(`${num(account.zeroWins+account.zeroLosses)} ${account.zeroWins+account.zeroLosses===1?'bid has':'bids have'} a final quoted amount recorded as $0. All recorded Won and Lost outcomes count toward the win rate. A dash indicates that the outcome has bids but every quote total is $0.`):''}
+    ${account.zeroWins+account.zeroLosses?chartNote(`${num(account.zeroWins+account.zeroLosses)} ${account.zeroWins+account.zeroLosses===1?'bid has':'bids have'} a final quoted amount recorded as $0. $0 bids count toward win rate. A dash means all quotes for that outcome are $0.`):''}
     <h3>${headingLabel('Business profile','factors')}</h3>
     <p><b>Specialization</b> · ${esc(account.specialization || 'Service details unavailable')}</p>
     <div class="customer-tags">${account.tags.map(tag => `<span>${esc(tag)}</span>`).join('')}</div>
     <div class="evidence-callout"><b>Research evidence</b><p>${esc(statusDescription(account.status))}</p><p>${esc(account.basis || 'Identity review required')} · ${esc(account.detailLevel)}. ${esc(account.notes || '')}</p>${account.licenseName ? `<p>Public license record · ${esc(account.licenseName)} · ${esc(account.licenseCategory)} · ${esc(account.licenseStatus)} · ${esc([account.licenseCity,account.licenseState].filter(Boolean).join(', '))}</p>` : ''}<p>Research date ${esc(researchDate)}</p>${links.length ? `<ul class="customer-sources">${links.join('')}</ul>` : '<p>Public business source pending review.</p>'}</div>
     <h3>${headingLabel('Recorded loss reasons','reasons')}</h3>
-    ${chartNote('Counts and quoted values come from the lost bids linked to this account. A bid can have several recorded reasons.')}
+    ${chartNote('Lost bids may have multiple recorded reasons.')}
     ${reasons.size ? table(['Reason','Lost bids','Associated value'],[...reasons].sort((a,b)=>b[1].amount-a[1].amount).map(([reason,value])=>[esc(reason),num(value.count),money(value.amount)]),'customer-profile-reasons') : '<p>No lost bids for this account.</p>'}
     <h3>${headingLabel('Project history','projects')}</h3>
-    ${chartNote('All closed bids for this Salesforce account. Click a project to open its source evidence.')}
+    ${chartNote('Select a closed bid to view its source evidence.')}
     ${table(['Project','Date','Outcome','Quoted value'],projects.map(project=>[`<button type="button" class="project-link" data-project="${project.id}">${esc(project.name || 'Unnamed project')}</button>`,esc(project.date || '—'),`<span class="outcome-pill ${project.won?'won':'lost'}">${project.won?'Won':'Lost'}</span>`,project.amount===0?'$0 <small class="customer-cell-note">Recorded zero total</small>':money(project.amount)]),'customer-project-history')}
     </div>`)
 }
@@ -137,7 +137,7 @@ export async function customers(data) {
   const tags = unique(accounts.flatMap(account=>account.tags))
   const statuses = unique(accounts.map(account=>account.status))
   let page = 1, sortKey = 'bids', direction = -1, filtered = accounts
-  brief.innerHTML = `<section class="decision-hero"><div><span class="studio-eyebrow">CUSTOMER INTELLIGENCE</span><h1>Know your customers and their bid performance</h1><p>Choose a research category to explore its customers, then compare their business types, specializations and bid performance.</p></div><div class="decision-hero-actions"><button id="customer-jump">Explore customers <span aria-hidden="true">↓</span></button></div></section>`
+  brief.innerHTML = `<section class="decision-hero"><div><span class="studio-eyebrow">CUSTOMER INTELLIGENCE</span><h1>Know your customers and their bid performance</h1><p>Explore customer research, business types and bid results.</p></div><div class="decision-hero-actions"><button id="customer-jump">Explore customers <span aria-hidden="true">↓</span></button></div></section>`
   host.innerHTML = `<div class="customer-intel">
     <div id="customer-coverage"></div>
     <section class="card customer-filter-card"><h3>${headingLabel('Customer filters','factors')}</h3><div class="customer-controls">
@@ -148,7 +148,7 @@ export async function customers(data) {
       <button type="button" id="customer-reset">Reset filters</button></div><p id="customer-match" role="status"></p></section>
     <section class="customer-performance-summary"><h2>${headingLabel('Customer bid performance','bars')}</h2><p class="chart-explanation" id="customer-performance-context"></p><div id="customer-kpis"></div></section>
     <div id="customer-segments"></div>
-    <section class="card customer-directory" id="customer-directory"><div class="customer-section-head"><div><h3>${headingLabel('Customer directory','projects')}</h3><p class="chart-explanation">Select a customer name to see its research sources and individual bids. Sort columns to compare performance. Win and loss rates divide won or lost bids by total bids. Values sum final quoted amounts. A note like “3 bids recorded at $0” means three projects have a final quoted amount of $0 in the dataset. They count toward the outcome rates and contribute $0 to quoted value. A dash means all bids for that outcome have $0 quote totals.</p></div><div class="customer-directory-actions"><button type="button" data-customer-clear="all" id="customer-directory-reset" hidden>← All customers</button><button id="customer-export" type="button">Export CSV ↓</button></div></div><div id="customer-table"></div></section>
+    <section class="card customer-directory" id="customer-directory"><div class="customer-section-head"><div><h3>${headingLabel('Customer directory','projects')}</h3><p class="chart-explanation">Open a customer for sources and bids. Rates use bid counts. Values sum final quotes. Bids recorded at $0 still count toward rates. A dash means every quote for that outcome is $0.</p></div><div class="customer-directory-actions"><button type="button" data-customer-clear="all" id="customer-directory-reset" hidden>← All customers</button><button id="customer-export" type="button">Export CSV ↓</button></div></div><div id="customer-table"></div></section>
     </div>`
   const controls = ['query','group','tag','status'].map(name=>$('#customer-'+name))
   const cols = [['name','Customer'],['businessType','Business type'],['specialization','Specialization'],['bids','Total bids'],['rate','Win rate'],['lossRate','Loss rate'],['won','Win value'],['lost','Lost value']]
@@ -183,17 +183,17 @@ export async function customers(data) {
     const selectedFilters = [status && statusLabel(status),group,tag,query.trim() && `Search: ${query.trim()}`].filter(Boolean)
     const quoteTotal = summary.won+summary.lost
     const scopeText = hasFilters ? `Selected customers — ${selectedFilters.join(' · ')}.` : 'All customer groups.'
-    const outcomeText = summary.bids ? `${num(summary.wins)} bids were won (${pct(winRate(summary),1)}) and ${num(summary.bids-summary.wins)} were lost (${pct(lossRate(summary),1)}).` : 'No closed bids match these filters.'
-    const valueText = quoteTotal ? `Won bids represent ${pct(ratio(summary.won,quoteTotal),1)} of total quoted dollars, with ${compactMoney(summary.won)} won and ${compactMoney(summary.lost)} lost.` : summary.bids ? 'All matching bids have a final quoted amount recorded as $0.' : ''
+    const outcomeText = summary.bids ? `${pct(winRate(summary),1)} of bids won · ${pct(lossRate(summary),1)} lost.` : 'No closed bids match these filters.'
+    const valueText = quoteTotal ? `${pct(ratio(summary.won,quoteTotal),1)} of quoted dollars won.` : summary.bids ? 'All matching quote totals are $0.' : ''
     $('#customer-performance-context').textContent = `${scopeText} ${outcomeText} ${valueText}`
     const descriptions = filtered.filter(account=>account.detailLevel==='Service description').length
     const websiteTags = filtered.filter(account=>account.detailLevel==='Service description tags').length
     const directoryProfiles = filtered.filter(account=>account.detailLevel==='Industry directory service classification').length
     $('#customer-kpis').innerHTML = cards([
-      ['Win value',outcomeValue(summary,true).value==='—'?'—':compactMoney(summary.won),`${num(summary.wins)} won bids${summary.zeroWins?` · ${num(summary.zeroWins)} recorded at $0`:''}`,'success',`Sum of final quoted amounts for won bids.${quoteTotal?` ${pct(ratio(summary.won,quoteTotal),1)} of ${compactMoney(quoteTotal)} total quoted value.`:''}${summary.zeroWins?' Bids recorded at $0 add no quoted dollars.':''}`,'win'],
-      ['Classified accounts',num(classified.accounts),`${pct(ratio(classified.accounts,summary.accounts),1)} of selected customers`,'',`Customers assigned a business type from public sources. ${num(detailed.accounts)} have detailed service profiles and ${num(classified.accounts-detailed.accounts)} have broad classifications. ${num(summary.accounts-classified.accounts)} require account-type or identity review.`,'factors'],
-      ['Service profiles',num(detailed.accounts),`${num(detailed.bids)} linked bids`,'',`Service information comes from ${num(descriptions)} public service descriptions, ${num(websiteTags)} automatically extracted service profiles and ${num(directoryProfiles)} industry directory profiles.`,'target'],
-      ['Win rate',summary.bids?pct(winRate(summary),1):'—',`${num(summary.wins)} wins · ${num(summary.bids-summary.wins)} losses`,'success',`Won bids divided by total bids. ${summary.bids?pct(lossRate(summary),1)+' loss rate. ':''}${outcomeValue(summary,false).value==='—'?'Lost bids have $0 quote totals.':compactMoney(summary.lost)+' lost in quoted value.'}`,'percent']
+      ['Win value',outcomeValue(summary,true).value==='—'?'—':compactMoney(summary.won),`${num(summary.wins)} won bids${summary.zeroWins?` · ${num(summary.zeroWins)} recorded at $0`:''}`,'success',`Final quotes for won bids.${quoteTotal?` ${pct(ratio(summary.won,quoteTotal),1)} of ${compactMoney(quoteTotal)} quoted.`:''}`,'win'],
+      ['Classified accounts',num(classified.accounts),`${pct(ratio(classified.accounts,summary.accounts),1)} of selected customers`,'',`Business types from public sources. ${num(detailed.accounts)} detailed · ${num(classified.accounts-detailed.accounts)} broad. ${num(summary.accounts-classified.accounts)} await account or identity review.`,'factors'],
+      ['Service profiles',num(detailed.accounts),`${num(detailed.bids)} linked bids`,'',`${num(descriptions)} service descriptions · ${num(websiteTags)} auto-extracted profiles · ${num(directoryProfiles)} directory profiles.`,'target'],
+      ['Win rate',summary.bids?pct(winRate(summary),1):'—',`${num(summary.wins)} wins · ${num(summary.bids-summary.wins)} losses`,'success',`Wins ÷ closed bids. ${summary.bids?pct(lossRate(summary),1)+' lost. ':''}${outcomeValue(summary,false).value==='—'?'Lost quotes recorded at $0.':compactMoney(summary.lost)+' lost quotes.'}`,'percent']
     ])
     const clearSelection = (kind, selected, label) => selected ? `<div class="customer-selection"><span>Selected: ${esc(label || selected)}</span><button type="button" data-customer-clear="${kind}">← All ${kind==='group'?'business types':kind==='tag'?'specializations':'research statuses'}</button></div>` : ''
     const groups = segments(matching('group'),account=>[account.group]).sort((a,b)=>b.bids-a.bids)
@@ -201,16 +201,16 @@ export async function customers(data) {
     const selectedService = rankedServices.find(item=>item.label===tag)
     const services = selectedService && rankedServices.indexOf(selectedService)>=8 ? [...rankedServices.slice(0,7),selectedService] : rankedServices.slice(0,8)
     $('#customer-segments').innerHTML = pair(
-      panel('Performance by business type',chartNote('Groups customers by their main business activity, such as residential home building or commercial construction. Bar length shows total bids. Green shows wins and red shows losses. Select a group to filter or clear it. Counts use the other active filters.')+clearSelection('group',group)+performanceChart(groups,'group',group),'customer-performance','bars'),
-      panel('Performance by specialization',chartNote('Groups bids by customers’ documented services, such as remodeling and additions. Shows the eight largest service groups by bid count. One bid can belong to several service groups. Dashboard totals count each bid once. Counts use the other active filters. Select a service to filter or clear it.')+clearSelection('tag',tag)+performanceChart(services,'tag',tag),'customer-performance','bars'))
+      panel('Performance by business type',chartNote('Main business activity. Bar length shows total bids. Select a group to filter or clear. Other filters apply.')+clearSelection('group',group)+performanceChart(groups,'group',group),'customer-performance','bars'),
+      panel('Performance by specialization',chartNote('Top eight service tags by bid count. Tags can overlap. Dashboard totals count each bid once. Select a tag to filter or clear.')+clearSelection('tag',tag)+performanceChart(services,'tag',tag),'customer-performance','bars'))
     const coverageAccounts = matching('status')
     const coverageByStatus = new Map(segments(coverageAccounts,account=>[account.status]).map(item=>[item.label,item]))
     const coverage = statuses.map(label=>coverageByStatus.get(label) || {label,...summarize([])}).sort((a,b)=>b.accounts-a.accounts || a.label.localeCompare(b.label))
     $('#customer-coverage').innerHTML = panel('Research coverage and evidence',
-      chartNote('Each customer has one research status. Customer counts and linked bid counts are shown separately. Counts reflect the other active filters. Select any status to filter the directory, or select it again to clear.')+
+      chartNote('One research status per customer. Counts reflect other filters. Select a status to filter or clear.')+
       clearSelection('status',status,statusLabel(status))+
       `<div class="customer-coverage-grid">${coverage.map(item=>`<button type="button" data-customer-filter="status" data-label="${esc(item.label)}" aria-pressed="${item.label===status}" class="customer-coverage-item">${statusBadge(item.label)}<small class="customer-evidence-description">${esc(statusDescription(item.label))}</small><span class="customer-coverage-metrics"><span><strong>${num(item.accounts)}</strong><small>Customers</small></span><span><strong>${num(item.bids)}</strong><small>Closed bids</small></span></span><small class="customer-coverage-share">${pct(ratio(item.accounts,coverageAccounts.length),1)} of customers</small></button>`).join('')}</div>`+
-      `<p class="chart-caption">Research date ${esc(research.researchDate)} · Bid metrics use final Won or Lost project outcomes.</p>`,'customer-coverage','pie')
+      `<p class="chart-caption">Research date ${esc(research.researchDate)} · Final Won/Lost outcomes</p>`,'customer-coverage','pie')
     renderTable()
   }
   const update = () => { page = 1; render() }
