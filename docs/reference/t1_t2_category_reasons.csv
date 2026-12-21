@@ -1,0 +1,13 @@
+reason_category,label,scope_mentions,unique_lost_opps,scope_lost_dollars,pct_of_t1_t2_lost_dollars,opp_exposed_dollars
+reason_on_hold_no_reason,Project Placed on Hold (No Reason),564,152,18027150.0,25.12,18209975.0
+reason_price_too_high,Solid Price Too High vs. Competitors (5%-15%+),295,99,15724950.0,21.91,16038100.0
+reason_no_decision_60d,No Decision After 60 Days (Stalled),342,87,9365525.0,13.05,9415575.0
+missing_no_reason_logged,Missing / No Reason Logged in CRM,254,71,8196375.0,11.42,10008375.0
+reason_over_budget,Project Over Owner's Budget,314,75,7928225.0,11.05,8465000.0
+reason_other_gc_selected,Other GC Selected,222,58,7082100.0,9.87,7082100.0
+reason_regular_sub_or_inhouse,Customer Regular Subcontractor / In-House Crew,266,69,6989475.0,9.74,7692125.0
+reason_lost_financing,Project Lost Financing,61,18,2082325.0,2.9,2131650.0
+reason_quality_or_experience,Quality / Experience Flag (Mixed/Legacy Entry),11,3,254675.0,0.35,317325.0
+reason_only_bidder,Only Bidder Flag (Mixed/Legacy Entry),9,3,159475.0,0.22,207050.0
+reason_schedule_fit,Schedule Fit Flag (Mixed/Legacy Entry),5,1,77500.0,0.11,77500.0
+reason_low_bidder,Low Bidder Flag (Mixed/Legacy Entry),2,1,24350.0,0.03,77500.0

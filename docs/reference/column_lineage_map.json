@@ -1,0 +1,1645 @@
+{
+  "schema_version": "1.0.0",
+  "target_column": "target_stage",
+  "target_binary_column": "is_won",
+  "leakage_policy": "Columns tagged 'post_outcome' MUST be excluded from Day-Zero live ML training and inference inputs; use only for historical RCA & RAG.",
+  "feature_groups_summary": {
+    "scope_dataset": {
+      "identifier": [
+        "parent_opportunity_name",
+        "quote_id",
+        "record_type_id",
+        "parent_opportunity_id",
+        "account_id",
+        "opportunity_name",
+        "line_id",
+        "project_number",
+        "project_id",
+        "opportunity_id",
+        "synced_quote_id",
+        "crm_parent_opportunity_id",
+        "workorder_id",
+        "project_name",
+        "quote_version_name",
+        "scope_id",
+        "account_name",
+        "opportunity_group_id"
+      ],
+      "target": [
+        "target_stage",
+        "is_won"
+      ],
+      "pre_bid": [
+        "estimator_name",
+        "scope_name",
+        "is_syncing_quote",
+        "opportunity_owner_name",
+        "resource_type_raw",
+        "salesperson_name",
+        "project_type",
+        "resource_type_final",
+        "target_margin_pct",
+        "record_type_name",
+        "business_line",
+        "scope_count_flag",
+        "floor_margin_pct",
+        "quoted_margin_pct",
+        "labor_total",
+        "quote_total_price",
+        "crm_row_number",
+        "quoted_amount",
+        "estimated_expense",
+        "target_bid_rate",
+        "quoted_margin_dollars",
+        "scope_price",
+        "floor_bid_rate",
+        "scope_created_date",
+        "quote_date",
+        "opportunity_created_date",
+        "scope_quote_date",
+        "is_change_order",
+        "scope_family",
+        "business_sector",
+        "construction_type",
+        "margin_vs_target_pct",
+        "margin_vs_floor_pct",
+        "is_below_floor_margin",
+        "margin_guardrail_band",
+        "labor_share_of_quote",
+        "scope_price_tier",
+        "opp_total_quoted_amount",
+        "opp_scope_count",
+        "project_tier",
+        "quote_revision_count",
+        "created_month",
+        "quote_month",
+        "quote_quarter",
+        "quote_year",
+        "quote_season",
+        "is_winter_quote",
+        "days_created_to_quote"
+      ],
+      "post_outcome": [
+        "project_status",
+        "is_cancellation_opportunity",
+        "workorder_status",
+        "labor_total_loss",
+        "actual_margin_pct",
+        "turnaround_quote_to_close_days",
+        "turnaround_won_to_scope_start_days",
+        "incomplete_goback_count",
+        "workorder_won_amount",
+        "actual_expense",
+        "workorder_actual_hours",
+        "is_project_completed",
+        "workorder_lost_amount",
+        "is_scope_completed",
+        "actual_revenue",
+        "labor_total_won",
+        "actual_margin",
+        "actual_price",
+        "workorder_budget_dollars",
+        "turnaround_project_start_to_end_days",
+        "project_billed_total",
+        "turnaround_scope_start_to_end_days",
+        "max_scope_end_date",
+        "last_scope_end_date",
+        "workorder_actual_start_date",
+        "workorder_actual_end_date",
+        "first_scope_start_date",
+        "first_opportunity_close_date",
+        "close_date",
+        "max_project_end_date",
+        "latest_billing_date",
+        "project_actual_start_date",
+        "latest_paid_date",
+        "project_actual_end_date",
+        "won_date",
+        "is_fully_canceled",
+        "reason_type",
+        "win_loss_reasons_raw",
+        "win_loss_reasons_list",
+        "win_loss_reason_count",
+        "reasons_to_decline_description",
+        "has_win_loss_reason",
+        "reason_on_hold_no_reason",
+        "reason_over_budget",
+        "reason_no_decision_60d",
+        "reason_lost_financing",
+        "reason_price_too_high",
+        "reason_regular_sub_or_inhouse",
+        "reason_other_gc_selected",
+        "reason_quality_or_experience",
+        "reason_only_bidder",
+        "reason_schedule_fit",
+        "reason_low_bidder",
+        "is_stalled_over_30d",
+        "actual_start_month",
+        "is_winter_actual_start"
+      ]
+    },
+    "opportunity_dataset": {
+      "identifier": [
+        "opportunity_group_id",
+        "parent_opportunity_name",
+        "account_id",
+        "account_name",
+        "opportunity_record_count"
+      ],
+      "target": [
+        "target_stage",
+        "is_won"
+      ],
+      "pre_bid": [
+        "business_line",
+        "business_sector",
+        "construction_type",
+        "record_type_name",
+        "salesperson_name",
+        "estimator_name",
+        "opportunity_owner_name",
+        "project_type",
+        "resource_type_final",
+        "total_quoted_amount",
+        "base_bid_quoted_amount",
+        "change_order_quoted_amount",
+        "total_labor_amount",
+        "total_estimated_expense",
+        "total_quoted_margin_dollars",
+        "weighted_quoted_margin_pct",
+        "weighted_target_margin_pct",
+        "weighted_floor_margin_pct",
+        "margin_vs_target_pct",
+        "margin_vs_floor_pct",
+        "is_below_floor_margin",
+        "margin_guardrail_band",
+        "scope_row_count",
+        "distinct_scope_count",
+        "scopes_list",
+        "has_change_order",
+        "change_order_scope_count",
+        "quote_revision_count",
+        "has_framing",
+        "has_demo",
+        "has_windows",
+        "has_trim",
+        "has_exterior",
+        "has_cabinets",
+        "has_decks",
+        "opportunity_created_date",
+        "first_quote_date",
+        "quote_month",
+        "quote_quarter",
+        "quote_year",
+        "is_winter_quote",
+        "days_created_to_quote",
+        "project_tier",
+        "quote_season"
+      ],
+      "post_outcome": [
+        "has_mixed_child_stage",
+        "close_date",
+        "turnaround_quote_to_close_days",
+        "is_stalled_over_30d",
+        "won_scope_count",
+        "lost_scope_count",
+        "total_workorder_won_amount",
+        "total_workorder_lost_amount",
+        "total_labor_won",
+        "total_labor_loss",
+        "total_actual_revenue",
+        "total_actual_expense",
+        "total_actual_margin",
+        "has_win_loss_reason",
+        "win_loss_reasons_list",
+        "win_loss_reason_count",
+        "reason_on_hold_no_reason",
+        "reason_over_budget",
+        "reason_no_decision_60d",
+        "reason_lost_financing",
+        "reason_price_too_high",
+        "reason_regular_sub_or_inhouse",
+        "reason_other_gc_selected",
+        "reason_quality_or_experience",
+        "reason_only_bidder",
+        "reason_schedule_fit",
+        "reason_low_bidder"
+      ]
+    }
+  },
+  "columns": {
+    "project_status": {
+      "raw_name": "Project.Solid_LLC_Project_Status__c",
+      "clean_name": "project_status",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Post-win project execution status"
+    },
+    "estimator_name": {
+      "raw_name": "EstimatorMerged",
+      "clean_name": "estimator_name",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Assigned estimator (merged field)"
+    },
+    "scope_name": {
+      "raw_name": "ScopeNameMerged",
+      "clean_name": "scope_name",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Standardized trade scope (e.g., Framing, Demo, Windows)"
+    },
+    "parent_opportunity_name": {
+      "raw_name": "ParentOppName",
+      "clean_name": "parent_opportunity_name",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Parent project / opportunity name"
+    },
+    "quote_id": {
+      "raw_name": "Scope.Solid_LLC_Quote__c",
+      "clean_name": "quote_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Salesforce Quote ID associated with the scope"
+    },
+    "is_syncing_quote": {
+      "raw_name": "Scope.Quote.IsSyncing",
+      "clean_name": "is_syncing_quote",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "True if quote revision is the active synced quote"
+    },
+    "record_type_id": {
+      "raw_name": "RecordTypeId",
+      "clean_name": "record_type_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Salesforce RecordType ID"
+    },
+    "parent_opportunity_id": {
+      "raw_name": "Solid_LLC_Parent_Opportunity__c",
+      "clean_name": "parent_opportunity_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Parent Opportunity ID for Change Orders / child opps (null for standalone)"
+    },
+    "opportunity_owner_name": {
+      "raw_name": "Owner.Name",
+      "clean_name": "opportunity_owner_name",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Salesforce Opportunity owner name"
+    },
+    "resource_type_raw": {
+      "raw_name": "ResourceType",
+      "clean_name": "resource_type_raw",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Raw crew type on scope (W2 / 1099 / Both, sparse)"
+    },
+    "account_id": {
+      "raw_name": "AccountId",
+      "clean_name": "account_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "General Contractor (GC) Salesforce Account ID"
+    },
+    "opportunity_name": {
+      "raw_name": "Name",
+      "clean_name": "opportunity_name",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Opportunity name"
+    },
+    "line_id": {
+      "raw_name": "Line.Id",
+      "clean_name": "line_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Quote line item ID when present"
+    },
+    "project_number": {
+      "raw_name": "Project.Solid_LLC_Project_Number__c",
+      "clean_name": "project_number",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Solid internal project number"
+    },
+    "salesperson_name": {
+      "raw_name": "SalesPersonMerged",
+      "clean_name": "salesperson_name",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Assigned salesperson (merged field)"
+    },
+    "project_type": {
+      "raw_name": "Solid_LLC_Project_Type__c",
+      "clean_name": "project_type",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Detailed construction project type"
+    },
+    "is_cancellation_opportunity": {
+      "raw_name": "Solid_LLC_Is_Cancellation_Opportunity__c",
+      "clean_name": "is_cancellation_opportunity",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "True if marked as cancellation opportunity"
+    },
+    "resource_type_final": {
+      "raw_name": "Final_RT",
+      "clean_name": "resource_type_final",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Resolved labor resource type (W2 / 1099 / Both)"
+    },
+    "project_id": {
+      "raw_name": "Project.Id",
+      "clean_name": "project_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Post-award Project ID (if converted)"
+    },
+    "opportunity_id": {
+      "raw_name": "Id",
+      "clean_name": "opportunity_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Salesforce Opportunity 18-char ID"
+    },
+    "synced_quote_id": {
+      "raw_name": "SyncedQuoteId",
+      "clean_name": "synced_quote_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Opportunity's primary synced Quote ID"
+    },
+    "crm_parent_opportunity_id": {
+      "raw_name": "ParentOpp",
+      "clean_name": "crm_parent_opportunity_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "CRM Analytics resolved parent opportunity ID"
+    },
+    "workorder_id": {
+      "raw_name": "Workorder.Id",
+      "clean_name": "workorder_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Post-award Work Order ID"
+    },
+    "project_name": {
+      "raw_name": "Project.Name",
+      "clean_name": "project_name",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Post-award Project name"
+    },
+    "quote_version_name": {
+      "raw_name": "Scope.Quote.Name",
+      "clean_name": "quote_version_name",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Quote revision label (e.g., V1, V2)"
+    },
+    "workorder_status": {
+      "raw_name": "Workorder.Status",
+      "clean_name": "workorder_status",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Workorder execution status"
+    },
+    "target_margin_pct": {
+      "raw_name": "PriceBook.Solid_LLC_Target_Margins__c",
+      "clean_name": "target_margin_pct",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Pricebook target gross margin % (converted decimal x 100)"
+    },
+    "record_type_name": {
+      "raw_name": "Recordtype_Name",
+      "clean_name": "record_type_name",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Bid structure: FB, FB/CO, HB, HB/CO"
+    },
+    "business_line": {
+      "raw_name": "Solid_LLC_Business_Line__c",
+      "clean_name": "business_line",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Business line (SF/MF/COM/IND x Remodeling/New Construction)"
+    },
+    "scope_count_flag": {
+      "raw_name": "ScopeCountFlag",
+      "clean_name": "scope_count_flag",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "CRM Analytics authoritative scope revision flag (avoids double counting)"
+    },
+    "target_stage": {
+      "raw_name": "StageRenamed",
+      "clean_name": "target_stage",
+      "feature_group": "target",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Authoritative final Opportunity outcome (Won / Loss); excludes ScopeWonLoss_new"
+    },
+    "scope_id": {
+      "raw_name": "Scope.Id",
+      "clean_name": "scope_id",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Salesforce Scope_Summary__c ID"
+    },
+    "account_name": {
+      "raw_name": "Account.Name",
+      "clean_name": "account_name",
+      "feature_group": "identifier",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "General Contractor (GC) customer name"
+    },
+    "labor_total_loss": {
+      "raw_name": "LabourTotalLoss",
+      "clean_name": "labor_total_loss",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Lost labor total ($)"
+    },
+    "actual_margin_pct": {
+      "raw_name": "ActualMarginPercent",
+      "clean_name": "actual_margin_pct",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Post-delivery actual margin % (decimal x 100)"
+    },
+    "floor_margin_pct": {
+      "raw_name": "PriceBook.Solid_LLC_Floor_Margins__c",
+      "clean_name": "floor_margin_pct",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Pricebook minimum floor margin % guardrail"
+    },
+    "turnaround_quote_to_close_days": {
+      "raw_name": "TurnaroundDateQuoteAndCloseDate",
+      "clean_name": "turnaround_quote_to_close_days",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Days elapsed between quote date and close date"
+    },
+    "quoted_margin_pct": {
+      "raw_name": "MarginPercent",
+      "clean_name": "quoted_margin_pct",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Final quoted margin % after discounts (converted decimal x 100)"
+    },
+    "turnaround_won_to_scope_start_days": {
+      "raw_name": "TurnaroundfromWontoScopeStart",
+      "clean_name": "turnaround_won_to_scope_start_days",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Days from won date to scope start"
+    },
+    "incomplete_goback_count": {
+      "raw_name": "Workorder.Solid_LLC_Incomplete_Goback_Count__c",
+      "clean_name": "incomplete_goback_count",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Count of incomplete/goback workorder visits"
+    },
+    "workorder_won_amount": {
+      "raw_name": "WorkorderWonAmt",
+      "clean_name": "workorder_won_amount",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Workorder won dollar amount ($)"
+    },
+    "actual_expense": {
+      "raw_name": "ActualExpense",
+      "clean_name": "actual_expense",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Post-delivery actual expense ($)"
+    },
+    "workorder_actual_hours": {
+      "raw_name": "Workorder.Solid_LLC_Actual_Hours__c",
+      "clean_name": "workorder_actual_hours",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Actual hours logged on workorder"
+    },
+    "labor_total": {
+      "raw_name": "Scope.Solid_LLC_Labor_Total__c",
+      "clean_name": "labor_total",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Estimated labor total ($)"
+    },
+    "quote_total_price": {
+      "raw_name": "Scope.Quote.TotalPrice",
+      "clean_name": "quote_total_price",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Parent Quote total price across scopes ($)"
+    },
+    "is_project_completed": {
+      "raw_name": "Iscompleted",
+      "clean_name": "is_project_completed",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "True if project completed"
+    },
+    "workorder_lost_amount": {
+      "raw_name": "WorkorderLostAmt",
+      "clean_name": "workorder_lost_amount",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Workorder lost dollar amount ($)"
+    },
+    "crm_row_number": {
+      "raw_name": "RowNumber",
+      "clean_name": "crm_row_number",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Row sequence index within CRM Analytics export"
+    },
+    "quoted_amount": {
+      "raw_name": "ProjectQuoteAmt",
+      "clean_name": "quoted_amount",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Scope-level quoted bid amount ($)"
+    },
+    "estimated_expense": {
+      "raw_name": "Expense",
+      "clean_name": "estimated_expense",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Estimated pre-bid scope cost/expense ($)"
+    },
+    "target_bid_rate": {
+      "raw_name": "PriceBook.Solid_LLC_Target_Bid_Rates__c",
+      "clean_name": "target_bid_rate",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Pricebook target hourly/unit bid rate ($)"
+    },
+    "quoted_margin_dollars": {
+      "raw_name": "Margin",
+      "clean_name": "quoted_margin_dollars",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Quoted margin in dollars ($)"
+    },
+    "is_scope_completed": {
+      "raw_name": "IsScopecompleted",
+      "clean_name": "is_scope_completed",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "True if scope completed"
+    },
+    "actual_revenue": {
+      "raw_name": "ActualRevenue",
+      "clean_name": "actual_revenue",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Post-delivery actual revenue ($)"
+    },
+    "labor_total_won": {
+      "raw_name": "LabourTotalWon",
+      "clean_name": "labor_total_won",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Won labor total ($)"
+    },
+    "actual_margin": {
+      "raw_name": "ActualMargin",
+      "clean_name": "actual_margin",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Post-delivery actual margin ($)"
+    },
+    "actual_price": {
+      "raw_name": "ActualPrice",
+      "clean_name": "actual_price",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Actual realized price ($)"
+    },
+    "scope_price": {
+      "raw_name": "Price",
+      "clean_name": "scope_price",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Scope quoted price ($)"
+    },
+    "workorder_budget_dollars": {
+      "raw_name": "Workorder.Solid_LLC_Budget_Dollars__c",
+      "clean_name": "workorder_budget_dollars",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Workorder delivery budget ($)"
+    },
+    "floor_bid_rate": {
+      "raw_name": "PriceBook.Solid_LLC_Floor_Bid_Rates__c",
+      "clean_name": "floor_bid_rate",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Pricebook floor hourly/unit bid rate ($)"
+    },
+    "turnaround_project_start_to_end_days": {
+      "raw_name": "TurnaroundDatePrjStartAndEnd",
+      "clean_name": "turnaround_project_start_to_end_days",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Days from project start to end"
+    },
+    "project_billed_total": {
+      "raw_name": "ProjectBilling.Billings.AcctSeed__Total__c",
+      "clean_name": "project_billed_total",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "AccountingSeed total billed amount ($)"
+    },
+    "turnaround_scope_start_to_end_days": {
+      "raw_name": "TurnaroundfromScopeStarttoEnd",
+      "clean_name": "turnaround_scope_start_to_end_days",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Days from scope start to end"
+    },
+    "scope_created_date": {
+      "raw_name": "ScopeCreatedDate",
+      "clean_name": "scope_created_date",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Scope creation date (ISO-8601)"
+    },
+    "max_scope_end_date": {
+      "raw_name": "MaxScopeEndDate",
+      "clean_name": "max_scope_end_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Max scope end date (ISO-8601)"
+    },
+    "last_scope_end_date": {
+      "raw_name": "LastScopeEnddate",
+      "clean_name": "last_scope_end_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Last scope end date (ISO-8601)"
+    },
+    "workorder_actual_start_date": {
+      "raw_name": "Workorder.Solid_LLC_Actual_Start_Date__c",
+      "clean_name": "workorder_actual_start_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Actual workorder start date (ISO-8601)"
+    },
+    "quote_date": {
+      "raw_name": "QuoteDatenew",
+      "clean_name": "quote_date",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Quote issue date (ISO-8601)"
+    },
+    "workorder_actual_end_date": {
+      "raw_name": "Workorder.Solid_LLC_Actual_End_Date__c",
+      "clean_name": "workorder_actual_end_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Actual workorder end date (ISO-8601)"
+    },
+    "opportunity_created_date": {
+      "raw_name": "CreatedDate",
+      "clean_name": "opportunity_created_date",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Opportunity creation date (ISO-8601)"
+    },
+    "scope_quote_date": {
+      "raw_name": "Scope.Quote.Solid_LLC_Quote_Date__c",
+      "clean_name": "scope_quote_date",
+      "feature_group": "pre_bid",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Scope-level quote date (ISO-8601)"
+    },
+    "first_scope_start_date": {
+      "raw_name": "FirstScopeStartdate",
+      "clean_name": "first_scope_start_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "First scope start date (ISO-8601)"
+    },
+    "first_opportunity_close_date": {
+      "raw_name": "FirstOpportunityClosedate",
+      "clean_name": "first_opportunity_close_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "First recorded close date (ISO-8601)"
+    },
+    "close_date": {
+      "raw_name": "CloseDate",
+      "clean_name": "close_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Opportunity close date (ISO-8601)"
+    },
+    "max_project_end_date": {
+      "raw_name": "MaxProjectEndDate",
+      "clean_name": "max_project_end_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Max project end date (ISO-8601)"
+    },
+    "latest_billing_date": {
+      "raw_name": "LatestAppl.LatestBillingDate",
+      "clean_name": "latest_billing_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Latest customer billing date (ISO-8601)"
+    },
+    "project_actual_start_date": {
+      "raw_name": "Project.Solid_LLC_Project_Actual_Start_Date__c",
+      "clean_name": "project_actual_start_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Project actual start date (ISO-8601)"
+    },
+    "latest_paid_date": {
+      "raw_name": "LatestAppl.LatestPaiddate",
+      "clean_name": "latest_paid_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Latest customer payment date (ISO-8601)"
+    },
+    "project_actual_end_date": {
+      "raw_name": "Project.Solid_LLC_Project_Actual_End_Date__c",
+      "clean_name": "project_actual_end_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Project actual end date (ISO-8601)"
+    },
+    "won_date": {
+      "raw_name": "Won_Date__c",
+      "clean_name": "won_date",
+      "feature_group": "post_outcome",
+      "source_type": "retained_raw",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Date marked won (ISO-8601)"
+    },
+    "is_fully_canceled": {
+      "raw_name": "Isfullycanceled == 'Canceled'",
+      "clean_name": "is_fully_canceled",
+      "feature_group": "post_outcome",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Boolean flag extracted before dropping sparse >99% null Isfullycanceled column"
+    },
+    "is_change_order": {
+      "raw_name": "Recordtype_Name contains 'CO'",
+      "clean_name": "is_change_order",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Boolean flag separating Change Orders (FB/CO, HB/CO) from base bids"
+    },
+    "scope_family": {
+      "raw_name": "ScopeNameMerged (grouped)",
+      "clean_name": "scope_family",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Coarser trade family (e.g., Decks, Drywall) for reason join & aggregation"
+    },
+    "opportunity_group_id": {
+      "raw_name": "Solid_LLC_Parent_Opportunity__c (fallback Id)",
+      "clean_name": "opportunity_group_id",
+      "feature_group": "identifier",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Resolved project/opportunity group key uniting base bids and change orders"
+    },
+    "reason_type": {
+      "raw_name": "Win_Loss Reasons.Type__c",
+      "clean_name": "reason_type",
+      "feature_group": "post_outcome",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Reason record outcome type (Won / Loss / Decline)"
+    },
+    "win_loss_reasons_raw": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "win_loss_reasons_raw",
+      "feature_group": "post_outcome",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Original semicolon-delimited multi-select reasons"
+    },
+    "win_loss_reasons_list": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c (parsed)",
+      "clean_name": "win_loss_reasons_list",
+      "feature_group": "post_outcome",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Pipe-delimited deduplicated list of individual win/loss reasons"
+    },
+    "win_loss_reason_count": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c (count)",
+      "clean_name": "win_loss_reason_count",
+      "feature_group": "post_outcome",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Number of distinct post-close reasons logged for the scope"
+    },
+    "reasons_to_decline_description": {
+      "raw_name": "Win_Loss Reasons.Reasons_to_Decline_Description__c",
+      "clean_name": "reasons_to_decline_description",
+      "feature_group": "post_outcome",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Free-text decline explanation when Solid declined to bid"
+    },
+    "has_win_loss_reason": {
+      "raw_name": "Win_Loss Reasons join match",
+      "clean_name": "has_win_loss_reason",
+      "feature_group": "post_outcome",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "True if one or more post-close win/loss reasons were matched"
+    },
+    "reason_on_hold_no_reason": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_on_hold_no_reason",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: placed on hold"
+    },
+    "reason_over_budget": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_over_budget",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: over owner's budget"
+    },
+    "reason_no_decision_60d": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_no_decision_60d",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: no decision after 60 days"
+    },
+    "reason_lost_financing": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_lost_financing",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: lost its financing"
+    },
+    "reason_price_too_high": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_price_too_high",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: price is .*high"
+    },
+    "reason_regular_sub_or_inhouse": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_regular_sub_or_inhouse",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: regular subcontractor|in house crew"
+    },
+    "reason_other_gc_selected": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_other_gc_selected",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: other gc selected"
+    },
+    "reason_quality_or_experience": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_quality_or_experience",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: solid quality|solid experience"
+    },
+    "reason_only_bidder": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_only_bidder",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: only bidder"
+    },
+    "reason_schedule_fit": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_schedule_fit",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: schedule"
+    },
+    "reason_low_bidder": {
+      "raw_name": "Win_Loss Reasons.Solid_LLC_Reason__c",
+      "clean_name": "reason_low_bidder",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_reason_flag",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-close reason flag matching regex: low bidder"
+    },
+    "is_won": {
+      "raw_name": "StageRenamed == 'Won'",
+      "clean_name": "is_won",
+      "feature_group": "target",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Binary target indicator (1 = Won, 0 = Loss)"
+    },
+    "business_sector": {
+      "raw_name": "Solid_LLC_Business_Line__c (prefix)",
+      "clean_name": "business_sector",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Market sector code: SF, MF, COM, or IND"
+    },
+    "construction_type": {
+      "raw_name": "Solid_LLC_Business_Line__c (suffix)",
+      "clean_name": "construction_type",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Remodeling vs New Construction"
+    },
+    "margin_vs_target_pct": {
+      "raw_name": "quoted_margin_pct - target_margin_pct",
+      "clean_name": "margin_vs_target_pct",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Percentage-point delta between quoted margin and pricebook target margin"
+    },
+    "margin_vs_floor_pct": {
+      "raw_name": "quoted_margin_pct - floor_margin_pct",
+      "clean_name": "margin_vs_floor_pct",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Percentage-point buffer above (or below) pricebook floor margin"
+    },
+    "is_below_floor_margin": {
+      "raw_name": "quoted_margin_pct < floor_margin_pct",
+      "clean_name": "is_below_floor_margin",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "True when quoted margin undercuts the pricebook floor guardrail"
+    },
+    "margin_guardrail_band": {
+      "raw_name": "quoted_margin_pct vs target_margin_pct & floor_margin_pct",
+      "clean_name": "margin_guardrail_band",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Internal margin guardrail tier: Above Target / Floor-to-Target / Below Floor"
+    },
+    "labor_share_of_quote": {
+      "raw_name": "labor_total / quoted_amount",
+      "clean_name": "labor_share_of_quote",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Ratio of labor total to quoted scope bid amount"
+    },
+    "scope_price_tier": {
+      "raw_name": "ProjectQuoteAmt",
+      "clean_name": "scope_price_tier",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Scope-level Ask 2 dollar tier (T1 >=$100K, T2 $50K-$100K, T3 <$50K)"
+    },
+    "opp_total_quoted_amount": {
+      "raw_name": "Sum of ProjectQuoteAmt per opportunity_group_id (active counted scopes)",
+      "clean_name": "opp_total_quoted_amount",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Non-double-counted total project quoted bid amount ($)"
+    },
+    "opp_scope_count": {
+      "raw_name": "Count of distinct scopes per opportunity_group_id",
+      "clean_name": "opp_scope_count",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Number of distinct trade scopes included in the parent bid"
+    },
+    "project_tier": {
+      "raw_name": "opp_total_quoted_amount",
+      "clean_name": "project_tier",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Project-level Ask 2 dollar tier (T1 >=$100K, T2 $50K-$100K, T3 <$50K)"
+    },
+    "quote_revision_count": {
+      "raw_name": "Count of quote revisions per (opportunity_id, scope_name)",
+      "clean_name": "quote_revision_count",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Number of quote revisions recorded for this opportunity and scope"
+    },
+    "created_month": {
+      "raw_name": "CreatedDate (month)",
+      "clean_name": "created_month",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Opportunity creation month (1-12)"
+    },
+    "quote_month": {
+      "raw_name": "QuoteDatenew (month)",
+      "clean_name": "quote_month",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Quote issue month (1-12)"
+    },
+    "quote_quarter": {
+      "raw_name": "QuoteDatenew (quarter)",
+      "clean_name": "quote_quarter",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Quote issue quarter (1-4)"
+    },
+    "quote_year": {
+      "raw_name": "QuoteDatenew (year)",
+      "clean_name": "quote_year",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Quote issue year"
+    },
+    "quote_season": {
+      "raw_name": "QuoteDatenew (season)",
+      "clean_name": "quote_season",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Minnesota construction season: Winter (Nov-Mar), Spring, Summer, Fall"
+    },
+    "is_winter_quote": {
+      "raw_name": "quote_month in {11,12,1,2,3}",
+      "clean_name": "is_winter_quote",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "True if quoted during Minnesota winter months (Nov-Mar)"
+    },
+    "days_created_to_quote": {
+      "raw_name": "(QuoteDatenew - CreatedDate).days",
+      "clean_name": "days_created_to_quote",
+      "feature_group": "pre_bid",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Pre-bid estimating turnaround in days from opportunity creation to quote"
+    },
+    "is_stalled_over_30d": {
+      "raw_name": "TurnaroundDateQuoteAndCloseDate > 30",
+      "clean_name": "is_stalled_over_30d",
+      "feature_group": "post_outcome",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": true,
+      "description": "Post-outcome flag: quote-to-close turnaround exceeded 30 days"
+    },
+    "actual_start_month": {
+      "raw_name": "Workorder.Solid_LLC_Actual_Start_Date__c (month)",
+      "clean_name": "actual_start_month",
+      "feature_group": "post_outcome",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "Actual construction start month (1-12)"
+    },
+    "is_winter_actual_start": {
+      "raw_name": "actual_start_month in {11,12,1,2,3}",
+      "clean_name": "is_winter_actual_start",
+      "feature_group": "post_outcome",
+      "source_type": "engineered",
+      "in_scope_dataset": true,
+      "in_opportunity_dataset": false,
+      "description": "True if actual work started during Minnesota winter months"
+    },
+    "opportunity_record_count": {
+      "raw_name": "nunique(opportunity_id) per opportunity_group_id",
+      "clean_name": "opportunity_record_count",
+      "feature_group": "identifier",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Count of Salesforce Opportunity records rolled into this project group"
+    },
+    "has_mixed_child_stage": {
+      "raw_name": "nunique(target_stage) > 1 per opportunity_group_id",
+      "clean_name": "has_mixed_child_stage",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "True if base bid and child Change Order(s) had differing outcomes"
+    },
+    "total_quoted_amount": {
+      "raw_name": "sum(quoted_amount) across authoritative scopes",
+      "clean_name": "total_quoted_amount",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Non-double-counted total quoted amount across all scopes ($)"
+    },
+    "base_bid_quoted_amount": {
+      "raw_name": "sum(quoted_amount) where is_change_order == False",
+      "clean_name": "base_bid_quoted_amount",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total quoted amount for base bids excluding Change Orders ($)"
+    },
+    "change_order_quoted_amount": {
+      "raw_name": "sum(quoted_amount) where is_change_order == True",
+      "clean_name": "change_order_quoted_amount",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total quoted amount across Change Orders ($)"
+    },
+    "total_labor_amount": {
+      "raw_name": "sum(labor_total) across authoritative scopes",
+      "clean_name": "total_labor_amount",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total estimated labor cost across scopes ($)"
+    },
+    "total_estimated_expense": {
+      "raw_name": "sum(estimated_expense) across authoritative scopes",
+      "clean_name": "total_estimated_expense",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total estimated pre-bid expense across scopes ($)"
+    },
+    "total_quoted_margin_dollars": {
+      "raw_name": "sum(quoted_margin_dollars) across authoritative scopes",
+      "clean_name": "total_quoted_margin_dollars",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total pre-bid quoted margin dollars ($)"
+    },
+    "weighted_quoted_margin_pct": {
+      "raw_name": "quote-weighted average of quoted_margin_pct",
+      "clean_name": "weighted_quoted_margin_pct",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Dollar-weighted quoted gross margin % across scopes"
+    },
+    "weighted_target_margin_pct": {
+      "raw_name": "quote-weighted average of target_margin_pct",
+      "clean_name": "weighted_target_margin_pct",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Dollar-weighted pricebook target margin % across scopes"
+    },
+    "weighted_floor_margin_pct": {
+      "raw_name": "quote-weighted average of floor_margin_pct",
+      "clean_name": "weighted_floor_margin_pct",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Dollar-weighted pricebook floor margin % across scopes"
+    },
+    "scope_row_count": {
+      "raw_name": "count of authoritative scope rows",
+      "clean_name": "scope_row_count",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Number of authoritative scope rows in the project roll-up"
+    },
+    "distinct_scope_count": {
+      "raw_name": "nunique(scope_name)",
+      "clean_name": "distinct_scope_count",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Number of distinct trade scopes in the project roll-up"
+    },
+    "scopes_list": {
+      "raw_name": "sorted unique scope_name values",
+      "clean_name": "scopes_list",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Pipe-delimited list of trade scopes quoted on the project"
+    },
+    "has_change_order": {
+      "raw_name": "any(is_change_order)",
+      "clean_name": "has_change_order",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "True if project group includes one or more Change Orders"
+    },
+    "change_order_scope_count": {
+      "raw_name": "count of CO scope rows",
+      "clean_name": "change_order_scope_count",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Number of Change Order scopes attached to the project"
+    },
+    "has_framing": {
+      "raw_name": "scope_family == Framing",
+      "clean_name": "has_framing",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "True if Framing scope is included"
+    },
+    "has_demo": {
+      "raw_name": "scope_family == Demo",
+      "clean_name": "has_demo",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "True if Demo scope is included"
+    },
+    "has_windows": {
+      "raw_name": "scope_family == Windows",
+      "clean_name": "has_windows",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "True if Windows scope is included"
+    },
+    "has_trim": {
+      "raw_name": "scope_family == Trim",
+      "clean_name": "has_trim",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "True if Trim scope is included"
+    },
+    "has_exterior": {
+      "raw_name": "scope_family == Exterior",
+      "clean_name": "has_exterior",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "True if Exterior scope is included"
+    },
+    "has_cabinets": {
+      "raw_name": "scope_family == Cabinets",
+      "clean_name": "has_cabinets",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "True if Cabinets scope is included"
+    },
+    "has_decks": {
+      "raw_name": "scope_family == Decks",
+      "clean_name": "has_decks",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "True if Decks scope is included"
+    },
+    "first_quote_date": {
+      "raw_name": "min(quote_date)",
+      "clean_name": "first_quote_date",
+      "feature_group": "pre_bid",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Earliest quote date across the project's scopes (ISO-8601)"
+    },
+    "won_scope_count": {
+      "raw_name": "count(target_stage == Won)",
+      "clean_name": "won_scope_count",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Count of won scope rows in the project group"
+    },
+    "lost_scope_count": {
+      "raw_name": "count(target_stage == Loss)",
+      "clean_name": "lost_scope_count",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Count of lost scope rows in the project group"
+    },
+    "total_workorder_won_amount": {
+      "raw_name": "sum(workorder_won_amount)",
+      "clean_name": "total_workorder_won_amount",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total post-award workorder won dollars ($)"
+    },
+    "total_workorder_lost_amount": {
+      "raw_name": "sum(workorder_lost_amount)",
+      "clean_name": "total_workorder_lost_amount",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total post-close workorder lost dollars ($)"
+    },
+    "total_labor_won": {
+      "raw_name": "sum(labor_total_won)",
+      "clean_name": "total_labor_won",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total won labor dollars ($)"
+    },
+    "total_labor_loss": {
+      "raw_name": "sum(labor_total_loss)",
+      "clean_name": "total_labor_loss",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total lost labor dollars ($)"
+    },
+    "total_actual_revenue": {
+      "raw_name": "sum(actual_revenue)",
+      "clean_name": "total_actual_revenue",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total post-delivery actual revenue ($)"
+    },
+    "total_actual_expense": {
+      "raw_name": "sum(actual_expense)",
+      "clean_name": "total_actual_expense",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total post-delivery actual expense ($)"
+    },
+    "total_actual_margin": {
+      "raw_name": "sum(actual_margin)",
+      "clean_name": "total_actual_margin",
+      "feature_group": "post_outcome",
+      "source_type": "engineered_rollup",
+      "in_scope_dataset": false,
+      "in_opportunity_dataset": true,
+      "description": "Total post-delivery actual margin ($)"
+    }
+  }
+}

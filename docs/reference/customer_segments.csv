@@ -1,0 +1,521 @@
+account_id,account_name,projects,won_projects,lost_projects,quoted_usd,won_usd,lost_usd,average_won_usd,average_lost_usd,count_win_rate,dollar_win_rate,count_win_rate_ci_low,count_win_rate_ci_high,zero_quote_projects,mean_quoted_usd,volume_segment,conversion_segment,deal_size_segment
+0012E00002CEy2iQAD,A Squared Design LLC,9,5,4,345395,161645,183750,32329,45937.5,0.5555555556,0.4680004053,0.2666512935,0.8112214789,0,38377.22222,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002CEy4TQAT,"AUTHENTIC CONSTRUCTION COMPANY, INC. -OUT OF BUSINESS",2,0,2,116500,0,116500,,58250,0,0,0,0.6576197725,0,58250,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002CEy57QAD,"Ben Quie & Sons, LLC",1,0,1,20975,0,20975,,20975,0,0,0,0.7934506856,0,20975,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEy5XQAT,Bjork Construction Inc,8,3,5,182215,55090,127125,18363.33333,25425,0.375,0.3023351535,0.1368442858,0.6942576054,0,22776.875,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002CEy5YQAT,Black Dog Homes Co.,7,2,5,507525.9,25225.9,482300,12612.95,96460,0.2857142857,0.0497036703,0.082218924,0.6410655482,0,72503.7,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+0012E00002CEy5aQAD,"Blue Construction, Inc.",8,4,4,89325,26450,62875,6612.5,15718.75,0.5,0.2961097117,0.2152160622,0.7847839378,1,11165.625,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002CEy5qQAD,"Braden Construction, Inc.",10,6,4,262567,214617,47950,35769.5,11987.5,0.6,0.8173799449,0.3126737697,0.8318196703,3,26256.7,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002CEy6GQAT,Brookstone Builders Inc.,1,0,1,102550,0,102550,,102550,0,0,0,0.7934506856,0,102550,limited_1_to_4,insufficient_support,large_average_100k_plus
+0012E00002CEy6fQAD,"C.L.A. Construction, Inc.  (inactive)",5,0,5,171225,0,171225,,34245,0,0,5.551115123e-17,0.4344824648,0,34245,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002CEy6jQAD,"Caliber Homes, Inc.",1,0,1,29275,0,29275,,29275,0,0,0,0.7934506856,0,29275,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEy79QAD,"Cates Fine Homes, L.L.C.",1,0,1,10325,0,10325,,10325,0,0,0,0.7934506856,0,10325,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEy7ZQAT,Christian Builders & Remodelers,1,0,1,195875,0,195875,,195875,0,0,0,0.7934506856,0,195875,limited_1_to_4,insufficient_support,large_average_100k_plus
+0012E00002CEy8tQAD,"CRJ Construction, LLC DO NOT CALL!! Said we did terrible work and will never use us again!!",5,1,4,226975,35900,191075,35900,47768.75,0.2,0.158167199,0.03622410863,0.6244653702,1,45395,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002CEyAtQAL,Dovetail,29,11,18,2742179.31,484404.31,2257775,44036.75545,125431.9444,0.3793103448,0.1766493928,0.226880221,0.5599745579,1,94557.90724,high_volume_20_plus,not_distinguishable,mid_average_50_to_100k
+0012E00002CEyBoQAL,"Evergreen Construction Company, Inc.",10,5,5,59325,38650,20675,7730,4135,0.5,0.6514959966,0.2365930905,0.7634069095,0,5932.5,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002CEyDYQA1,Greystone Construction Company,1,0,1,29050,0,29050,,29050,0,0,0,0.7934506856,0,29050,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEyDiQAL,"H2 Development, Inc.",1,1,0,14400,14400,0,14400,,1,1,0.2065493144,1,0,14400,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEyDrQAL,"Hampton Companies, LLC",3,0,3,605250,0,605250,,201750,0,0,0,0.5614970318,0,201750,limited_1_to_4,insufficient_support,large_average_100k_plus
+0012E00002CEyEHQA1,The Hopetown Group LLC (Helin Co. Construction),2,0,2,166275,0,166275,,83137.5,0,0,0,0.6576197725,0,83137.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002CEyETQA1,"Highmark Builders, Inc.",4,0,4,95900,0,95900,,23975,0,0,0,0.4898908365,0,23975,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEyFaQAL,"Inspire Homes, L. L. C.",2,0,2,117975,0,117975,,58987.5,0,0,0,0.6576197725,0,58987.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002CEyFiQAL,ICC Restoration & Cleaning Services,3,0,3,496350,0,496350,,165450,0,0,0,0.5614970318,0,165450,limited_1_to_4,insufficient_support,large_average_100k_plus
+0012E00002CEyFqQAL,"J&J Remodelers, INC-WRONG ONE",4,1,3,51475,4375,47100,4375,15700,0.25,0.08499271491,0.04558726081,0.6993581574,0,12868.75,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEyH1QAL,John Mohs Construction LLC,2,1,1,142700,86875,55825,86875,55825,0.5,0.6087946741,0.09453120573,0.9054687943,0,71350,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002CEyHOQA1,Jyland Construction Management Company,5,1,4,903650,98575,805075,98575,201268.75,0.2,0.109085376,0.03622410863,0.6244653702,0,180730,repeat_5_to_19,insufficient_support,large_average_100k_plus
+0012E00002CEyHXQA1,"Karkela Construction, Inc.",21,9,12,681325,207900,473425,23100,39452.08333,0.4285714286,0.3051407185,0.2446996893,0.6345344563,2,32444.04762,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002CEyIDQA1,"Krogstad Construction, Inc. (DEFUNCT/RETIRED)",1,0,1,14500,0,14500,,14500,0,0,0,0.7934506856,0,14500,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEyIHQA1,Kuechle Construction Co.,3,1,2,111505,3055,108450,3055,54225,0.3333333333,0.02739787453,0.06149194472,0.7923403992,0,37168.33333,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEyJKQA1,Locale Design Build LLC  DO NOT CALL!  Said fully aware of us!!,2,0,2,0,0,0,,0,0,,0,0.6576197725,2,0,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEyKDQA1,"Mark of Excellence Homes, Inc.",3,0,3,153450,0,153450,,51150,0,0,0,0.5614970318,0,51150,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002CEyMNQA1,"NIH Homes, LLC",4,0,4,434775,0,434775,,108693.75,0,0,0,0.4898908365,1,108693.75,limited_1_to_4,insufficient_support,large_average_100k_plus
+0012E00002CEyN7QAL,"Orfield Design & Construction, Inc.",7,1,6,60871,5552,55319,5552,9219.833333,0.1428571429,0.09120927864,0.02567962434,0.5131278293,3,8695.857143,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002CEyNwQAL,"PIETSCH BUILDERS, INC.",2,0,2,140775,0,140775,,70387.5,0,0,0,0.6576197725,0,70387.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002CEyNxQAL,"Pillar Homes Partner, Inc.",2,0,2,94125,0,94125,,47062.5,0,0,0,0.6576197725,1,47062.5,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEyPmQAL,Renaissance Builders Inc.,10,2,8,192275,0,192275,0,24034.375,0.2,0,0.05668215145,0.5098375285,6,19227.5,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002CEyQ1QAL,"Revision, LLC",5,0,5,232850,0,232850,,46570,0,0,5.551115123e-17,0.4344824648,1,46570,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002CEyQ2QAL,"Revolution Design and Build, LLC",25,11,14,634031.44,347631.44,286400,31602.85818,20457.14286,0.44,0.5482873846,0.2666563888,0.6293266813,3,25361.2576,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002CEyQGQA1,Ridge Construction LLC,49,23,26,3220507.12,1225182.12,1995325,53268.78783,76743.26923,0.4693877551,0.3804314272,0.3370350369,0.6061913602,7,65724.6351,high_volume_20_plus,not_distinguishable,mid_average_50_to_100k
+0012E00002CEyQXQA1,"Robert Craig Homes, Inc.",22,10,12,1287525,697625,589900,69762.5,49158.33333,0.4545454545,0.5418341391,0.2692029418,0.6534020468,2,58523.86364,high_volume_20_plus,not_distinguishable,mid_average_50_to_100k
+0012E00002CEyTOQA1,Stotko Construction,7,2,5,329650,10475,319175,5237.5,63835,0.2857142857,0.03177612619,0.082218924,0.6410655482,0,47092.85714,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002CEyV9QAL,Timbercrest LLC,1,0,1,146750,0,146750,,146750,0,0,0,0.7934506856,0,146750,limited_1_to_4,insufficient_support,large_average_100k_plus
+0012E00002CEyXoQAL,"TruBuild Construction, LLC",12,8,4,154122.5,100472.5,53650,12559.0625,13412.5,0.6666666667,0.6519002741,0.3906220889,0.8618799089,1,12843.54167,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002CEyXqQAL,"True North Remodeling, Incorporated",2,0,2,0,0,0,,0,0,,0,0.6576197725,2,0,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002CEyXyQAL,"Uber Built, Inc.",12,3,9,578077.89,144427.89,433650,48142.63,48183.33333,0.25,0.2498415741,0.08894166839,0.5323053349,1,48173.1575,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002CEyYYQA1,"Water Street Homes, LLC",6,1,5,347905,80,347825,80,69565,0.1666666667,0.0002299478306,0.03005336975,0.5635028222,0,57984.16667,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+0012E00002CEyZ6QAL,"Wonderful Home Builders, LLC",1,1,0,128596.91,128596.91,0,128596.91,,1,1,0.2065493144,1,0,128596.91,limited_1_to_4,insufficient_support,large_average_100k_plus
+0012E00002CEyZYQA1,Zehnder Homes Incorporated,1,0,1,78375,0,78375,,78375,0,0,0,0.7934506856,0,78375,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002CEyafQAD,DreamMaker Bath & Kitchen by Worldwide,5,3,2,16702.5,6902.5,9800,2300.833333,4900,0.6,0.4132614878,0.2307242813,0.8823792258,0,3340.5,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002CFMxTQAX,Rochon Corporation,1,0,1,160475,0,160475,,160475,0,0,0,0.7934506856,0,160475,limited_1_to_4,insufficient_support,large_average_100k_plus
+0012E00002IAxZNQA1,ShaneCon Inc.,36,10,26,2288265.8,182290.8,2105975,18229.08,80999.03846,0.2777777778,0.07966329786,0.1584833794,0.4399249,7,63562.93889,high_volume_20_plus,not_distinguishable,mid_average_50_to_100k
+0012E00002IPP4jQAH,"Lucky Seven, LLC",2,0,2,52650,0,52650,,26325,0,0,0,0.6576197725,0,26325,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002IQkc9QAD,"Mc Squared Construction, Inc. OUT OF BUSINESS",1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002J0VKsQAN,"Steiner Construction Services, Inc.",5,0,5,576375,0,576375,,115275,0,0,5.551115123e-17,0.4344824648,1,115275,repeat_5_to_19,insufficient_support,large_average_100k_plus
+0012E00002YlosMQAR,Custom One Renovation,8,0,8,141450,0,141450,,17681.25,0,0,0,0.3244075649,0,17681.25,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002eUyViQAK,Kretzmann Building & Design LLC,9,8,1,273822.42,212747.42,61075,26593.4275,61075,0.8888888889,0.7769539835,0.5650002944,0.9801091124,0,30424.71333,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002g4jiuQAA,"Homestyle Builder, Inc.",6,1,5,56525,14400,42125,14400,8425,0.1666666667,0.2547545334,0.03005336975,0.5635028222,2,9420.833333,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002p3xpGQAQ,Rainbow International of Twin Cities North,8,4,4,90175,81350,8825,20337.5,2206.25,0.5,0.902134738,0.2152160622,0.7847839378,5,11271.875,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002p6uvpQAA,"MasterWerks,llc",11,3,8,363335,106585,256750,35528.33333,32093.75,0.2727272727,0.2933518654,0.0974605929,0.5656453012,0,33030.45455,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002pAB5TQAW,Bliss Homes MN,1,0,1,15050,0,15050,,15050,0,0,0,0.7934506856,0,15050,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002pBdL2QAK,TLC Remodeling,5,2,3,258656.48,41756.48,216900,20878.24,72300,0.4,0.1614360483,0.1176207742,0.7692757187,0,51731.296,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+0012E00002pZJ5HQAW,Amani Construction & Development LLC,13,2,11,1345543.75,190193.75,1155350,95096.875,105031.8182,0.1538461538,0.1413508479,0.04325817836,0.4223463102,1,103503.3654,repeat_5_to_19,below_portfolio,large_average_100k_plus
+0012E00002pbtBVQAY,Executive Remodeling,3,2,1,28585,26785,1800,13392.5,1800,0.6666666667,0.9370299108,0.2076596008,0.9385080553,0,9528.333333,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002peMGdQAM,"M. A. Peterson Designbuild, Inc.",7,2,5,257620,27945,229675,13972.5,45935,0.2857142857,0.108473721,0.082218924,0.6410655482,1,36802.85714,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002pxnj4QAA,Rainbow International of Shoreview,7,7,0,21495,21495,0,3070.714286,,1,1,0.6456695649,1,1,3070.714286,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002q18dmQAA,"Raine Construction, Inc.",5,0,5,173075,0,173075,,34615,0,0,5.551115123e-17,0.4344824648,1,34615,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002qW5LOQA0,Flynn Construction - Inc.,54,30,24,1247265.11,655265.11,592000,21842.17033,24666.66667,0.5555555556,0.5253615328,0.4237564653,0.6799753583,3,23097.50204,high_volume_20_plus,above_portfolio,small_average_under_50k
+0012E00002qW9utQAC,J. Carsten Remodeling,17,8,9,215559.1,95884.1,119675,11985.5125,13297.22222,0.4705882353,0.4448158301,0.2616510644,0.6903676494,2,12679.94706,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002qbNYWQA2,Gardner Building and Remodeling,37,23,14,346224.56,114549.56,231675,4980.415652,16548.21429,0.6216216216,0.3308533629,0.4610043044,0.7593600082,0,9357.420541,high_volume_20_plus,above_portfolio,small_average_under_50k
+0012E00002qvvpwQAA,Lighthouse builders LLC,3,2,1,245780,195405,50375,97702.5,50375,0.6666666667,0.7950402799,0.2076596008,0.9385080553,0,81926.66667,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002r3UvtQAE,Wildwood Kitchens and Baths Inc.,18,10,8,122013.99,42638.99,79375,4263.899,9921.875,0.5555555556,0.3494598447,0.3371641564,0.7544048187,0,6778.555,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002rVCE5QAO,"Heritage Construction Companies, LLC",12,1,11,1201995,41220,1160775,41220,105525,0.08333333333,0.03429298791,0.0148650944,0.3538799111,0,100166.25,repeat_5_to_19,below_portfolio,large_average_100k_plus
+0012E00002rYVm1QAG,REFINED LLC,52,25,27,2995959.87,808184.87,2187775,32327.3948,81028.7037,0.4807692308,0.2697582428,0.3510411445,0.6131431723,7,57614.61288,high_volume_20_plus,not_distinguishable,mid_average_50_to_100k
+0012E00002rhnpVQAQ,"E.L.F. CONSTRUCTION, INC.",6,0,6,65900,0,65900,,10983.33333,0,0,0,0.3903342879,1,10983.33333,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002rhpPTQAY,Nelson's Construction LLC DO NOT CALL,11,2,9,644900,54725,590175,27362.5,65575,0.1818181818,0.08485811754,0.05136768975,0.476980562,2,58627.27273,repeat_5_to_19,not_distinguishable,mid_average_50_to_100k
+0012E00002rigqbQAA,SMC Construction Inc.,13,5,8,287104,68904,218200,13780.8,27275,0.3846153846,0.2399966563,0.177097078,0.6447710849,0,22084.92308,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002riqMzQAI,EdgeWork Design Build,29,11,18,852865.2,322790.2,530075,29344.56364,29448.61111,0.3793103448,0.378477396,0.226880221,0.5599745579,0,29409.14483,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002riqNiQAI,White Crane Construction LLC,76,66,10,1178163.41,954013.41,224150,14454.74864,22415,0.8684210526,0.8097462558,0.7744588056,0.9269311843,5,15502.15013,high_volume_20_plus,above_portfolio,small_average_under_50k
+0012E00002riqNkQAI,New Spaces,3,1,2,34625,150,34475,150,17237.5,0.3333333333,0.004332129964,0.06149194472,0.7923403992,0,11541.66667,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002ritguQAA,"GREAT NORTHERN BUILDERS, LLC NEVER CONTACT AGAIN",18,3,15,65550,10100,55450,3366.666667,3696.666667,0.1666666667,0.1540808543,0.05836576806,0.392220381,6,3641.666667,repeat_5_to_19,below_portfolio,small_average_under_50k
+0012E00002ritgvQAA,Ellis Builders,24,19,5,185285,147360,37925,7755.789474,7585,0.7916666667,0.795315325,0.5952954675,0.9075517465,4,7720.208333,high_volume_20_plus,above_portfolio,small_average_under_50k
+0012E00002riti2QAA,"Ispiri, LLC",25,6,19,849230,181455,667775,30242.5,35146.05263,0.24,0.2136700305,0.1149631369,0.4342968336,1,33969.2,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002ritj5QAA,Rascher and Co. LLC,99,62,37,3200787.86,1300587.86,1900200,20977.22355,51356.75676,0.6262626263,0.4063336644,0.5279244532,0.71516817,4,32331.19051,high_volume_20_plus,above_portfolio,small_average_under_50k
+0012E00002rkSC3QAM,"McDonald Remodeling, Inc.",267,141,126,3967006.4,1983231.4,1983775,14065.47092,15744.24603,0.5280898876,0.4999314849,0.4682370992,0.5871458546,10,14857.70187,high_volume_20_plus,above_portfolio,small_average_under_50k
+0012E00002rkTG3QAM,Boyer Building Corporation,10,2,8,621925,111350,510575,55675,63821.875,0.2,0.1790408811,0.05668215145,0.5098375285,1,62192.5,repeat_5_to_19,not_distinguishable,mid_average_50_to_100k
+0012E00002rkWXFQA2,GreenLight Builders L. L. C.,1,0,1,31900,0,31900,,31900,0,0,0,0.7934506856,0,31900,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002rkXKVQA2,"J Lewis Building and Remodeling, LLC",13,9,4,660875,350000,310875,38888.88889,77718.75,0.6923076923,0.5296009079,0.4236934318,0.8731929634,0,50836.53846,repeat_5_to_19,above_portfolio,mid_average_50_to_100k
+0012E00002rktucQAA,Vanguard Builders Inc,3,0,3,761775,0,761775,,253925,0,0,0,0.5614970318,2,253925,limited_1_to_4,insufficient_support,large_average_100k_plus
+0012E00002rktxHQAQ,Resonate Homes LLC,6,0,6,432300,0,432300,,72050,0,0,0,0.3903342879,0,72050,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+0012E00002rktyjQAA,"Pro*Time Construction Services, Inc.",17,11,6,137949.51,76449.51,61500,6949.955455,10250,0.6470588235,0.5541847158,0.4130036349,0.826902796,0,8114.677059,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002rktzIQAQ,Janetka Construction Consultants LLC,29,16,13,326843.26,187768.26,139075,11735.51625,10698.07692,0.5517241379,0.5744902312,0.3754796321,0.7158683198,0,11270.45724,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002rku2vQAA,Whole Builders Cooperative,23,8,15,272539.84,103589.84,168950,12948.73,11263.33333,0.347826087,0.3800906319,0.1881127594,0.5510966462,2,11849.55826,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002rkvbHQAQ,"Homzik Remodeling, Inc.",1,1,0,4800,4800,0,4800,,1,1,0.2065493144,1,0,4800,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002rkvsCQAQ,Allrounder Remodeling Inc,1,1,0,12950,12950,0,12950,,1,1,0.2065493144,1,0,12950,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002rv1gSQAQ,"Stonehearth Remodeling, LLC",83,16,67,2652566.98,327141.98,2325425,20446.37375,34707.83582,0.1927710843,0.1233303372,0.1222890295,0.2904338716,3,31958.63831,high_volume_20_plus,below_portfolio,small_average_under_50k
+0012E00002rwJrhQAE,"Warren Home Restorations, Inc.",4,0,4,135950,0,135950,,33987.5,0,0,0,0.4898908365,1,33987.5,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002rwrrXQAQ,"POP Builders of MN, LLC",28,18,10,269030.6,134955.6,134075,7497.533333,13407.5,0.6428571429,0.5016366168,0.4583030651,0.7929417049,5,9608.235714,high_volume_20_plus,above_portfolio,small_average_under_50k
+0012E00002rwwoEQAQ,"Innovative Custom Homes, Inc.",6,2,4,96900,22250,74650,11125,18662.5,0.3333333333,0.2296181631,0.09677141111,0.7000066849,0,16150,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002rxrJ4QAI,Rohan Lund Inc.,4,2,2,1845,0,1845,0,922.5,0.5,0,0.1500389892,0.8499610108,2,461.25,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002rxx0LQAQ,"Webfoot Construction, Inc.",46,24,22,558306.23,287106.23,271200,11962.75958,12327.27273,0.5217391304,0.5142450766,0.3813741307,0.6587531057,6,12137.09196,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002s68DOQAY,MSP Construction & Design Co.,1,0,1,37850,0,37850,,37850,0,0,0,0.7934506856,0,37850,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sN332QAC,"Rust Architects, P.A.",11,6,5,465546.94,205096.94,260450,34182.82333,52090,0.5454545455,0.440550506,0.2800915374,0.7872872838,0,42322.44909,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002sNjGYQA0,Tice-Hause Design Build LLC,2,1,1,107220,53270,53950,53270,53950,0.5,0.4968289498,0.09453120573,0.9054687943,0,53610,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002sOAbgQAG,"DeWitt Bros. Homes, Inc.",2,0,2,226075,0,226075,,113037.5,0,0,0,0.6576197725,1,113037.5,limited_1_to_4,insufficient_support,large_average_100k_plus
+0012E00002sOAl3QAG,MN Fine Homes and Remodeling Inc,22,8,14,541555,130655,410900,16331.875,29350,0.3636363636,0.2412589672,0.1973320467,0.5704829191,3,24616.13636,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002sOAnkQAG,"Diamond K. Construction, Inc.",25,10,15,249921.67,99171.67,150750,9917.167,10050,0.4,0.3968110088,0.2340330238,0.5926054264,1,9996.8668,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002sWxjeQAC,"Crowe Construction Management, Inc.",3,1,2,178147,33872,144275,33872,72137.5,0.3333333333,0.1901351131,0.06149194472,0.7923403992,0,59382.33333,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002sYV2EQAW,B2 Builders LLC,6,0,6,356675,0,356675,,59445.83333,0,0,0,0.3903342879,2,59445.83333,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+0012E00002sYV2FQAW,"Novare Renovation & Design, LLC (RETIRED)",3,1,2,7375,0,7375,0,3687.5,0.3333333333,0,0.06149194472,0.7923403992,1,2458.333333,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sYVy8QAG,"HARRINGTON CONTRACTING SERVICES, LLC",1,0,1,19200,0,19200,,19200,0,0,0,0.7934506856,0,19200,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sYX2kQAG,"Wittstock Builders, LLC",4,3,1,210625,185750,24875,61916.66667,24875,0.75,0.8818991098,0.3006418426,0.9544127392,0,52656.25,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002sYY8BQAW,Ungerman Construction Company Inc.,7,3,4,23775,10775,13000,3591.666667,3250,0.4285714286,0.4532071504,0.1582198553,0.7495416355,5,3396.428571,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002sYY8CQAW,Mission Construction LLC,26,18,8,395224.29,328449.29,66775,18247.18278,8346.875,0.6923076923,0.8310453034,0.5001174168,0.834986844,5,15200.93423,high_volume_20_plus,above_portfolio,small_average_under_50k
+0012E00002sYYTnQAO,Houliwood & Co.,2,0,2,0,0,0,,0,0,,0,0.6576197725,2,0,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sYYcHQAW,VON COMPANIES LLC DO NOT CALL-PAYMENT ISSUES,3,1,2,0,0,0,0,0,0.3333333333,,0.06149194472,0.7923403992,3,0,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sYYcIQAW,"Urban Remodeling, LLC",17,15,2,229093.5,161368.5,67725,10757.9,33862.5,0.8823529412,0.7043783433,0.6566364941,0.9671202262,2,13476.08824,repeat_5_to_19,above_portfolio,small_average_under_50k
+0012E00002sZRQYQA4,Robey Construction LLC,2,2,0,180,180,0,90,,1,1,0.3423802275,1,0,90,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sZRQaQAO,"Apex Construction Management, LLC",14,4,10,241970,41220,200750,10305,20075,0.2857142857,0.1703516965,0.1172137864,0.5464908433,1,17283.57143,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002sZRQbQAO,Copeland Building Corporation,15,4,11,1538570,1845,1536725,461.25,139702.2727,0.2666666667,0.001199165459,0.1089745333,0.5195043406,1,102571.3333,repeat_5_to_19,not_distinguishable,large_average_100k_plus
+0012E00002sZRRQQA4,Bristol Built LLC,15,7,8,655175,272375,382800,38910.71429,47850,0.4666666667,0.4157286221,0.2480953537,0.6988301997,1,43678.33333,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002sZRTuQAO,Whitetail Builders Inc.,51,17,34,775962.91,228912.91,547050,13465.46529,16089.70588,0.3333333333,0.2950049636,0.2196993185,0.4703162214,9,15214.95902,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002sZRVwQAO,FBC Remodel-DO NOT CALL,2,0,2,19400,0,19400,,9700,0,0,0,0.6576197725,0,9700,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sZRYPQA4,"Nor-Son Custom Builders, Inc.",5,1,4,100500,0,100500,0,25125,0.2,0,0.03622410863,0.6244653702,3,20100,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002sZRaRQAW,"GDS Design & Build, Inc.",8,3,5,1013622,462297,551325,154099,110265,0.375,0.4560842207,0.1368442858,0.6942576054,2,126702.75,repeat_5_to_19,insufficient_support,large_average_100k_plus
+0012E00002sZRapQAG,"B. J. Baas Builders, Inc.",7,0,7,306150,0,306150,,43735.71429,0,0,0,0.3543304351,5,43735.71429,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002sZZcXQAW,"Bruce Lenzen Design/Build, LLC",1,0,1,36850,0,36850,,36850,0,0,0,0.7934506856,0,36850,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sZhXDQA0,Sylvestre Remodeling and Design,5,0,5,118100,0,118100,,23620,0,0,5.551115123e-17,0.4344824648,1,23620,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002sZhXFQA0,Hanson Remodeling,17,8,9,339627.42,224827.42,114800,28103.4275,12755.55556,0.4705882353,0.6619825337,0.2616510644,0.6903676494,1,19978.08353,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002sZjzKQAS,HomEnvy LLC,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sZk1kQAC,"Getty Construction, LLC",16,4,12,809960,121835,688125,30458.75,57343.75,0.25,0.1504210084,0.1018206749,0.4949831654,3,50622.5,repeat_5_to_19,not_distinguishable,mid_average_50_to_100k
+0012E00002sZnNtQAK,"Clairmont Design Build, L.L.C.",10,8,2,105127.5,102752.5,2375,12844.0625,1187.5,0.8,0.9774083851,0.4901624715,0.9433178485,0,10512.75,repeat_5_to_19,above_portfolio,small_average_under_50k
+0012E00002sZtOMQA0,SpaceTurtle Construction LLC,54,43,11,879491.69,591016.69,288475,13744.57419,26225,0.7962962963,0.6719980379,0.6709769331,0.8822594591,0,16286.88315,high_volume_20_plus,above_portfolio,small_average_under_50k
+0012E00002sZtUeQAK,"Craftsman Renovations, LLC",1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sZwT3QAK,TOM CAMPION CONSTRUCTION LLC,3,0,3,51725,0,51725,,17241.66667,0,0,0,0.5614970318,1,17241.66667,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002skQsYQAU,"Thomas Bren Homes, Inc.",7,5,2,194965,140965,54000,28193,27000,0.7142857143,0.72302721,0.3589344518,0.917781076,1,27852.14286,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002skRD4QAM,Cuzzin Construction L. L. C.,14,5,9,369275,23550,345725,4710,38413.88889,0.3571428571,0.06377361045,0.1634473175,0.612355769,10,26376.78571,repeat_5_to_19,not_distinguishable,small_average_under_50k
+0012E00002snNliQAE,Classic Home Enhancements,1,0,1,57225,0,57225,,57225,0,0,0,0.7934506856,0,57225,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002snOFLQA2,Craft Design Build,3,0,3,264700,0,264700,,88233.33333,0,0,0,0.5614970318,1,88233.33333,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002snOFNQA2,"The Carpenter's Contracting, LLC",4,1,3,259775,14650,245125,14650,81708.33333,0.25,0.05639495717,0.04558726081,0.6993581574,0,64943.75,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002snOHeQAM,"Mason Construction Services, LLC",1,0,1,90375,0,90375,,90375,0,0,0,0.7934506856,0,90375,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002snlCzQAI,"RONGITSCH CONSTRUCTION, INC.",37,14,23,1432761.74,307011.74,1125750,21929.41,48945.65217,0.3783783784,0.214279689,0.2406399918,0.5389956956,2,38723.29027,high_volume_20_plus,not_distinguishable,small_average_under_50k
+0012E00002spCx0QAE,"Krogstad Remodeling, INC",1,0,1,9775,0,9775,,9775,0,0,0,0.7934506856,0,9775,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sq6tPQAQ,Stevens Construction Corp.,9,2,7,3862225,86975,3775250,43487.5,539321.4286,0.2222222222,0.02251940268,0.06322510712,0.5474110309,2,429136.1111,repeat_5_to_19,insufficient_support,large_average_100k_plus
+0012E00002sqDAwQAM,Newco Homes LLC,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002ss8rnQAA,"SKAPAR, LLC",2,0,2,121225,0,121225,,60612.5,0,0,0,0.6576197725,0,60612.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002ssIYyQAM,"JMN Builders, Inc.",3,0,3,220275,0,220275,,73425,0,0,0,0.5614970318,1,73425,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+0012E00002ssajOQAQ,"Complete Construction, Inc. of Mpls.",6,5,1,74882,49507,25375,9901.4,25375,0.8333333333,0.6611335167,0.4364971778,0.9699466303,0,12480.33333,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002st07QQAQ,"Albrecht Building and Remodeling, LLC",3,2,1,61250,21650,39600,10825,39600,0.6666666667,0.3534693878,0.2076596008,0.9385080553,0,20416.66667,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002suGA2QAM,"Ryan Homes, Inc. DO NOT CALL",2,0,2,0,0,0,,0,0,,0,0.6576197725,2,0,limited_1_to_4,insufficient_support,small_average_under_50k
+0012E00002sveg0QAA,Black Dog Built LLC   OUT OF BUSINESS 2.26.26 DO NOT CALL,6,0,6,156050,0,156050,,26008.33333,0,0,0,0.3903342879,1,26008.33333,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002swX7nQAE,Solid Ground Construction Company,8,8,0,125680.6,125680.6,0,15710.075,,1,1,0.6755924351,1,0,15710.075,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002sxAldQAE,"Showcase Renovations, Inc.",7,4,3,244179,48904,195275,12226,65091.66667,0.5714285714,0.2002793033,0.2504583645,0.8417801447,1,34882.71429,repeat_5_to_19,insufficient_support,small_average_under_50k
+0012E00002sxAlfQAE,Garvin Homes LLC,9,3,6,463541.74,91266.74,372275,30422.24667,62045.83333,0.3333333333,0.1968900147,0.1205838184,0.6457978644,2,51504.63778,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+0012E00002sxO2FQAU,Greener Homes LLC DO NOT CALL,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002symMRIAY,"III AD, PA",2,1,1,14575,14575,0,14575,0,0.5,1,0.09453120573,0.9054687943,1,7287.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002synqdIAA,"Hoffman/Weber Construction, Inc.",15,7,8,91385,33785,57600,4826.428571,7200,0.4666666667,0.3696996225,0.2480953537,0.6988301997,2,6092.333333,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001Hu00002syyEYIAY,David Weekley Homes LLC,1,0,1,100350,0,100350,,100350,0,0,0,0.7934506856,0,100350,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu00002syyEZIAY,"J&J Remodelers, INC",14,4,10,173070,49095,123975,12273.75,12397.5,0.2857142857,0.2836713469,0.1172137864,0.5464908433,2,12362.14286,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001Hu00002syyEbIAI,"Derrick Building Solutions, LLC",20,11,9,1587430.57,950605.57,636825,86418.68818,70758.33333,0.55,0.5988328485,0.3420853425,0.7418021417,1,79371.5285,high_volume_20_plus,not_distinguishable,mid_average_50_to_100k
+001Hu00002syyEcIAI,"Edit Design Build Studio, LLC",15,14,1,181066.24,172716.24,8350,12336.87429,8350,0.9333333333,0.9538842801,0.7018347013,0.9881331045,0,12071.08267,repeat_5_to_19,above_portfolio,small_average_under_50k
+001Hu00002syyEdIAI,"S&P Construction of St. Paul, Inc.",3,1,2,79015,47765,31250,47765,15625,0.3333333333,0.6045054736,0.06149194472,0.7923403992,0,26338.33333,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002syyEfIAI,Building Assets LLC,4,1,3,171925,46200,125725,46200,41908.33333,0.25,0.2687218264,0.04558726081,0.6993581574,1,42981.25,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002syyEgIAI,ECHELON BUILDERS INCORPORATED,3,3,0,12230,12230,0,4076.666667,,1,1,0.4385029682,1,0,4076.666667,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002syyEiIAI,"Wooden Dreams, Inc",16,7,9,148122.01,20172.01,127950,2881.715714,14216.66667,0.4375,0.136185095,0.2309865241,0.668214436,0,9257.625625,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001Hu00002syyEjIAI,"J & D Builders, Inc.",45,19,26,991659.5,429019.5,562640,22579.97368,21640,0.4222222222,0.4326278324,0.2896870247,0.5669921129,2,22036.87778,high_volume_20_plus,not_distinguishable,small_average_under_50k
+001Hu00002syyEnIAI,Otogawa-Anschel Design-Build,3,1,2,245492.62,20742.62,224750,20742.62,112375,0.3333333333,0.08449386381,0.06149194472,0.7923403992,0,81830.87333,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002syyEqIAI,Randall's Home Improvement LLC,2,0,2,26650,0,26650,,13325,0,0,0,0.6576197725,0,13325,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002syyEtIAI,Excel Builders,1,1,0,13516.98,13516.98,0,13516.98,,1,1,0.2065493144,1,0,13516.98,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002syyEyIAI,UPDN LLC,1,1,0,68,68,0,68,,1,1,0.2065493144,1,0,68,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002syyEzIAI,Beissel Renovation-DO NOT CALL,1,0,1,18575,0,18575,,18575,0,0,0,0.7934506856,0,18575,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002syyF2IAI,Colleen & Mike Tappe,2,2,0,153.58,153.58,0,76.79,,1,1,0.3423802275,1,0,76.79,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002syyFJIAY,"Fendler Patterson Construction, Inc.",3,0,3,40175,0,40175,,13391.66667,0,0,0,0.5614970318,2,13391.66667,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002sz9MkIAI,C & E Wurzer Builders L. L. C.,15,4,11,772400,72600,699800,18150,63618.18182,0.2666666667,0.09399274987,0.1089745333,0.5195043406,0,51493.33333,repeat_5_to_19,not_distinguishable,mid_average_50_to_100k
+001Hu00002sz9WnIAI,Gatehouse Properties Ltd,1,1,0,47115,47115,0,47115,,1,1,0.2065493144,1,0,47115,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002sz9mVIAQ,Addilay Homes & Remodeling L. L. C.,5,0,5,113525,0,113525,,22705,0,0,5.551115123e-17,0.4344824648,4,22705,repeat_5_to_19,insufficient_support,small_average_under_50k
+001Hu00002t6w2vIAA,M and J Services LLC,3,3,0,39854.79,39854.79,0,13284.93,,1,1,0.4385029682,1,0,13284.93,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002tGbMMIA0,"Bizal Built, Inc.",2,0,2,47900,0,47900,,23950,0,0,0,0.6576197725,1,23950,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002tGfmpIAC,High Caliber Contracting LLC,2,0,2,36325,0,36325,,18162.5,0,0,0,0.6576197725,1,18162.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002tbLYAIA2,"J.G. Hause Construction, Inc.",16,11,5,266290.82,170790.82,95500,15526.43818,19100,0.6875,0.6413695373,0.4440435583,0.8583535615,1,16643.17625,repeat_5_to_19,above_portfolio,small_average_under_50k
+001Hu00002tbhEMIAY,"PrinceWorks, LLC   DO NOT CALL",13,5,8,135468.15,80893.15,54575,16178.63,6821.875,0.3846153846,0.5971377774,0.177097078,0.6447710849,3,10420.62692,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001Hu00002tbuOrIAI,G4 Construction Management,9,5,4,133775,64475,69300,12895,17325,0.5555555556,0.4819659877,0.2666512935,0.8112214789,2,14863.88889,repeat_5_to_19,insufficient_support,small_average_under_50k
+001Hu00002tbuonIAA,American Pride Construction LLC Do Not Call,1,0,1,20400,0,20400,,20400,0,0,0,0.7934506856,0,20400,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002tc03rIAA,"Macklyn Homes, L. L. C.",1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002te8bNIAQ,Davitch Restoration L. L. C.,1,0,1,77125,0,77125,,77125,0,0,0,0.7934506856,0,77125,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002teA2jIAE,"Leading Edge General Contracting, LLC",1,0,1,106800,0,106800,,106800,0,0,0,0.7934506856,0,106800,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu00002teMuJIAU,"Renovation Systems, LLC",1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002tf80tIAA,Stockwell Homes L.L.C.,6,2,4,205565,43840,161725,21920,40431.25,0.3333333333,0.213265877,0.09677141111,0.7000066849,0,34260.83333,repeat_5_to_19,insufficient_support,small_average_under_50k
+001Hu00002twBLbIAM,"SilverLand Remodeling LLC-DO NOT CALL Called and left multiple voicemails and sent multiple emails. NO response to either, marked as lost.",1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002twdwEIAQ,Arcola Construction LLC DO NOT CALL,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002tzTohIAE,Litch LLC DO NOT CALL,2,0,2,28475,0,28475,,14237.5,0,0,0,0.6576197725,0,14237.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002uDLYWIA4,"THOMAS A WEST CONSTRUCTION, INC.",4,1,3,37250,16325,20925,16325,6975,0.25,0.4382550336,0.04558726081,0.6993581574,2,9312.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002uDfCCIA0,"R. Henry Construction, Inc.",1,0,1,103550,0,103550,,103550,0,0,0,0.7934506856,0,103550,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu00002uEBK1IAO,"Phillips Built, LLC",4,2,2,374710,243385,131325,121692.5,65662.5,0.5,0.6495289691,0.1500389892,0.8499610108,0,93677.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002uEh9lIAC,"Stinson Builders, Inc.",5,2,3,1028974,408399,620575,204199.5,206858.3333,0.4,0.3968992414,0.1176207742,0.7692757187,2,205794.8,repeat_5_to_19,insufficient_support,large_average_100k_plus
+001Hu00002uGgfTIAS,Hayes Builder's and Remodelers L.L.C.,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002ukQnMIAU,"CRAFTMASTER CONSTRUCTION, INC",6,3,3,220424.33,90649.33,129775,30216.44333,43258.33333,0.5,0.4112492028,0.1876163065,0.8123836935,0,36737.38833,repeat_5_to_19,insufficient_support,small_average_under_50k
+001Hu00002umDMQIA2,Hyggehus,9,3,6,465150,145425,319725,48475,53287.5,0.3333333333,0.3126410835,0.1205838184,0.6457978644,1,51683.33333,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+001Hu00002uorBMIAY,Mason Joiner Homes,7,2,5,164080,16455,147625,8227.5,29525,0.2857142857,0.1002864456,0.082218924,0.6410655482,1,23440,repeat_5_to_19,insufficient_support,small_average_under_50k
+001Hu00002upvVwIAI,"Kern Company, LLC",4,1,3,51050,17250,33800,17250,11266.66667,0.25,0.3379040157,0.04558726081,0.6993581574,2,12762.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002uqi5TIAQ,Woodcrest Homes LLC,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002vFFh0IAG,Home Restoration Services Incorporated OUT OF BUSINESS,6,5,1,72070,34345,37725,6869,37725,0.8333333333,0.4765505758,0.4364971778,0.9699466303,0,12011.66667,repeat_5_to_19,insufficient_support,small_average_under_50k
+001Hu00002vFHBDIA4,Artisan Company LLC,2,0,2,68125,0,68125,,34062.5,0,0,0,0.6576197725,0,34062.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002vHHRoIAO,Linne Renovations,1,0,1,98225,0,98225,,98225,0,0,0,0.7934506856,0,98225,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002vHL42IAG,Glenwood Homes LLC,4,3,1,277390,92490,184900,30830,184900,0.75,0.3334294675,0.3006418426,0.9544127392,0,69347.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002vHLOjIAO,"Urban Rebuilders, LLC",1,0,1,52925,0,52925,,52925,0,0,0,0.7934506856,0,52925,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002vZ3uqIAC,DB Raskob Construction LLC,1,0,1,74225,0,74225,,74225,0,0,0,0.7934506856,0,74225,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002vvutnIAA,"Masterworx, LLC formerly (Aspen Builders and Remodelers, Inc.)",5,2,3,124250,2300,121950,1150,40650,0.4,0.0185110664,0.1176207742,0.7692757187,2,24850,repeat_5_to_19,insufficient_support,small_average_under_50k
+001Hu00002vx85UIAQ,"Fortney & Weygandt, Inc.",1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002vxAB5IAM,"Castle Gate Construction, Inc.",1,0,1,70550,0,70550,,70550,0,0,0,0.7934506856,0,70550,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002vxAvbIAE,"Restoration Professionals, Inc.",2,0,2,0,0,0,,0,0,,0,0.6576197725,2,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002vxCuVIAU,BADE PROPERTIES LLC,1,0,1,53225,0,53225,,53225,0,0,0,0.7934506856,0,53225,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002vxCufIAE,"Vision Carpentry And Remodeling, LLC",13,4,9,986965,51940,935025,12985,103891.6667,0.3076923077,0.05262597964,0.1268070366,0.5763065682,2,75920.38462,repeat_5_to_19,not_distinguishable,mid_average_50_to_100k
+001Hu00002vxkW6IAI,Custom Contracting LLC,3,3,0,30150,30150,0,10050,,1,1,0.4385029682,1,1,10050,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002vxmWlIAI,"Highmark Restorations, Inc.",3,0,3,109000,0,109000,,36333.33333,0,0,0,0.5614970318,0,36333.33333,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002wRLJZIA4,Hoeft Builders Inc,2,1,1,80,80,0,80,0,0.5,1,0.09453120573,0.9054687943,1,40,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002wT5XpIAK,Zenith & Co. LLC DO NOT CALL,1,0,1,78.5,0,78.5,,78.5,0,0,0,0.7934506856,0,78.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002wTkp7IAC,Engstrom Wood Products,4,3,1,28675,16750,11925,5583.333333,11925,0.75,0.5841325196,0.3006418426,0.9544127392,0,7168.75,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002wU0niIAC,PK Salt Construction Inc.,2,1,1,85170.73,29745.73,55425,29745.73,55425,0.5,0.3492482687,0.09453120573,0.9054687943,0,42585.365,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002wquiRIAQ,Freedom Park Center-VFW Post 10818- PROJECT COMPLETED,1,1,0,0,0,0,0,,1,,0.2065493144,1,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002wqyFeIAI,Clean Build Restoration LLC,1,0,1,9525,0,9525,,9525,0,0,0,0.7934506856,0,9525,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002wt0YRIAY,"Iron River Construction, LLC",9,6,3,78250,40425,37825,6737.5,12608.33333,0.6666666667,0.5166134185,0.3542021356,0.8794161816,0,8694.444444,repeat_5_to_19,insufficient_support,small_average_under_50k
+001Hu00002wt1GbIAI,Vertex Contracting LLC,1,1,0,25500,25500,0,25500,,1,1,0.2065493144,1,0,25500,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002wt2BCIAY,"STONE CONSTRUCTION, INC.",2,0,2,250350,0,250350,,125175,0,0,0,0.6576197725,0,125175,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu00002wtL5tIAE,Crimson Valley Construction Co.,4,2,2,133535.43,78235.43,55300,39117.715,27650,0.5,0.5858776955,0.1500389892,0.8499610108,0,33383.8575,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002wuEgCIAU,"Lake Country Builders, Ltd.",27,9,18,2219233.87,416208.87,1803025,46245.43,100168.0556,0.3333333333,0.1875461958,0.186432615,0.5217523949,1,82193.84704,high_volume_20_plus,not_distinguishable,mid_average_50_to_100k
+001Hu00002xK0ulIAC,Dellwood Const. Ltd,1,0,1,42250,0,42250,,42250,0,0,0,0.7934506856,0,42250,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002xK3fvIAC,Hovda Properties LLC,2,1,1,74096.66,51071.66,23025,51071.66,23025,0.5,0.6892572486,0.09453120573,0.9054687943,0,37048.33,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002xKDWRIA4,Full Circle Construction Inc.,1,0,1,41750,0,41750,,41750,0,0,0,0.7934506856,0,41750,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002xKDXHIA4,"Red Stone Builders, LLC",5,1,4,443390,81315,362075,81315,90518.75,0.2,0.1833938519,0.03622410863,0.6244653702,0,88678,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+001Hu00002xKDYKIA4,Axys Construction,3,0,3,399650,0,399650,,133216.6667,0,0,0,0.5614970318,1,133216.6667,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu00002xzuOYIAY,Lift Bridge Builders Inc.,15,6,9,473570,46995,426575,7832.5,47397.22222,0.4,0.09923559347,0.1982449614,0.6425316988,1,31571.33333,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001Hu00002y0fGXIAY,"Magnolia Homes, LLC",3,2,1,363625,158650,204975,79325,204975,0.6666666667,0.4363011344,0.2076596008,0.9385080553,0,121208.3333,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu00002y0mq3IAA,ACT Construction,1,1,0,37850,37850,0,37850,,1,1,0.2065493144,1,0,37850,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002y1NWYIA2,Quartersawn Design Build,2,0,2,252000,0,252000,,126000,0,0,0,0.6576197725,0,126000,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu00002y1fnVIAQ,Bayard Haus LLC,1,1,0,186645,186645,0,186645,,1,1,0.2065493144,1,0,186645,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu00002y1gFPIAY,Terra Firma Building and Remodeling Cooperative,8,3,5,338772.68,73447.68,265325,24482.56,53065,0.375,0.216805204,0.1368442858,0.6942576054,0,42346.585,repeat_5_to_19,insufficient_support,small_average_under_50k
+001Hu00002yQ56WIAS,RAYS REMODELING INC,24,14,10,1013838.63,515638.63,498200,36831.33071,49820,0.5833333333,0.5086002986,0.3883466587,0.7553239739,1,42243.27625,high_volume_20_plus,not_distinguishable,small_average_under_50k
+001Hu00002yQNKQIA4,McShane Construction Company,1,0,1,413725,0,413725,,413725,0,0,0,0.7934506856,0,413725,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu00002yQQF3IAO,GreenSmith Builders LLC,3,1,2,214550,138825,75725,138825,37862.5,0.3333333333,0.6470519692,0.06149194472,0.7923403992,0,71516.66667,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002yRCEsIAO,"Premiere Artisan Design and Build, LLC",3,1,2,237325,26375,210950,26375,105475,0.3333333333,0.1111345202,0.06149194472,0.7923403992,0,79108.33333,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002yRCHdIAO,"Gateway Homes, LLC do not call",2,0,2,114175,0,114175,,57087.5,0,0,0,0.6576197725,0,57087.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu00002ySbF3IAK,Hunerberg Construction Company,1,0,1,45300,0,45300,,45300,0,0,0,0.7934506856,0,45300,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002yScjaIAC,"Doug Dzurik Construction, Inc.",10,6,4,370405,177680,192725,29613.33333,48181.25,0.6,0.4796911489,0.3126737697,0.8318196703,0,37040.5,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001Hu00002zIMK5IAO,"Darren Viland Carpentry, L.L.C.",1,1,0,21100,21100,0,21100,,1,1,0.2065493144,1,0,21100,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002zINtcIAG,SERVPRO of The Saint Croix Valley,11,8,3,205411,16836,188575,2104.5,62858.33333,0.7272727273,0.08196250444,0.4343546988,0.9025394071,0,18673.72727,repeat_5_to_19,above_portfolio,small_average_under_50k
+001Hu00002zKpeyIAC,Michael Paul Design + Build,1,0,1,179000,0,179000,,179000,0,0,0,0.7934506856,0,179000,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu00002zuX6nIAE,Fred Nordahl Construction Inc.,8,3,5,576050,199325,376725,66441.66667,75345,0.375,0.3460203107,0.1368442858,0.6942576054,0,72006.25,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+001Hu00002zuXyZIAU,"Lindus Construction, Inc.",1,0,1,34075,0,34075,,34075,0,0,0,0.7934506856,0,34075,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu00002zudThIAI,Price Custom Homes,5,0,5,215150,0,215150,,43030,0,0,5.551115123e-17,0.4344824648,0,43030,repeat_5_to_19,insufficient_support,small_average_under_50k
+001Hu00002zvG07IAE,Ultimate Restoration Inc,4,0,4,1098825,0,1098825,,274706.25,0,0,0,0.4898908365,0,274706.25,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu000030R86pIAC,WISE DESIGN & REMODEL LLC,1,0,1,11775,0,11775,,11775,0,0,0,0.7934506856,0,11775,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu000030R879IAC,"Sather Design/Build, Inc.",3,1,2,97775,16675,81100,16675,40550,0.3333333333,0.1705446177,0.06149194472,0.7923403992,1,32591.66667,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu000030UB8AIAW,"VSI Construction, Inc.",2,0,2,29875,0,29875,,14937.5,0,0,0,0.6576197725,0,14937.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu000030UDsAIAW,Personal Pride Construction Ltd,1,0,1,6100,0,6100,,6100,0,0,0,0.7934506856,0,6100,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu000031Q4adIAC,Gonyea Custom Homes,2,0,2,161375,0,161375,,80687.5,0,0,0,0.6576197725,0,80687.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu000031Q4jaIAC,"Homes by Tradition, LLC",2,0,2,235625,0,235625,,117812.5,0,0,0,0.6576197725,0,117812.5,limited_1_to_4,insufficient_support,large_average_100k_plus
+001Hu000031Q4sHIAS,"Gates General Contractors, Inc.",1,1,0,13825,13825,0,13825,,1,1,0.2065493144,1,0,13825,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu000031QlmDIAS,Minnesota Exteriors Inc.,1,1,0,65940,65940,0,65940,,1,1,0.2065493144,1,0,65940,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001Hu000031Qp0NIAS,"24Restore, Inc.",2,2,0,29775,29775,0,14887.5,,1,1,0.3423802275,1,0,14887.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu000031hGe7IAE,RMB Construction LLC,1,1,0,1725,1725,0,1725,,1,1,0.2065493144,1,0,1725,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu000032XsdfIAC,"Malooly Homes, LLC",1,0,1,30850,0,30850,,30850,0,0,0,0.7934506856,0,30850,limited_1_to_4,insufficient_support,small_average_under_50k
+001Hu000032YKZtIAO,Tusk Builders LLC,2,1,1,43525,28700,14825,28700,14825,0.5,0.6593911545,0.09453120573,0.9054687943,0,21762.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP000004ogwEYAQ,Mersch Construction LLC,6,1,5,223355,47255,176100,47255,35220,0.1666666667,0.2115690269,0.03005336975,0.5635028222,0,37225.83333,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP000004sKU5YAM,Classic Construction Consulting LLC,1,0,1,9800,0,9800,,9800,0,0,0,0.7934506856,0,9800,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP000004vUwkYAE,"Derrick Custom Homes, LLC",29,16,13,1011583.68,446608.68,564975,27913.0425,43459.61538,0.5517241379,0.4414945484,0.3754796321,0.7158683198,1,34882.19586,high_volume_20_plus,not_distinguishable,small_average_under_50k
+001RP0000053vzlYAA,ServPro of Edina/Eden Prairie,1,0,1,20525,0,20525,,20525,0,0,0,0.7934506856,0,20525,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP000005RncuYAC,GIERTSEN COMPANY,6,5,1,540,440,100,88,100,0.8333333333,0.8148148148,0.4364971778,0.9699466303,0,90,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP000005kPLZYA2,Premiere Restoration LLC,1,0,1,19475,0,19475,,19475,0,0,0,0.7934506856,0,19475,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP0000068uCrYAI,"Better Builds, LLC",2,1,1,81437.76,12587.76,68850,12587.76,68850,0.5,0.1545690844,0.09453120573,0.9054687943,0,40718.88,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP0000069DsFYAU,Design Build Plus LLC,4,1,3,34750,1800,32950,1800,10983.33333,0.25,0.05179856115,0.04558726081,0.6993581574,0,8687.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP000006HkivYAC,"CMServs, Inc.",1,1,0,112664,112664,0,112664,,1,1,0.2065493144,1,0,112664,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP000006LBpsYAG,"Krech Exteriors, LLC",1,0,1,3000,0,3000,,3000,0,0,0,0.7934506856,0,3000,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP000006WUQwYAO,"Vujovich Design-Build, Inc.",2,0,2,203150,0,203150,,101575,0,0,0,0.6576197725,0,101575,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP000006Wy7FYAS,"Summergate Companies, LLC",9,7,2,365845,312445,53400,44635,26700,0.7777777778,0.8540365455,0.4525889691,0.9367748929,0,40649.44444,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP000006cZhGYAU,"TreHus Builders, Inc.",19,10,9,329855,176180,153675,17618,17075,0.5263157895,0.5341134741,0.3170780925,0.7267019484,1,17360.78947,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001RP000006p9NsYAI,"GORDON JAMES CONSTRUCTION, INC.",2,0,2,382800,0,382800,,191400,0,0,0,0.6576197725,1,191400,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP000006se6gYAA,Pollock Construction LLC,1,0,1,33325,0,33325,,33325,0,0,0,0.7934506856,0,33325,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP0000074u00YAA,"L. S. Black Constructors, LLC",3,1,2,272262,242487,29775,242487,14887.5,0.3333333333,0.8906384292,0.06149194472,0.7923403992,1,90754,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP000007Z1lBYAS,"Vos Construction, Inc.",4,1,3,218650,62000,156650,62000,52216.66667,0.25,0.283558198,0.04558726081,0.6993581574,1,54662.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP000007eoTWYAY,CEDAR design + build LLC,6,6,0,116704.92,116704.92,0,19450.82,,1,1,0.6096657121,1,0,19450.82,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP000007evMwYAI,"Arko Restoration & Remodeling, Inc. Co",1,0,1,95925,0,95925,,95925,0,0,0,0.7934506856,0,95925,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP000007j8AHYAY,Felipe DeNarvaez,1,1,0,102920,102920,0,102920,,1,1,0.2065493144,1,0,102920,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000886V3YAI,West Edge Investments LLC,21,15,6,266915.5,143465.5,123450,9564.366667,20575,0.7142857143,0.5374940758,0.5004361928,0.8618613705,1,12710.2619,high_volume_20_plus,above_portfolio,small_average_under_50k
+001RP000008O0wpYAC,"J & L Custom Woodworking, Inc.",2,2,0,140,140,0,70,,1,1,0.3423802275,1,0,70,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP000008nCjQYAU,North Shore Contractors,5,0,5,1143325,0,1143325,,228665,0,0,5.551115123e-17,0.4344824648,0,228665,repeat_5_to_19,insufficient_support,large_average_100k_plus
+001RP000009GsXBYA0,"D.T. Carlson Construction, Inc.",12,3,9,1213799.54,187499.54,1026300,62499.84667,114033.3333,0.25,0.1544732337,0.08894166839,0.5323053349,0,101149.9617,repeat_5_to_19,not_distinguishable,large_average_100k_plus
+001RP000009KbwCYAS,"Due North Homes, LLC",6,2,4,343400,96200,247200,48100,61800,0.3333333333,0.2801397787,0.09677141111,0.7000066849,1,57233.33333,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+001RP000009OhwJYAS,"Blackbrook Construction, LLC",2,1,1,84550,25200,59350,25200,59350,0.5,0.298048492,0.09453120573,0.9054687943,0,42275,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP000009S1TpYAK,"South Metro Custom Remodeling, Inc.",13,9,4,40190,24690,15500,2743.333333,3875,0.6923076923,0.6143319234,0.4236934318,0.8731929634,0,3091.538462,repeat_5_to_19,above_portfolio,small_average_under_50k
+001RP000009eFG6YAM,"Sandau Construction Co., INC.",12,8,4,310897.6,227422.6,83475,28427.825,20868.75,0.6666666667,0.7315032345,0.3906220889,0.8618799089,0,25908.13333,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001RP000009mrfxYAA,Scott Goodwin Construction LLC,4,4,0,9112.75,9112.75,0,2278.1875,,1,1,0.5101091635,1,0,2278.1875,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP000009nLpaYAE,Artisan Home Services,30,7,23,337265,96615,240650,13802.14286,10463.04348,0.2333333333,0.286466132,0.1179238814,0.4092832616,1,11242.16667,high_volume_20_plus,below_portfolio,small_average_under_50k
+001RP000009nSXVYA2,Aim High Construction L. L. C.,1,0,1,46700,0,46700,,46700,0,0,0,0.7934506856,0,46700,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP000009t1O6YAI,"Capital Construction, LLC",1,0,1,204,0,204,,204,0,0,0,0.7934506856,0,204,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000AM7LGYA1,"JOHNSON REILAND BUILDERS & REMODELERS, INC.",2,0,2,149900,0,149900,,74950,0,0,0,0.6576197725,0,74950,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000AY8tRYAT,"Sawhorse, Inc OUT OF BUSINESS",1,1,0,51015,51015,0,51015,,1,1,0.2065493144,1,0,51015,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000AcWHFYA3,Intent Built,15,2,13,947195,440,946755,220,72827.30769,0.1333333333,0.0004645294791,0.0373612591,0.3788198283,1,63146.33333,repeat_5_to_19,below_portfolio,mid_average_50_to_100k
+001RP00000B0DtfYAF,"Feehan Design & Build, Inc. (OUT OF BUSINESS)",3,0,3,238850,0,238850,,79616.66667,0,0,0,0.5614970318,0,79616.66667,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000B1R83YAF,Murphy Bros. Building & Remodeling Co.,8,4,4,270505,33355,237150,8338.75,59287.5,0.5,0.1233064084,0.2152160622,0.7847839378,0,33813.125,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000B1SYdYAN,"McFarlin Construction, LLC",1,0,1,89925,0,89925,,89925,0,0,0,0.7934506856,0,89925,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000B1gGbYAJ,Holly Home Renovations,18,12,6,170726.73,130501.73,40225,10875.14417,6704.166667,0.6666666667,0.7643895599,0.437494673,0.8372122525,3,9484.818333,repeat_5_to_19,above_portfolio,small_average_under_50k
+001RP00000B7AhbYAF,Unique Designs Construction,4,0,4,163725,0,163725,,40931.25,0,0,0,0.4898908365,0,40931.25,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000BHEoFYAX,Sticks N Bricks Construction LLC,3,1,2,204975,75425,129550,75425,64775,0.3333333333,0.3679717039,0.06149194472,0.7923403992,0,68325,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000BHTgnYAH,AJW Contracting,4,0,4,210325,0,210325,,52581.25,0,0,0,0.4898908365,0,52581.25,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000BQxyUYAT,M Kozulla Corp,6,2,4,91890,4065,87825,2032.5,21956.25,0.3333333333,0.04423767548,0.09677141111,0.7000066849,1,15315,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000BmKz0YAF,ARROW WALL PANELS,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000BneqqYAB,AMEK Incorporated,61,17,44,1168672.62,311147.62,857525,18302.80118,19489.20455,0.2786885246,0.2662401897,0.1818854389,0.4017143059,12,19158.56754,high_volume_20_plus,below_portfolio,small_average_under_50k
+001RP00000Bsu6yYAB,Brandon and Lisa Johnson,1,0,1,82800,0,82800,,82800,0,0,0,0.7934506856,0,82800,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000BzZk6YAF,Construct-All,1,1,0,206671.07,206671.07,0,206671.07,,1,1,0.2065493144,1,0,206671.07,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000CZxJSYA1,Joel C Pearson,1,0,1,47950,0,47950,,47950,0,0,0,0.7934506856,0,47950,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000D67SLYAZ,"J-Mar Builders & Remodelers, LLC",1,1,0,50175,50175,0,50175,,1,1,0.2065493144,1,0,50175,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000D929aYAB,Every Home Services LLC,2,0,2,79950,0,79950,,39975,0,0,0,0.6576197725,0,39975,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000EfIycYAF,"Service Associate Construction Services, LLC",8,4,4,72965,13090,59875,3272.5,14968.75,0.5,0.1794010827,0.2152160622,0.7847839378,1,9120.625,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000FLOptYAH,"Roofers of Minnesota Company, LLC",1,0,1,83025,0,83025,,83025,0,0,0,0.7934506856,0,83025,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000FZ6t7YAD,"ARLINGTON CONSTRUCTION, INC.",1,0,1,6425,0,6425,,6425,0,0,0,0.7934506856,0,6425,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000FZ7ijYAD,Chris Olsen,1,1,0,75,75,0,75,,1,1,0.2065493144,1,0,75,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000FlcyrYAB,Craftmasters Remodeling,1,1,0,6500,6500,0,6500,,1,1,0.2065493144,1,0,6500,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000Fld8XYAR,Signature Homes,2,1,1,20475,9625,10850,9625,10850,0.5,0.4700854701,0.09453120573,0.9054687943,0,10237.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000G0HkaYAF,"Stanley & Wencl, LLC",1,0,1,102450,0,102450,,102450,0,0,0,0.7934506856,0,102450,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000G0OCQYA3,"CMS Construction Services, LLC",1,0,1,24050,0,24050,,24050,0,0,0,0.7934506856,0,24050,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000G0UcoYAF,"Mantis Design and Build, LLC",1,1,0,27865,27865,0,27865,,1,1,0.2065493144,1,0,27865,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000GxSiFYAV,BDH Construction LLC,1,0,1,57350,0,57350,,57350,0,0,0,0.7934506856,0,57350,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000GxiIMYAZ,Kennedy Property Development LLC,4,0,4,375150,0,375150,,93787.5,0,0,0,0.4898908365,0,93787.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000GxmKUYAZ,Miles & Associates Inc.,1,0,1,88325,0,88325,,88325,0,0,0,0.7934506856,0,88325,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000HRj2WYAT,Rogness Construction LLC,1,0,1,98275,0,98275,,98275,0,0,0,0.7934506856,0,98275,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000HRt0DYAT,Classic Construction Inc.,6,0,6,229325,0,229325,,38220.83333,0,0,0,0.3903342879,0,38220.83333,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000Id2mUYAR,Technical Waterproofing Solutions L. L. C.,1,0,1,1475,0,1475,,1475,0,0,0,0.7934506856,0,1475,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000Ihi54YAB,"Urban Edge Homes, LLC",10,2,8,587975,60900,527075,30450,65884.375,0.2,0.1035758323,0.05668215145,0.5098375285,0,58797.5,repeat_5_to_19,not_distinguishable,mid_average_50_to_100k
+001RP00000JE2qGYAT,Personnel-Carpenter,1,0,1,1525,0,1525,,1525,0,0,0,0.7934506856,0,1525,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000JO5lBYAT,ENHANCED INTERIORS REMODELING LLC OUT OF BUSINESS,1,0,1,53325,0,53325,,53325,0,0,0,0.7934506856,0,53325,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000JZEBgYAP,"Sicora, Inc.",8,4,4,218487.36,87862.36,130625,21965.59,32656.25,0.5,0.4021393274,0.2152160622,0.7847839378,0,27310.92,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000JZcttYAD,Moderno Construction Management,1,0,1,42600,0,42600,,42600,0,0,0,0.7934506856,0,42600,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000Jg6VuYAJ,"Capitol Construction Services, Inc.",1,0,1,12750,0,12750,,12750,0,0,0,0.7934506856,0,12750,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000Jk2ceYAB,"Charles Cudd Co., LLC",1,0,1,131175,0,131175,,131175,0,0,0,0.7934506856,0,131175,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000JyQXoYAN,Two Island Design Build LLC,8,6,2,227983.64,88583.64,139400,14763.94,69700,0.75,0.3885526172,0.4092754303,0.9285207872,0,28497.955,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000Jz1icYAB,"Integrity Remodeling & Design Group, LLC",18,14,4,121986.11,93511.11,28475,6679.365,7118.75,0.7777777778,0.7665717843,0.5478541568,0.9099907189,1,6777.006111,repeat_5_to_19,above_portfolio,small_average_under_50k
+001RP00000KKnPGYA1,"Sherco Construction, Inc.",2,0,2,134925,0,134925,,67462.5,0,0,0,0.6576197725,0,67462.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000KUjPDYA1,Handsome Home LLC,2,2,0,38800,38800,0,19400,,1,1,0.3423802275,1,0,19400,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000KUzNVYA1,Jim McDonald Personal,2,1,1,17650,75,17575,75,17575,0.5,0.004249291785,0.09453120573,0.9054687943,0,8825,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000KwDEKYA3,"Cyclone Construction, LLC",33,13,20,1231749.78,355749.78,876000,27365.36769,43800,0.3939393939,0.2888165972,0.2468310743,0.5631655918,0,37325.75091,high_volume_20_plus,not_distinguishable,small_average_under_50k
+001RP00000LMQW7YAP,"Stromberg Built, Inc.",6,5,1,70174.37,63749.37,6425,12749.874,6425,0.8333333333,0.9084423558,0.4364971778,0.9699466303,0,11695.72833,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000LMR5ZYAX,Precision Builders LLC,4,0,4,177700,0,177700,,44425,0,0,0,0.4898908365,0,44425,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000LQAu8YAH,Susan Dahn New House,2,2,0,126160,126160,0,63080,,1,1,0.3423802275,1,0,63080,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000LdHk0YAF,"Kyle Hunt & Partners, Incorporated",1,0,1,59825,0,59825,,59825,0,0,0,0.7934506856,0,59825,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000LviQ3YAJ,Personal Home Addition,1,0,1,45450,0,45450,,45450,0,0,0,0.7934506856,0,45450,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000M64NdYAJ,Ace Design Build (Wilmes Construction L. L. C.),7,2,5,562315,36365,525950,18182.5,105190,0.2857142857,0.06467015819,0.082218924,0.6410655482,0,80330.71429,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+001RP00000M72reYAB,Expert Level Remodeling,7,1,6,132075,10850,121225,10850,20204.16667,0.1428571429,0.08215029339,0.02567962434,0.5131278293,0,18867.85714,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000MNClNYAX,"M/I Homes of Minneapolis/St. Paul, LLC",1,0,1,66900,0,66900,,66900,0,0,0,0.7934506856,0,66900,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000MW7PwYAL,Bauer Addition,1,0,1,74475,0,74475,,74475,0,0,0,0.7934506856,0,74475,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000MfsfhYAB,"Titus Contracting, Inc",9,3,6,231915.92,78040.92,153875,26013.64,25645.83333,0.3333333333,0.33650523,0.1205838184,0.6457978644,0,25768.43556,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000MftDaYAJ,"Otto & Sons Construction, LLC",2,0,2,0,0,0,,0,0,,0,0.6576197725,2,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000NBOoEYAX,"Creative Homes, Inc.",6,0,6,1121700,0,1121700,,186950,0,0,0,0.3903342879,0,186950,repeat_5_to_19,insufficient_support,large_average_100k_plus
+001RP00000NBUQYYA5,"Fuad Samatar, AIA ASSOC.",4,0,4,877750,0,877750,,219437.5,0,0,0,0.4898908365,0,219437.5,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000NFnZSYA1,ONE OFF TRIM PROJECT,1,1,0,1600,1600,0,1600,,1,1,0.2065493144,1,0,1600,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000NYtuqYAD,Grizzly Construction CO.,1,0,1,49525,0,49525,,49525,0,0,0,0.7934506856,0,49525,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000NZ6RtYAL,"Aspire Builders, Inc.",2,0,2,78175,0,78175,,39087.5,0,0,0,0.6576197725,0,39087.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000NbuxHYAR,Legacy Construction LLC,46,11,35,555085.51,31155.51,523930,2832.319091,14969.42857,0.2391304348,0.05612740639,0.1391217778,0.3793513856,0,12067.0763,high_volume_20_plus,below_portfolio,small_average_under_50k
+001RP00000NcCm7YAF,Sasco Contracting LLC,1,0,1,75,0,75,,75,0,0,0,0.7934506856,0,75,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000NiRvLYAV,ROC Home Pros LLC,4,0,4,100225,0,100225,,25056.25,0,0,0,0.4898908365,1,25056.25,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000NnxrNYAR,Nate Niemi Iglehart Remodel,1,1,0,15450,15450,0,15450,,1,1,0.2065493144,1,0,15450,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000OQAxCYAX,Lindee Construction,2,0,2,93775,0,93775,,46887.5,0,0,0,0.6576197725,0,46887.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000OglRKYAZ,Waterstone Construction Inc.,1,1,0,74,74,0,74,,1,1,0.2065493144,1,0,74,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000OjtccYAB,TC Homebuilders Inc.,1,0,1,87650,0,87650,,87650,0,0,0,0.7934506856,0,87650,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000P15NUYAZ,"Colson Custom Homes, LLC",1,0,1,86200,0,86200,,86200,0,0,0,0.7934506856,0,86200,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000P1C40YAF,Omni Custom Builders LLC,1,1,0,85,85,0,85,,1,1,0.2065493144,1,0,85,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000P9E5PYAV,"Dakota Properties I, LLC",1,1,0,78922.01,78922.01,0,78922.01,,1,1,0.2065493144,1,0,78922.01,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000PGgEeYAL,"Huot Construction and Services, Inc.",1,0,1,34950,0,34950,,34950,0,0,0,0.7934506856,0,34950,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000PGgbEYAT,Kenzo Construction Inc,11,3,8,318114.3,96389.3,221725,32129.76667,27715.625,0.2727272727,0.303002097,0.0974605929,0.5656453012,0,28919.48182,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001RP00000Pvu2HYAR,"Kastner Restoration, LLC",2,0,2,52275,0,52275,,26137.5,0,0,0,0.6576197725,0,26137.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000PwcJSYAZ,"J Brothers Design Build Remodel, Inc.",16,13,3,458456.81,336281.81,122175,25867.83154,40725,0.8125,0.7335081575,0.5699111904,0.9340840093,0,28653.55062,repeat_5_to_19,above_portfolio,small_average_under_50k
+001RP00000Pws6XYAR,ARCO/Murray Design Build,1,0,1,44400,0,44400,,44400,0,0,0,0.7934506856,0,44400,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000QNfA0YAL,"Purcell Quality, Inc.",2,2,0,7415.8,7415.8,0,3707.9,,1,1,0.3423802275,1,0,3707.9,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000QNpR5YAL,TSCHIDA CONSTRUCTION LLC,2,0,2,98425,0,98425,,49212.5,0,0,0,0.6576197725,0,49212.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000QNzBuYAL,Destiny Homes LLC,10,6,4,175595,113345,62250,18890.83333,15562.5,0.6,0.6454910447,0.3126737697,0.8318196703,0,17559.5,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001RP00000QgxstYAB,Carter Custom Construction & Fireplaces,4,0,4,261900,0,261900,,65475,0,0,0,0.4898908365,0,65475,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000QgzPxYAJ,"Kerber Family Homes, LLC",1,0,1,256000,0,256000,,256000,0,0,0,0.7934506856,0,256000,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000QoH6kYAF,Cuddigan Custom Builders LLC,1,0,1,73825,0,73825,,73825,0,0,0,0.7934506856,0,73825,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000Qpee1YAB,Krugerud Contracting LLC,1,1,0,1700,1700,0,1700,,1,1,0.2065493144,1,0,1700,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000RFbR7YAL,"Fieldstone Family Homes, Inc",1,0,1,46575,0,46575,,46575,0,0,0,0.7934506856,0,46575,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000ROG0vYAH,Ed Erickson Cabin Project,1,0,1,26700,0,26700,,26700,0,0,0,0.7934506856,0,26700,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000RTDX0YAP,"Paper Brothers Construction, Inc.",1,1,0,24150,24150,0,24150,,1,1,0.2065493144,1,0,24150,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000RTFP8YAP,"Zawadski Homes, Inc.",1,0,1,74350,0,74350,,74350,0,0,0,0.7934506856,0,74350,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000Rcd0nYAB,Brian Larson New Kitchen,1,0,1,15100,0,15100,,15100,0,0,0,0.7934506856,0,15100,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000RlI6nYAF,Bruns New House,1,0,1,87175,0,87175,,87175,0,0,0,0.7934506856,0,87175,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000Rsc0jYAB,Bismark Builders LLC,3,0,3,383525,0,383525,,127841.6667,0,0,0,0.5614970318,0,127841.6667,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000RsfQ1YAJ,General Contractors of Minnesota (GCM Construction),2,0,2,453300,0,453300,,226650,0,0,0,0.6576197725,0,226650,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000RwnaHYAR,Higgins Construction LLC,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000S03qbYAB,Just Us Construction & Restoration Inc.,1,1,0,52630,52630,0,52630,,1,1,0.2065493144,1,0,52630,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000SHWcuYAH,Top Notch Contracting Inc.,3,2,1,95060,67035,28025,33517.5,28025,0.6666666667,0.7051861982,0.2076596008,0.9385080553,0,31686.66667,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000SLYplYAH,Custom by Kuntz LLC,1,1,0,4650,4650,0,4650,,1,1,0.2065493144,1,0,4650,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000SqJhZYAV,"Wes Hanson Builders, Inc.",8,4,4,835872.16,261722.16,574150,65430.54,143537.5,0.5,0.3131126655,0.2152160622,0.7847839378,0,104484.02,repeat_5_to_19,insufficient_support,large_average_100k_plus
+001RP00000Su2n1YAB,Dan Koch Construction LLC,3,3,0,27820,27820,0,9273.333333,,1,1,0.4385029682,1,0,9273.333333,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000Su5bFYAR,"Capstone Homes, Inc.",1,0,1,33250,0,33250,,33250,0,0,0,0.7934506856,0,33250,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000SuIlJYAV,Lucid Builders,1,0,1,111850,0,111850,,111850,0,0,0,0.7934506856,0,111850,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000SxQcmYAF,"Ziegler Custom Homes, Inc.",1,0,1,87225,0,87225,,87225,0,0,0,0.7934506856,0,87225,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000T92miYAB,CAP Custom Homes,1,0,1,51050,0,51050,,51050,0,0,0,0.7934506856,0,51050,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000T98LpYAJ,"Lee Lyn Construction, LLC",5,3,2,104740,50165,54575,16721.66667,27287.5,0.6,0.4789478709,0.2307242813,0.8823792258,0,20948,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000T9IOPYA3,AJ Residential LLC,5,3,2,136398.15,49248.15,87150,16416.05,43575,0.6,0.3610617153,0.2307242813,0.8823792258,0,27279.63,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000TBXzIYAX,T/C Homes Inc.,2,1,1,82780,105,82675,105,82675,0.5,0.001268422324,0.09453120573,0.9054687943,0,41390,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000TDFjhYAH,Maple Ridge Builders,5,1,4,100425,24675,75750,24675,18937.5,0.2,0.2457057506,0.03622410863,0.6244653702,1,20085,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000TTVitYAH,CUNDY HOMEOWNER,1,1,0,51390,51390,0,51390,,1,1,0.2065493144,1,0,51390,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000TWzm4YAD,"Changing Images Design, LLC",1,0,1,10575,0,10575,,10575,0,0,0,0.7934506856,0,10575,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000TYh9uYAD,Wesbur Addition,1,1,0,20990,20990,0,20990,,1,1,0.2065493144,1,0,20990,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000TsfgiYAB,Harrison Structurals,1,1,0,4675,4675,0,4675,,1,1,0.2065493144,1,0,4675,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000TspXuYAJ,Massey Berg Builders,3,1,2,42225,9725,32500,9725,16250,0.3333333333,0.2303137951,0.06149194472,0.7923403992,0,14075,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000TsqfkYAB,Fox Homes LLC,17,10,7,543030.04,324280.04,218750,32428.004,31250,0.5882352941,0.5971677736,0.3600544264,0.7838894321,0,31942.94353,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001RP00000U2ba5YAB,"Merkle Properties, LLC",1,0,1,182550,0,182550,,182550,0,0,0,0.7934506856,0,182550,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000U8vsmYAB,Bernatz Construction L.L.C.,2,0,2,25400,0,25400,,12700,0,0,0,0.6576197725,0,12700,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000UJkFZYA1,Werschay Homes Inc.,3,0,3,147350,0,147350,,49116.66667,0,0,0,0.5614970318,0,49116.66667,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000UTWmPYAX,Everest Homes LLC ***Stated that pricing x2 other subs quotes,2,0,2,34150,0,34150,,17075,0,0,0,0.6576197725,0,17075,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000Ub8IJYAZ,True Concepts Construction Services Inc.,7,5,2,166806.9,138581.9,28225,27716.38,14112.5,0.7142857143,0.8307923713,0.3589344518,0.917781076,0,23829.55714,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000Uv7ecYAB,"Sharper Homes, Inc",2,0,2,35400,0,35400,,17700,0,0,0,0.6576197725,1,17700,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000UyKtpYAF,United Developers,9,4,5,351200,108100,243100,27025,48620,0.4444444444,0.3078018223,0.1887785211,0.7333487065,1,39022.22222,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000VLEB4YAP,ProSource Wholesale,1,0,1,2250,0,2250,,2250,0,0,0,0.7934506856,0,2250,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000VOXCHYA5,Kluy Custom LLC,5,3,2,49130,42155,6975,14051.66667,3487.5,0.6,0.8580297171,0.2307242813,0.8823792258,1,9826,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000VolJeYAJ,RW1 Capital Investments LLC,1,0,1,29500,0,29500,,29500,0,0,0,0.7934506856,0,29500,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000VwLIPYA3,Kolbe Gallery Twin Cities,11,2,9,241510,51635,189875,25817.5,21097.22222,0.1818181818,0.2138006708,0.05136768975,0.476980562,0,21955.45455,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001RP00000Wj9SvYAJ,Cohesive Construction Co LLC,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000X3nMFYAZ,"Act Roofing and Restoration, Inc.",2,1,1,49960,36485,13475,36485,13475,0.5,0.7302842274,0.09453120573,0.9054687943,0,24980,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000XVTxBYAX,Style & Structure LLC,12,7,5,797564.44,374839.44,422725,53548.49143,84545,0.5833333333,0.469980131,0.3195113125,0.8067396863,0,66463.70333,repeat_5_to_19,not_distinguishable,mid_average_50_to_100k
+001RP00000Y8QzUYAV,Jay Hancock Real Estate LLC,1,1,0,70,70,0,70,,1,1,0.2065493144,1,0,70,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000YMTsfYAH,J R STRUCTURES INC,3,3,0,217.5,217.5,0,72.5,,1,1,0.4385029682,1,0,72.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000YRlTuYAL,Patrick & Stacey Dagnault,1,0,1,62550,0,62550,,62550,0,0,0,0.7934506856,0,62550,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000YUVB0YAP,Reside Remodeling,10,6,4,379574.62,204399.62,175175,34066.60333,43793.75,0.6,0.5384965412,0.3126737697,0.8318196703,0,37957.462,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001RP00000Yl0IlYAJ,Steve Levahn ONE OFF HOMEOWNER,1,0,1,128050,0,128050,,128050,0,0,0,0.7934506856,0,128050,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000Z6Y7hYAF,Proficient Construction,6,3,3,75833.5,59133.5,16700,19711.16667,5566.666667,0.5,0.7797807038,0.1876163065,0.8123836935,0,12638.91667,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000Z9P3BYAV,"Gordian's Knot, LLC",2,0,2,218925,0,218925,,109462.5,0,0,0,0.6576197725,0,109462.5,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000ZKzhVYAT,Atlas Construction & Remodeling L.L.C.,1,0,1,18300,0,18300,,18300,0,0,0,0.7934506856,0,18300,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000ZeDTyYAN,Scarfone Contracting,1,0,1,218825,0,218825,,218825,0,0,0,0.7934506856,0,218825,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000ZsPgaYAF,Lands End Development Inc.  dont bother calling to far and no jobs closed,5,0,5,620950,0,620950,,124190,0,0,5.551115123e-17,0.4344824648,0,124190,repeat_5_to_19,insufficient_support,large_average_100k_plus
+001RP00000ZtRQ3YAN,"Main Street Builders, LLC Do not call 12/1/26",1,0,1,19950,0,19950,,19950,0,0,0,0.7934506856,0,19950,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000a3x6uYAA,310 Designs and Development,11,2,9,668314.04,63464.04,604850,31732.02,67205.55556,0.1818181818,0.09496140467,0.05136768975,0.476980562,0,60755.82182,repeat_5_to_19,not_distinguishable,mid_average_50_to_100k
+001RP00000aWpPIYA0,ROC Builders Inc.,1,0,1,5925,0,5925,,5925,0,0,0,0.7934506856,0,5925,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000b2Ew3YAE,"Riverstone Builders, LLC",1,0,1,47425,0,47425,,47425,0,0,0,0.7934506856,0,47425,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000b6TusYAE,Kindred Construction Solutions LLC,1,0,1,5525,0,5525,,5525,0,0,0,0.7934506856,0,5525,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000b7Y9LYAU,Spencer Finseth,1,1,0,91808,91808,0,91808,,1,1,0.2065493144,1,0,91808,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000bYPt9YAG,LAKE COUNTRY CONSTRUCTION,1,0,1,44250,0,44250,,44250,0,0,0,0.7934506856,0,44250,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000bqMpAYAU,Twin River Cabinets LLC,2,0,2,9950,0,9950,,4975,0,0,0,0.6576197725,0,4975,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000c6Jy9YAE,Serk Homes and Remodeling LLC,2,1,1,65800,39050,26750,39050,26750,0.5,0.5934650456,0.09453120573,0.9054687943,0,32900,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000c9BxgYAE,Backcountry Construction LLC,1,0,1,21825,0,21825,,21825,0,0,0,0.7934506856,0,21825,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000cHAEpYAO,TWOIE Construction LLC,6,1,5,311175,5950,305225,5950,61045,0.1666666667,0.01912107335,0.03005336975,0.5635028222,0,51862.5,repeat_5_to_19,insufficient_support,mid_average_50_to_100k
+001RP00000cS3gDYAS,Home Owner,2,1,1,37000,2950,34050,2950,34050,0.5,0.07972972973,0.09453120573,0.9054687943,0,18500,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000cV58tYAC,"LJ Level Construction, Inc.",1,0,1,49825,0,49825,,49825,0,0,0,0.7934506856,0,49825,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000cj35cYAA,Level Design & Remodel,4,0,4,20450,0,20450,,5112.5,0,0,0,0.4898908365,0,5112.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000cjULsYAM,Oxbow Projects LLC,1,0,1,21575,0,21575,,21575,0,0,0,0.7934506856,0,21575,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000dG5zlYAC,Elmwood Properties,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000dr2EvYAI,Lake Country Home Improvements,1,0,1,14050,0,14050,,14050,0,0,0,0.7934506856,0,14050,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000edVzNYAU,Alliant Finance LLC,1,0,1,17900,0,17900,,17900,0,0,0,0.7934506856,0,17900,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000exkO6YAI,Twin Cities Metro Remodel Pros,1,0,1,22150,0,22150,,22150,0,0,0,0.7934506856,0,22150,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000fbsmbYAA,RMK Management Corp.,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000fdFHJYA2,Home Improvement Shop Inc.,3,0,3,49000,0,49000,,16333.33333,0,0,0,0.5614970318,1,16333.33333,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000ftJNNYA2,"Thorson Homes, Inc.",1,0,1,32000,0,32000,,32000,0,0,0,0.7934506856,0,32000,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000gTK6QYAW,Aalto Home Services,1,1,0,7475,7475,0,7475,,1,1,0.2065493144,1,0,7475,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000hEiTRYA0,Minnetonka Construction,4,1,3,235700,82650,153050,82650,51016.66667,0.25,0.3506576156,0.04558726081,0.6993581574,1,58925,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000hIyTGYA0,"Dulin Construction, LLC",1,1,0,58734.42,58734.42,0,58734.42,,1,1,0.2065493144,1,0,58734.42,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000i2XmdYAE,RER Remodeling,2,0,2,61350,0,61350,,30675,0,0,0,0.6576197725,1,30675,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000iKl38YAC,Allan Dorney Construction MN Inc,14,1,13,666906.14,42156.14,624750,42156.14,48057.69231,0.07142857143,0.0632115038,0.01272221525,0.3146870442,0,47636.15286,repeat_5_to_19,below_portfolio,small_average_under_50k
+001RP00000iM0rOYAS,"Ram General Contracting, Inc./Ram Buildings, Inc.",2,0,2,285850,0,285850,,142925,0,0,0,0.6576197725,0,142925,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000ietZ8YAI,"Woodcraft Design Build, Inc.",1,0,1,115850,0,115850,,115850,0,0,0,0.7934506856,0,115850,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000j6VdWYAU,"Brandl/Anderson Homes, Inc.",2,0,2,88550,0,88550,,44275,0,0,0,0.6576197725,0,44275,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000jAGsnYAG,DENARVEZ BUILDERS LLC,2,2,0,143795,143795,0,71897.5,,1,1,0.3423802275,1,0,71897.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000jrmPcYAI,"JB VANG MANAGEMENT, LLC",1,0,1,6000,0,6000,,6000,0,0,0,0.7934506856,0,6000,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000jvhG3YAI,Kunz Construction Company,1,0,1,57975,0,57975,,57975,0,0,0,0.7934506856,0,57975,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000kEvASYA0,Iron & Oak,11,3,8,182340.23,38940.23,143400,12980.07667,17925,0.2727272727,0.2135580832,0.0974605929,0.5656453012,1,16576.38455,repeat_5_to_19,not_distinguishable,small_average_under_50k
+001RP00000kIjXKYA0,Hoyer Construction L. L. C.,2,1,1,43872.62,43872.62,0,43872.62,0,0.5,1,0.09453120573,0.9054687943,1,21936.31,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000kY311YAC,Che Bella Interiors Design + Remodeling,2,0,2,37650,0,37650,,18825,0,0,0,0.6576197725,0,18825,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000kbwtsYAA,Color Pop Interiors LLC,1,1,0,75,75,0,75,,1,1,0.2065493144,1,0,75,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000kbx9uYAA,"Creative Custom Homebuilders, LLC",33,6,27,2053154.72,312379.72,1740775,52063.28667,64473.14815,0.1818181818,0.1521462153,0.08610768209,0.3438823163,0,62216.8097,high_volume_20_plus,below_portfolio,mid_average_50_to_100k
+001RP00000kwbG5YAI,MNBR Homes,3,1,2,109975,63600,46375,63600,23187.5,0.3333333333,0.578313253,0.06149194472,0.7923403992,0,36658.33333,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000kxGpSYAU,Schumm Concrete Incorporated,1,0,1,51700,0,51700,,51700,0,0,0,0.7934506856,0,51700,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000kyKz8YAE,James Barton Design/Build,2,0,2,94975,0,94975,,47487.5,0,0,0,0.6576197725,0,47487.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000l2O6QYAU,Klein Design & Build,1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000l9y8OYAQ,Arleigh Homes,1,0,1,155725,0,155725,,155725,0,0,0,0.7934506856,0,155725,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000ljyRZYAY,WoodCrest Builders,2,0,2,95125,0,95125,,47562.5,0,0,0,0.6576197725,1,47562.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000lk96uYAA,"2-4-1 Construction, L. L. C.",1,0,1,0,0,0,,0,0,,0,0.7934506856,1,0,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000lokhJYAQ,"Zen Design Build, LLC",3,2,1,61905,21505,40400,10752.5,40400,0.6666666667,0.3473871254,0.2076596008,0.9385080553,0,20635,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000lw9uJYAQ,Royal Construction & Remodeling LLC,6,3,3,55500,20925,34575,6975,11525,0.5,0.377027027,0.1876163065,0.8123836935,0,9250,repeat_5_to_19,insufficient_support,small_average_under_50k
+001RP00000mN3UeYAK,"Home Sweet Home Designs, Inc.",1,0,1,79450,0,79450,,79450,0,0,0,0.7934506856,0,79450,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000npEBHYA2,Nova Construction,1,0,1,37550,0,37550,,37550,0,0,0,0.7934506856,0,37550,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000oCLqMYAW,"Living Spaces, Inc.",1,0,1,60350,0,60350,,60350,0,0,0,0.7934506856,0,60350,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000oRsArYAK,"Window Concepts, Inc.",1,1,0,3315,3315,0,3315,,1,1,0.2065493144,1,0,3315,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000ousllYAA,Custom Homes,4,2,2,268875,122725,146150,61362.5,73075,0.5,0.4564388656,0.1500389892,0.8499610108,1,67218.75,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000pQbZfYAK,Excel Renovations,3,0,3,25300,0,25300,,8433.333333,0,0,0,0.5614970318,0,8433.333333,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000pRi67YAC,Petrichor Custom Builders LLC,3,2,1,31354.89,19154.89,12200,9577.445,12200,0.6666666667,0.6109059863,0.2076596008,0.9385080553,0,10451.63,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000ps4MJYAY,Matt Rich Homes,2,0,2,134575,0,134575,,67287.5,0,0,0,0.6576197725,0,67287.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000psPSHYA2,Buhl Investors,1,0,1,34775,0,34775,,34775,0,0,0,0.7934506856,0,34775,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000qV5jpYAC,DBA - Beleva Construction (Care Concepts Builders LLC),3,0,3,113925,0,113925,,37975,0,0,0,0.5614970318,0,37975,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000qyEi8YAE,Darlson Manno LP,1,1,0,11679.36,11679.36,0,11679.36,,1,1,0.2065493144,1,0,11679.36,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000rXb0jYAC,"Vail Builders, Inc.",1,0,1,51875,0,51875,,51875,0,0,0,0.7934506856,0,51875,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000rixvZYAQ,Crown Roofing and Restoration,2,2,0,45846.37,45846.37,0,22923.185,,1,1,0.3423802275,1,0,22923.185,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000rxhNPYAY,Gittleman Construction & Maintenance Corporation,1,0,1,69150,0,69150,,69150,0,0,0,0.7934506856,0,69150,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000sBaPJYA0,AARO Builders LLC,1,0,1,42700,0,42700,,42700,0,0,0,0.7934506856,0,42700,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000scj8RYAQ,McDonald Construction,1,0,1,140300,0,140300,,140300,0,0,0,0.7934506856,0,140300,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000sd4ClYAI,"O'Meara Custom Building, Inc.",1,0,1,53875,0,53875,,53875,0,0,0,0.7934506856,0,53875,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000t1lLYYAY,Miller Custom Remodeling LLC,1,1,0,20850,20850,0,20850,,1,1,0.2065493144,1,0,20850,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000t2JlHYAU,Mike Simon,1,0,1,119200,0,119200,,119200,0,0,0,0.7934506856,0,119200,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000t9gl7YAA,MCB Cabinets,1,0,1,1725,0,1725,,1725,0,0,0,0.7934506856,0,1725,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000uIuJpYAK,Nomadic Shack,1,0,1,45750,0,45750,,45750,0,0,0,0.7934506856,0,45750,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000uV6P8YAK,"Coastland Productions, Inc.",1,0,1,29850,0,29850,,29850,0,0,0,0.7934506856,0,29850,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000uZHgrYAG,Hasselquist contracting LLC,1,1,0,9575,9575,0,9575,,1,1,0.2065493144,1,0,9575,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000ufsdiYAA,Lake country homes llc,1,0,1,38800,0,38800,,38800,0,0,0,0.7934506856,0,38800,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000uoX70YAE,"Wooddale Builders, Inc.",1,0,1,213925,0,213925,,213925,0,0,0,0.7934506856,0,213925,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000vUGhdYAG,"Castle Building & Remodeling, Inc.",1,0,1,2500,0,2500,,2500,0,0,0,0.7934506856,0,2500,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000vYEUvYAO,Elleon Creative,3,1,2,38127.5,19177.5,18950,19177.5,9475,0.3333333333,0.5029834109,0.06149194472,0.7923403992,0,12709.16667,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000vcilZYAQ,Carrigan Curtis Design Build L. L. C.,2,0,2,184275,0,184275,,92137.5,0,0,0,0.6576197725,1,92137.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000w33zHYAQ,Nordmark,1,1,0,55150,55150,0,55150,,1,1,0.2065493144,1,0,55150,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000wKgpiYAC,Ken Wilson Residence,1,1,0,3750,3750,0,3750,,1,1,0.2065493144,1,0,3750,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000wOTfNYAW,Sprenger Homes INC,3,1,2,137508.79,44983.79,92525,44983.79,46262.5,0.3333333333,0.3271339236,0.06149194472,0.7923403992,0,45836.26333,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000wkZe5YAE,"Parent Builders, Inc.",2,0,2,51975,0,51975,,25987.5,0,0,0,0.6576197725,0,25987.5,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000wsE9RYAU,A to Z Remodelers & Builders,1,0,1,42200,0,42200,,42200,0,0,0,0.7934506856,0,42200,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000x9SRJYA2,"The Crown Construction Company, Inc.",3,1,2,214690,178690,36000,178690,18000,0.3333333333,0.8323163631,0.06149194472,0.7923403992,0,71563.33333,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000xOr9HYAS,Fahey Custom Builders,2,1,1,157900,56325,101575,56325,101575,0.5,0.3567131096,0.09453120573,0.9054687943,0,78950,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000xzDJJYA2,Au Standard Services,1,0,1,28025,0,28025,,28025,0,0,0,0.7934506856,0,28025,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000yBbuZYAS,Mike Otto,1,0,1,11250,0,11250,,11250,0,0,0,0.7934506856,0,11250,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000yFecAYAS,"Meridian Properties, LLC",1,1,0,12765,12765,0,12765,,1,1,0.2065493144,1,0,12765,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000yXGufYAG,Dean Johnson Homes,1,0,1,175650,0,175650,,175650,0,0,0,0.7934506856,0,175650,limited_1_to_4,insufficient_support,large_average_100k_plus
+001RP00000yxhj8YAA,Metamorphosis Realty,1,0,1,37425,0,37425,,37425,0,0,0,0.7934506856,0,37425,limited_1_to_4,insufficient_support,small_average_under_50k
+001RP00000z76iIYAQ,Eternity Homes LLC,2,0,2,159125,0,159125,,79562.5,0,0,0,0.6576197725,0,79562.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP00000zmyBdYAI,"Meier Companies, Inc.",2,0,2,102275,0,102275,,51137.5,0,0,0,0.6576197725,0,51137.5,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP000010zOcpYAE,JMI Construction Company L. L. C.,1,0,1,52000,0,52000,,52000,0,0,0,0.7934506856,0,52000,limited_1_to_4,insufficient_support,mid_average_50_to_100k
+001RP0000111NG3YAM,"Stonewood, LLC",1,0,1,80875,0,80875,,80875,0,0,0,0.7934506856,0,80875,limited_1_to_4,insufficient_support,mid_average_50_to_100k

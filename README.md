@@ -20,6 +20,11 @@ python3 server.py
 
 Open **http://localhost:8766/** (pass a custom port as `python3 server.py 9000` or `PORT=9000`).
 
+## Data & metric documentation
+
+- **[`docs/DATA_GUIDE.md`](docs/DATA_GUIDE.md)** — complete plain-language guide to every KPI, chart, table, formula, binning rule, data-cleaning step, and caveat shown on Sigma and Alpha (no ML models or extra dependencies required).
+- **[`docs/reference/`](docs/reference/)** — supporting non-ML reference CSVs, `data_quality_scorecard.md`, and `column_lineage_map.json`.
+
 ## Included
 
 - **Sigma Dashboard**: KPI cards, snapshot popover, average bid size bars, win rate by deal size table, lost-value donut chart, quarterly trend chart (Dollars / Bid count / Win rate), Driver Scorecard (all 7 factor groups), Two-Factor Comparison (presets, dropdowns, search, sortable table), top loss reasons, top actions.
