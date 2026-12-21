@@ -1,6 +1,6 @@
 import { $, esc, get, money, num, pct, table, totals, chartNote } from './ui.js'
 
-const routes=[['sigma','Sigma','Portfolio economics'],['alpha','Alpha','Large-bid performance']]
+const routes=[['sigma','Sigma','Portfolio economics'],['alpha','Alpha','Large-bid performance'],['insights','Insights from Inno Valley','Executive takeaways & data gaps']]
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value))
 const metric=(label,value,sub='')=>`<div class="cohort-metric"><small>${label}</small><strong>${value}</strong><span>${sub}</span></div>`

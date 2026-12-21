@@ -1,12 +1,14 @@
 import { sigma } from './sigma.js'
 import { alpha, setPricing } from './alpha.js'
+import { insights } from './insights.js'
 import { installWorkspace, decoratePage } from './workspace.js'
 import { $, get, syncSlidingPill, triggerProgress } from './ui.js'
 import { installTooltips } from './charts.js'
 
 const pages = [
   ['sigma','Sigma Dashboard','Why are lost bids bigger?',sigma],
-  ['alpha','Alpha Dashboard','Why do we lose large projects, and what wins them?',alpha]
+  ['alpha','Alpha Dashboard','Why do we lose large projects, and what wins them?',alpha],
+  ['insights','Insights from Inno Valley','Executive takeaways & data gaps',insights]
 ]
 
 const themeToggle = $('#theme-toggle')
@@ -44,8 +46,8 @@ async function start(){
   installWorkspace(data)
 
   const footer = $('footer').innerHTML
-  const icons = {sigma:'▥',alpha:'◈'}
-  const descriptions={sigma:'Portfolio economics',alpha:'Large-bid insights'}
+  const icons = {sigma:'▥',alpha:'◈',insights:'✦'}
+  const descriptions={sigma:'Portfolio economics',alpha:'Large-bid insights',insights:'Executive takeaways & data gaps'}
   const navEl = $('nav')
   navEl.classList.add('has-sliding-pill')
   navEl.innerHTML = pages.map(([id,label],i)=>`<a href="#${id}" data-nav-id="${id}" title="${label} (Alt+${i+1})"><span class="nav-icon" aria-hidden="true">${icons[id]}</span><span class="nav-copy"><b>${label}</b><small>${descriptions[id]}</small></span><span class="nav-arrow" aria-hidden="true">›</span></a>`).join('')
@@ -81,7 +83,7 @@ async function start(){
     $('footer').innerHTML = footer
     const content = view(data)
     if(typeof content === 'string') $('#page').innerHTML = content
-    decoratePage(key,data)
+    if(key!=='insights') decoratePage(key,data)
     void screen.offsetWidth
     screen.classList.add('view-enter')
 

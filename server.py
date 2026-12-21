@@ -27,6 +27,7 @@ ALLOWLISTED_ASSETS = frozenset(
         "/app.js",
         "/sigma.js",
         "/alpha.js",
+        "/insights.js",
         "/explorer.js",
         "/charts.js",
         "/ui.js",

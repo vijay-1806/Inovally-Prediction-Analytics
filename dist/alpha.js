@@ -754,6 +754,9 @@ const projectReasons = {
   3184: {"12":68675.0},
 }
 
+// Grouped competitor-price scope attribution, counted once per authoritative scope.
+const groupedPriceValues = {"56":83775.0,"93":123500.0,"99":98225.0,"254":49250.0,"259":384900.0,"266":47775.0,"294":1259775.0,"312":204100.0,"428":167700.0,"437":147675.0,"458":79550.0,"461":304750.0,"513":163900.0,"571":154050.0,"596":59500.0,"597":206700.0,"634":382800.0,"661":572825.0,"692":1625050.0,"737":303150.0,"742":51450.0,"749":87175.0,"750":62725.0,"783":72950.0,"787":89925.0,"813":89075.0,"880":296825.0,"995":101575.0,"1019":91325.0,"1044":436275.0,"1077":106075.0,"1111":68875.0,"1140":52750.0,"1165":131175.0,"1177":66525.0,"1247":109875.0,"1378":52475.0,"1379":62475.0,"1392":35850.0,"1404":147900.0,"1406":226650.0,"1408":154350.0,"1409":190475.0,"1410":222275.0,"1411":180050.0,"1445":95025.0,"1523":59250.0,"1530":176650.0,"1546":68250.0,"1577":176675.0,"1646":87225.0,"1684":73125.0,"1697":158725.0,"1715":59775.0,"1758":182550.0,"1800":62950.0,"1805":234200.0,"1851":86200.0,"1855":98050.0,"1972":329475.0,"2017":214325.0,"2103":82825.0,"2169":57300.0,"2210":100550.0,"2240":73250.0,"2241":109525.0,"2255":78375.0,"2288":63425.0,"2290":66600.0,"2316":116300.0,"2330":135725.0,"2347":66900.0,"2359":126650.0,"2361":131325.0,"2364":66425.0,"2379":64525.0,"2416":273000.0,"2433":381575.0,"2473":65550.0,"2476":121575.0,"2482":111925.0,"2499":79450.0,"2530":59225.0,"2546":76450.0,"2629":79725.0,"2653":50050.0,"2698":122950.0,"2755":90975.0,"2775":195875.0,"2811":140300.0,"2829":119200.0,"3047":92975.0,"3059":50150.0,"3065":111850.0,"3145":66350.0,"3153":92775.0,"3154":104050.0,"3167":78800.0,"3179":52000.0}
+
 const tierNames = ['T1 · $100K+', 'T2 · $50K to under $100K', 'T3 · Under $50K']
 const review = {
   both: [
@@ -884,6 +887,37 @@ const questionIcons = { 'Top loss reasons':'pie', 'Top win drivers':'bars', 'Quo
 const questionPanel = (text, title, body, extra = '') => panel(title, question(text) + body, extra, questionIcons[title])
 const dollars = n => '$' + n.toLocaleString('en-US', {maximumFractionDigits: 2, minimumFractionDigits: n % 1 ? 2 : 0})
 
+const groupedReasons = {
+  quality: { label: 'Quality or experience', ids: [9,11], won: true },
+  price: { label: 'Price above competitors', ids: [16,17,18,19], won: false }
+}
+const tierLabels = {both:'All $50K+',T1:'T1 · $100K+',T2:'T2 · $50K–under $100K'}
+function cohortRows(rows, key) {
+  return rows.filter(r=>key==='both'?['T1','T2'].includes(r.tier):r.tier===key)
+}
+function reasonSelection(key, won) {
+  return groupedReasons[key] || {label:reasonCopy[Number(key)][0],ids:[Number(key)],won}
+}
+function matchingProjects(rows, tier, key, won) {
+  const reason = reasonSelection(key,won)
+  const cohort = cohortRows(rows,tier).filter(r=>Boolean(r.won)===reason.won)
+  const projects = cohort.filter(r=>key==='price'
+    ? Object.hasOwn(groupedPriceValues,r.id)
+    : reason.ids.some(id=>Object.hasOwn(projectReasons[r.id] || {},id)))
+  const attributed = r=>reason.won?r.amount:key==='price'?groupedPriceValues[r.id]:projectReasons[r.id][reason.ids[0]]
+  return {reason,cohort,projects,attributed}
+}
+function drillTrigger(key, won) {
+  return `data-drill-reason="${key}" data-drill-won="${won?1:0}" aria-haspopup="dialog" aria-pressed="false"`
+}
+function highlightReason(rows, won, tuple) {
+  const label = tuple[0]
+  const group = Object.entries(groupedReasons).find(([,reason])=>reason.label===label && reason.won===won)
+  const selection = group?.[0] ?? String(reasonCopy.findIndex(([name])=>name===label))
+  const text = won ? `${tuple[1]} of ${rows.filter(r=>r.won).length} wins` : dollars(tuple[2])
+  return `<button type="button" class="alpha-highlight-trigger" ${drillTrigger(selection,won)}><span>${won?'Leading combined driver':'Largest grouped reason'}<b>${esc(label)}</b></span><strong>${text} <span aria-hidden="true">↗</span></strong></button>`
+}
+
 function reasonItems(rows, won) {
   const items = new Map()
   for (const r of rows.filter(r => Boolean(r.won) === won)) {
@@ -918,7 +952,7 @@ function lossDonut(items, total) {
     const large = end-start>Math.PI ? 1 : 0
     const path = `M ${polar(139,start)} A 139 139 0 ${large} 1 ${polar(139,end)} L ${polar(100,end)} A 100 100 0 ${large} 0 ${polar(100,start)} Z`
     const label = reasonCopy[item.id][0]
-    return `<g class="alpha-donut-slice" tabindex="0" role="button" aria-label="${esc(label)}, ${dollars(item.value)}, ${pct(item.value/total,2)}, ${item.count} bids" data-loss-id="${item.id}" data-loss-value="${dollars(item.value)}" data-loss-detail="${pct(item.value/total,2)} · ${item.count} bids" data-loss-label="${esc(label)}" style="--slice-x:${(7*Math.cos(mid)).toFixed(2)}px;--slice-y:${(7*Math.sin(mid)).toFixed(2)}px">
+    return `<g class="alpha-donut-slice" tabindex="0" role="button" aria-label="${esc(label)}, ${dollars(item.value)}, ${pct(item.value/total,2)}, ${item.count} bids" ${drillTrigger(item.id,false)} data-loss-id="${item.id}" data-loss-value="${dollars(item.value)}" data-loss-detail="${pct(item.value/total,2)} · ${item.count} bids" data-loss-label="${esc(label)}" style="--slice-x:${(7*Math.cos(mid)).toFixed(2)}px;--slice-y:${(7*Math.sin(mid)).toFixed(2)}px">
       <path d="${path}" fill="transparent" class="alpha-donut-hit"/>
       <g class="alpha-donut-art"><path d="${path}" fill="${lossColors[item.id]}" class="alpha-donut-depth" transform="translate(0 5)"/>
       <path d="${path}" fill="${lossColors[item.id]}" stroke="${lossColors[item.id]}" stroke-width=".6" stroke-linejoin="round"/>
@@ -967,16 +1001,16 @@ function alphaScatter(points) {
 function reasonList(rows, won, total, highlight) {
   const items = reasonItems(rows, won)
   const count = rows.filter(r => Boolean(r.won) === won).length
-  return `<p class="alpha-highlight">${highlight}</p>
+  return `<div class="alpha-highlight">${highlight}</div>
     ${won?'':lossDonut(items,total)}
-    <div class="alpha-list-head"><b>Showing all ${items.length} ${won ? 'recorded labels' : 'reasons'}</b><span>Hover for details</span></div>
+    <div class="alpha-list-head"><b>Showing all ${items.length} ${won ? 'recorded labels' : 'reasons'}</b><span>Click to inspect projects</span></div>
     <div class="alpha-reason-list" tabindex="0" aria-label="${won ? 'All win drivers and recorded tags' : 'All loss reasons'}">
     ${items.map(item => {
       const [label, meaning, why, next] = reasonCopy[item.id]
       const mixed = item.id !== 3 && positiveReasons.has(item.id) !== won
       const share = total ? item.value / total : 0
       const explanation = `<b>${esc(label)}</b><br>${esc(meaning)}<br><br><b>Why it appears</b><br>${esc(mixed ? 'This tag conflicts with the final project outcome. It may reflect another scope or a legacy CRM entry. ' + why : why)}<br><br><b>Breakdown</b><br>${item.count} bids · ${dollars(item.quoted/item.count)} average bid<br>${pct(share,2)} of ${won?'won':'lost'} quoted value in this filter<br><br><b>Next check</b><br>${esc(next)}`
-      return `<div class="alpha-reason ${won?'alpha-win-reason':'alpha-loss-reason'}" tabindex="0" ${won?'':'data-loss-row="'+item.id+'"'} ${tip(explanation)}><div class="alpha-reason-title"><b>${won?'':'<i class="alpha-reason-swatch" style="background:'+lossColors[item.id]+'"></i>'}${esc(label)}</b>${mixed ? '<small>Mixed outcome tag</small>' : ''}</div><div class="alpha-reason-metrics"><strong>${won ? `${item.count} of ${count}` : dollars(item.value)}</strong><span>${won ? pct(item.count/count,1) : `${pct(share,2)} · ${item.count} projects`}</span></div>${won?alphaBar(100*item.count/count,'win'):''}</div>`
+      return `<div class="alpha-reason ${won?'alpha-win-reason':'alpha-loss-reason'}" tabindex="0" role="button" ${drillTrigger(item.id,won)} ${won?'':'data-loss-row="'+item.id+'"'} ${tip(explanation)}><div class="alpha-reason-title"><b>${won?'':'<i class="alpha-reason-swatch" style="background:'+lossColors[item.id]+'"></i>'}${esc(label)}</b>${mixed ? '<small>Mixed outcome tag</small>' : ''}</div><div class="alpha-reason-metrics"><strong>${won ? `${item.count} of ${count}` : dollars(item.value)}</strong><span>${won ? pct(item.count/count,1) : `${pct(share,2)} · ${item.count} projects`}</span></div>${won?alphaBar(100*item.count/count,'win'):''}</div>`
     }).join('')}</div>
     ${chartNote(won?'Win drivers count unique won bids. Mixed outcome tags and missing reasons are retained for review. Dollar shares use the full quoted value of matching wins.':'Lost dollars are attributed to recorded quote scopes, with unique project counts. A scope can carry several reasons, so shares can overlap and exceed 100% in total.')}`
 }
@@ -989,6 +1023,46 @@ function snapshot(r) {
     <h3>Project Snapshot</h3><h4>${esc(r.name || 'Unnamed project')}</h4>
     <dl><div><dt>Quoted amount</dt><dd>${dollars(r.amount)}</dd></div><div><dt>Quoted margin / target margin</dt><dd>${r.margin==null?'—':r.margin.toFixed(2)+'%'} / ${r.target==null?'—':r.target.toFixed(2)+'%'}<small>${r.gap==null?'Gap unavailable':(r.gap>0?'+':'')+r.gap.toFixed(4)+' pp'}</small></dd></div><div><dt>Number of scopes</dt><dd>${r.scopeCount}</dd></div><div><dt>${r.won?'Recorded win driver':'Primary recorded loss reason'}</dt><dd>${esc(labels)}</dd></div></dl>
     ${chartNote(r.won?'One recorded win driver is shown. Multiple drivers may apply.':'Primary reason is the recorded reason associated with the most quoted scope dollars.')}`
+}
+
+function filteredProjects(projects, search, sort) {
+  const term = search.trim().toLocaleLowerCase()
+  const matches = projects.filter(r=>[r.name,r.customer,...(r.scopes || [])].some(value=>String(value || '').toLocaleLowerCase().includes(term)))
+  const compareName = (a,b)=>String(a.name || '').localeCompare(String(b.name || ''))
+  const comparators = {
+    high: (a,b)=>b.amount-a.amount,
+    low: (a,b)=>a.amount-b.amount,
+    margin: (a,b)=>(b.gap??-Infinity)-(a.gap??-Infinity),
+    name: compareName
+  }
+  return matches.sort((a,b)=>comparators[sort](a,b)||compareName(a,b)||a.id-b.id)
+}
+const marginText = n=>n==null?'—':n.toFixed(2)+'%'
+const gapText = n=>n==null?'Gap unavailable':(n>0?'+':'')+n.toFixed(4)+' pp'
+function recordedReasonIds(r) {
+  return Object.keys(projectReasons[r.id] || {}).map(Number)
+}
+function projectTableRows(projects, selection) {
+  return projects.map(r=>{
+    const tags=recordedReasonIds(r).map(id=>`<span class="alpha-drill-tag ${selection.reason.ids.includes(id)?'is-matching':''}">${esc(reasonCopy[id][0])}</span>`).join('')
+    return `<tr data-drill-project="${r.id}" class="alpha-drill-project">
+      <td><button type="button" class="alpha-drill-project-name" aria-expanded="false">${esc(r.name || 'Unnamed project')} <span aria-hidden="true">↗</span></button>${r.customer?`<small>${esc(r.customer)}</small>`:''}</td>
+      <td class="alpha-drill-numeric"><b>${dollars(r.amount)}</b>${!selection.reason.won?`<small>${dollars(selection.attributed(r))} attributed</small>`:''}</td>
+      <td><b class="alpha-drill-numeric">${marginText(r.margin)} / ${marginText(r.target)}</b><span class="alpha-gap-badge ${r.gap==null?'':r.gap<0?'below':'above'}">${gapText(r.gap)}</span></td>
+      <td class="alpha-drill-numeric">${r.scopeCount??'—'}</td>
+      <td><div class="alpha-drill-tags">${tags || '<span>Not recorded</span>'}</div></td>
+    </tr>`
+  }).join('')
+}
+function projectCsv(projects, selection) {
+  const cell = value=>{
+    let str=String(value??'')
+    if (typeof value==='string' && /^[=+@-]/.test(str)) str="'"+str
+    return '"'+str.replaceAll('"','""')+'"'
+  }
+  const headings=['Project','Account','Outcome','Tier','Quoted amount','Quoted margin (%)','Target margin (%)','Margin gap (pp)','Scopes','Scope names','Selected reason or driver','Attributed value','Recorded reasons or drivers']
+  const lines=projects.map(r=>[r.name,r.customer,r.won?'Won':'Lost',r.tier,r.amount,r.margin,r.target,r.gap,r.scopeCount,(r.scopes || []).join('; '),selection.reason.label,selection.attributed(r),recordedReasonIds(r).map(id=>reasonCopy[id][0]).join('; ')])
+  return [headings,...lines].map(line=>line.map(cell).join(',')).join('\r\n')
 }
 
 function tierRates(tiers, key, selected) {
@@ -1009,7 +1083,7 @@ function evidence(data, key, rows) {
   const count = won + lost
   const [size, margin, gap, scopes] = averages
   const tiers = tierNames.map(name => [name, rows.filter(r => r.tier === name.slice(0, 2))])
-  const selected = rows.filter(r => key === 'both' ? ['T1','T2'].includes(r.tier) : r.tier === key)
+  const selected = cohortRows(rows,key)
   const wonValue = selected.filter(r=>r.won).reduce((sum,r)=>sum+r.amount,0)
   const scatterPts = selected.filter(r => r.gap != null && r.amount > 0).map(r => ({
     id: r.id, x: r.amount, y: r.gap, won: r.won, label: r.name || 'Project'
@@ -1033,8 +1107,8 @@ function evidence(data, key, rows) {
     ['Avg. winning bid', money(size[0]), money(size[1]) + ' avg. loss', '', 'Won quoted dollars ÷ won projects. Average loss uses lost dollars ÷ lost projects.', 'gavel']
   ]) +
   pair(
-    questionPanel('Why are large bids lost?','Top loss reasons', reasonList(selected,false,amount,`Largest grouped reason: <b>${esc(lossReasons[0][0])}</b> · ${money(lossReasons[0][2])}`)),
-    questionPanel('What helps Solid win large bids?','Top win drivers',reasonList(selected,true,wonValue,`Leading combined driver: <b>${esc(winReasons[0][0])}</b> · ${winReasons[0][1]} of ${won} wins`))
+    questionPanel('Why are large bids lost?','Top loss reasons', reasonList(selected,false,amount,highlightReason(selected,false,lossReasons[0]))),
+    questionPanel('What helps Solid win large bids?','Top win drivers',reasonList(selected,true,wonValue,highlightReason(selected,true,winReasons[0])))
   ) +
   questionPanel('How does our quoted margin compare with target as bid size increases?','Quote size vs. margin gap',
     `<div class="alpha-margin-guide"><div><b>+${maxGap} pp · Above target</b><span>Higher quoted profit cushion</span></div><div><b>0 pp · At target</b><span>Quoted margin equals target</span></div><div><b>−${Math.abs(minGap)} pp · Below target</b><span>Lower margin / discounted bid</span></div></div>`+
@@ -1064,20 +1138,142 @@ export function alpha({ alphaData, rows }) {
       </div>
       <button type="button" class="method-btn" id="alpha-methodology">View methodology</button>
     </div>
-    <div id="evidence"></div>`
+    <div id="evidence"></div>
+    <dialog id="alpha-drill-dialog" class="alpha-drill-dialog workspace-dialog" aria-labelledby="alpha-drill-title">
+      <div class="alpha-drill-header">
+        <div class="alpha-drill-heading"><div><div class="alpha-drill-badges" data-drill-badges></div><h2 id="alpha-drill-title"></h2><p data-drill-count></p></div><button type="button" data-drill-close aria-label="Close project drill-down">×</button></div>
+        <div class="alpha-drill-kpis" data-drill-kpis></div>
+        <p class="alpha-drill-attribution" data-drill-attribution></p>
+      </div>
+      <div class="alpha-drill-controls">
+        <label class="alpha-drill-search">Search projects<input type="search" data-drill-search placeholder="Search project, account, or scope..."></label>
+        <label>Sort by<select data-drill-sort><option value="high">Highest quoted value</option><option value="low">Lowest quoted value</option><option value="margin">Margin vs target (highest first)</option><option value="name">Project name A–Z</option></select></label>
+        <label>Deal size<select data-drill-tier><option value="both">All $50K+</option><option value="T1">$100K+ (T1)</option><option value="T2">$50K–$100K (T2)</option></select></label>
+        <button type="button" data-drill-export>Export CSV ↓</button>
+      </div>
+      <div class="alpha-drill-results" aria-live="polite" data-drill-results></div>
+      <div class="alpha-drill-table-scroll">
+        <table class="alpha-drill-table"><thead><tr><th scope="col">Project / opportunity</th><th scope="col">Quoted amount</th><th scope="col">Quoted / target margin</th><th scope="col">Scopes</th><th scope="col">Recorded reasons / drivers</th></tr></thead><tbody data-drill-body></tbody></table>
+      </div>
+    </dialog>`
 
   const bar = $('#alpha-tier-pills')
   const buttons = bar.querySelectorAll('[data-tier]')
   const box = $('#evidence')
+  const dialog = $('#alpha-drill-dialog')
+  const search = dialog.querySelector('[data-drill-search]')
+  const sort = dialog.querySelector('[data-drill-sort]')
+  const tier = dialog.querySelector('[data-drill-tier]')
+  const tbody = dialog.querySelector('[data-drill-body]')
+  const exportButton = dialog.querySelector('[data-drill-export]')
+  let currentTier = 'both'
+  let drill = null
+  let selection = null
+  let visibleProjects = []
+
+  function markDrillSelection() {
+    box.querySelectorAll('[data-drill-reason]').forEach(target=>{
+      const active = Boolean(drill && target.dataset.drillReason===drill.key && target.dataset.drillWon===String(Number(drill.won)))
+      target.setAttribute('aria-pressed',String(active))
+      target.classList.toggle('is-drill-selected',active)
+    })
+  }
+
+  function renderDrillRows() {
+    visibleProjects = filteredProjects(selection.projects,search.value,sort.value)
+    dialog.querySelector('[data-drill-results]').textContent = `Showing ${num(visibleProjects.length)} of ${num(selection.projects.length)} matching projects`
+    tbody.innerHTML = projectTableRows(visibleProjects,selection) || `<tr><td colspan="5" class="alpha-drill-empty">${selection.projects.length?'No projects match your search. Try another project, account or scope.':'No matching projects in this deal-size tier.'}</td></tr>`
+    dialog.querySelector('.alpha-drill-table-scroll').scrollTop = 0
+    exportButton.disabled = !visibleProjects.length
+  }
+
+  function renderDrill() {
+    selection = matchingProjects(rows,currentTier,drill.key,drill.won)
+    const {reason,cohort,projects,attributed} = selection
+    const quoted = projects.reduce((sum,r)=>sum+r.amount,0)
+    const attributedValue = projects.reduce((sum,r)=>sum+attributed(r),0)
+    const outcome = reason.won?'won':'lost'
+    dialog.dataset.outcome = outcome
+    dialog.querySelector('[data-drill-badges]').innerHTML = `<span class="outcome-pill ${outcome}">${outcome.toUpperCase()}</span><span class="alpha-drill-tier-badge">${tierLabels[currentTier]}</span>`
+    dialog.querySelector('#alpha-drill-title').textContent = reason.label
+    dialog.querySelector('[data-drill-count]').textContent = `Showing ${num(projects.length)} of ${num(cohort.length)} ${outcome} projects — ${reason.label}`
+    dialog.querySelector('[data-drill-kpis]').innerHTML = [
+      ['Matching projects',num(projects.length)],
+      ['Total quoted value',dollars(quoted)],
+      ['Average bid size',projects.length?dollars(quoted/projects.length):'—']
+    ].map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('')
+    dialog.querySelector('[data-drill-attribution]').textContent = reason.won
+      ? 'A won project can have several recorded drivers. Each matching project is counted once.'
+      : `Attributed lost value: ${dollars(attributedValue)}. A project can carry overlapping loss reasons, so attributed values may overlap across reasons.`
+    tier.value = currentTier
+    markDrillSelection()
+    renderDrillRows()
+  }
+
+  function openDrill(target) {
+    drill = {key:target.dataset.drillReason,won:target.dataset.drillWon==='1',trigger:target}
+    search.value = ''
+    sort.value = 'high'
+    renderDrill()
+    const tooltip = $('#solid-tip')
+    if (tooltip) tooltip.hidden = true
+    dialog.showModal()
+    updateDonut(null)
+    search.focus({preventScroll:true})
+  }
+
+  dialog.addEventListener('close',()=>{
+    const trigger = drill?.trigger
+    drill = null
+    markDrillSelection()
+    updateDonut(null)
+    if (trigger?.isConnected) trigger.focus({preventScroll:true})
+    else buttons.forEach(button=>{if(button.dataset.tier===currentTier)button.focus({preventScroll:true})})
+  })
+  dialog.querySelector('[data-drill-close]').onclick = ()=>dialog.close()
+  search.addEventListener('input',renderDrillRows)
+  sort.addEventListener('change',renderDrillRows)
+  tier.addEventListener('change',()=>select(tier.value))
+  exportButton.onclick = ()=>{
+    const blob = new Blob(['\uFEFF',projectCsv(visibleProjects,selection)],{type:'text/csv;charset=utf-8'})
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `alpha-${currentTier}-${selection.reason.label.toLowerCase().replaceAll(/[^a-z0-9]+/g,'-')}.csv`
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
+  tbody.addEventListener('click',event=>{
+    const previous = tbody.querySelector('[data-drill-snapshot]')
+    if (event.target.closest('[data-close-snapshot]')) {
+      const projectRow = previous?.previousElementSibling
+      previous?.remove()
+      projectRow?.querySelector('button')?.setAttribute('aria-expanded','false')
+      projectRow?.querySelector('button')?.focus()
+      return
+    }
+    const row = event.target.closest('[data-drill-project]')
+    if (!row) return
+    const alreadyOpen = previous?.previousElementSibling===row
+    previous?.previousElementSibling?.querySelector('button')?.setAttribute('aria-expanded','false')
+    previous?.remove()
+    if (alreadyOpen) return
+    const project = visibleProjects.find(r=>r.id===Number(row.dataset.drillProject))
+    row.insertAdjacentHTML('afterend',`<tr data-drill-snapshot><td colspan="5"><div class="alpha-snapshot">${snapshot(project)}</div></td></tr>`)
+    row.querySelector('button').setAttribute('aria-expanded','true')
+    row.nextElementSibling.scrollIntoView({block:'nearest',behavior:'smooth'})
+  })
 
   function select(key, animate = true) {
+    currentTier = key
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tier === key)))
     syncSlidingPill(bar, 'button[aria-pressed="true"]', 'x')
     if (animate) box.classList.remove('view-enter')
     const tooltip = $('#solid-tip')
     if (tooltip) tooltip.hidden = true
     box.innerHTML = evidence(alphaData, key, rows)
-    const subset = rows.filter(r=>key==='both'?r.amount>=50000:r.tier===key)
+    const subset = cohortRows(rows,key)
+    if (drill && dialog.open) renderDrill()
     box.querySelectorAll('[data-average]').forEach(button=>{
       button.onclick=()=>explainAverage(Number(button.dataset.average),subset)
     })
@@ -1107,7 +1303,7 @@ export function alpha({ alphaData, rows }) {
   function updateDonut(target) {
     const donut = box.querySelector('.alpha-donut')
     if (!donut) return
-    const id = target?.dataset.lossId ?? target?.dataset.lossRow
+    const id = target?.dataset.lossId ?? target?.dataset.lossRow ?? (dialog.open && drill && !drill.won ? drill.key : null)
     const slice = id == null ? null : donut.querySelector(`[data-loss-id="${id}"]`)
     donut.querySelectorAll('.alpha-donut-slice').forEach(item=>item.classList.toggle('is-active',item===slice))
     box.querySelectorAll('[data-loss-row]').forEach(item=>item.classList.toggle('is-active',item.dataset.lossRow===id))
@@ -1146,11 +1342,10 @@ export function alpha({ alphaData, rows }) {
     if (tooltip) tooltip.hidden = true
   })
   box.addEventListener('click',event=>{
-    const slice = event.target.closest('[data-loss-id]')
-    if (slice) {
-      const row = box.querySelector(`[data-loss-row="${slice.dataset.lossId}"]`)
-      row?.scrollIntoView({block:'nearest',behavior:'smooth'})
-      updateDonut(slice)
+    const trigger = event.target.closest('[data-drill-reason]')
+    if (trigger) {
+      openDrill(trigger)
+      return
     }
     const point = event.target.closest('[data-alpha-project]')
     if (point) inspect(point)
@@ -1162,10 +1357,11 @@ export function alpha({ alphaData, rows }) {
     }
   })
   box.addEventListener('keydown', event=>{
-    const slice = event.target.closest('[data-loss-id]')
-    if (slice && ['Enter',' '].includes(event.key)) {
+    const trigger = event.target.closest('[data-drill-reason]')
+    if (trigger && trigger.tagName!=='BUTTON' && ['Enter',' '].includes(event.key)) {
       event.preventDefault()
-      slice.dispatchEvent(new MouseEvent('click',{bubbles:true}))
+      openDrill(trigger)
+      return
     }
     const point = event.target.closest('[data-alpha-project]')
     if (point && ['Enter',' '].includes(event.key)) {
