@@ -974,6 +974,65 @@ footer[hidden] { display: none !important; }
   color: var(--subtle);
   font-size: var(--text-meta);
 }
+.bid-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.bid-gavel { color: var(--solid); flex-shrink: 0; }
+.chart-explanation {
+  color: var(--muted);
+  font-size: var(--text-ui);
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+.metric-explanation {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.5;
+}
+.explain-label {
+  display: inline-block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: inherit;
+}
+.explain-label:hover:not(:disabled),
+.explain-label:focus-visible {
+  background: transparent;
+  color: var(--solid);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.explain-cue {
+  margin-left: 5px;
+  color: var(--solid);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+tr:hover td:first-child .explain-cue,
+.explain-label:hover .explain-cue,
+.explain-label:focus-visible .explain-cue {
+  opacity: 1;
+}
+.explain-matrix-cell { width: 100%; }
+@media (hover: none) {
+  .explain-cue { opacity: 1; }
+}
+.explanation-dialog { max-width: 980px; }
+.explanation-dialog .cohort-metric { padding: 12px; }
+.explanation-dialog .cohort-metric strong { font-size: clamp(1.1rem, 2vw, 1.6rem); }
+.explanation-dialog .explanation-table td { white-space: normal; }
+.explanation-dialog .explanation-table td:first-child { min-width: 125px; }
+.explanation-dialog .method-dialog-body > p { line-height: 1.6; }
 
 .cards {
   display: grid;
@@ -1362,7 +1421,7 @@ td .track { height: 6px; margin: 6px 0 0; }
 .sig-table table { font-size: var(--text-ui); }
 .sig-table th, .sig-table td { padding: 12px 10px; }
 .sig-table td:first-child { white-space: normal; min-width: 145px; max-width: 300px; }
-.sig-table th span { color: var(--solid); margin-left: 3px; }
+.sig-table th[aria-sort] button { color: var(--ink); }
 
 .breakdown { max-height: 440px; }
 .breakdown button.drill {

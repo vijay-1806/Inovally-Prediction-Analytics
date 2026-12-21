@@ -5,6 +5,7 @@ export const compactMoney = n => Math.abs(n) >= 1e6 ? (n < 0 ? '-' : '') + '$' +
 export const pct = (n, digits=2) => (100*n).toFixed(digits) + '%'
 export const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export const panel = (title, body, extra='') => `<section class="card ${extra}"><h3>${title}</h3>${body}</section>`
+export const chartNote = text => `<p class="chart-explanation">${text}</p>`
 export const pair = (left,right) => `<div class="pair">${left}${right}</div>`
 export const track = (width, color='coral', delayMs=0) => {
   const clamped = Math.max(0, Math.min(100, width)).toFixed(1)
@@ -17,8 +18,8 @@ const formatKpi = value => {
   const [primary, secondary] = text.split(' / ')
   return `<span class="kpi-split"><span>${primary}</span><span class="kpi-sep">/</span><span class="kpi-secondary">${secondary}</span></span>`
 }
-export const cards = items => `<div class="cards">${items.map(([name,value,sub,color='']) =>
-  `<div class="card metric ${color}"><div class="label">${name}</div><strong>${formatKpi(value)}</strong><small>${sub}</small></div>`).join('')}</div>`
+export const cards = items => `<div class="cards">${items.map(([name,value,sub,color='',explanation='']) =>
+  `<div class="card metric ${color}"><div class="label">${name}</div><strong>${formatKpi(value)}</strong><small>${sub}</small>${explanation?`<p class="metric-explanation">${explanation}</p>`:''}</div>`).join('')}</div>`
 export const table = (heads,rows,kind='') => `<div class="scroll ${kind}"><table>
   <thead><tr>${heads.map(head=>`<th scope="col">${head}</th>`).join('')}</tr></thead>
   <tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
@@ -53,8 +54,7 @@ export function totals(rows){
   return [rows.length, rows.length ? wins / rows.length : 0, won, lost]
 }
 
-export function miniBars(items,color='teal'){
-  const max=Math.max(...items.map(item=>item[1]),1)
+export function miniBars(items,color='teal',max=Math.max(...items.map(item=>item[1]),1)){
   return items.map(([label,value,display,detail],i)=>{
     const share=max?100*value/max:0
     const tip=esc(`<b>${label}</b><br>${display}${detail?' · '+detail:''}`)

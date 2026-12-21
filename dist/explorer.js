@@ -123,7 +123,7 @@ export function groupBy(rows, first, second){
       }
     }
   }
-  return Array.from(groups.values(),group=>({a:group.a,b:group.b,...stats(group.rows)}))
+  return Array.from(groups.values(),group=>({...group,...stats(group.rows)}))
 }
 
 export function loadDetails(supplements={}){
