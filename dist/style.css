@@ -4418,3 +4418,8 @@ body[data-route="alpha"] .alpha-network-card > .chart-caption { display:block; m
 .sigma-missing-explanation p + p, .sigma-missing-field { margin-top:10px; }
 .sigma-missing-field { padding-top:9px; border-top:1px solid var(--amber-border); }
 .sigma-missing-explanation .scroll { background:var(--surface); }
+.sigma-positive-records { margin:14px 0; background:var(--surface); border:1px solid var(--amber-border); border-radius:8px; padding:10px 12px; }
+.sigma-positive-records summary { cursor:pointer; color:var(--ink); font-weight:650; }
+.sigma-missing-values tbody tr:last-child td { background:var(--surface-subtle); }
+.sigma-short-table { max-height:none; }
+body[data-route="sigma"] #page .sigma-zero-note { font-size:13px; line-height:1.4; }

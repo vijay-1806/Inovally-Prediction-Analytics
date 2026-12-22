@@ -192,15 +192,17 @@ function missingFactors(group, keys) {
   })
 }
 
-function zeroQuoteCounts(rows) {
+function quoteAmountCounts(rows) {
   const zero=rows.filter(row=>row.amount===0)
   const won=zero.filter(row=>row.won).length
-  return {won,lost:zero.length-won}
+  const positive=rows.filter(row=>row.amount>0)
+  const positiveWon=positive.filter(row=>row.won).length
+  return {zeroWon:won,zeroLost:zero.length-won,positiveWon,positiveLost:positive.length-positiveWon}
 }
 
-function missingExplanation(group, fields, zero) {
-  const zeroWinValue=group.wins>0 && zero.won===group.wins
-  const zeroLostValue=group.losses>0 && zero.lost===group.losses
+function missingExplanation(group, fields, amounts) {
+  const zeroWinValue=group.wins>0 && amounts.zeroWon===group.wins
+  const zeroLostValue=group.losses>0 && amounts.zeroLost===group.losses
   if(!fields.length && !zeroWinValue && !zeroLostValue) return ''
   const count=group.rows.length
   const fieldDetails=fields.map(({key,label,detail})=>{
@@ -213,7 +215,7 @@ function missingExplanation(group, fields, zero) {
       }
     }
     if(key==='share') {
-      if(zero.won+zero.lost) counts.push(`${num(zero.won+zero.lost)} bids have a final quote of $0.`)
+      if(amounts.zeroWon+amounts.zeroLost) counts.push(`${num(amounts.zeroWon+amounts.zeroLost)} bids have a final quote of $0.`)
       const n=missingCount('labor')
       if(n) counts.push(`${num(n)} bids have no quoted labor value.`)
     }
@@ -223,20 +225,32 @@ function missingExplanation(group, fields, zero) {
     }
     return `<div class="sigma-missing-field"><b>${esc(option(key)[1])} · ${esc(label)}</b><p>${esc(detail)} ${esc(counts.join(' '))}</p></div>`
   }).join('')
-  const zeroWins=group.rows.filter(row=>row.won && row.amount===0)
-  const zeroWinsWithoutDate=zeroWins.filter(row=>!row.date).length
-  const wonNote=zeroWinValue ? `<p><b>Why win value is $0</b> All ${num(group.wins)} recorded wins have a final quoted amount of $0. ${zeroWinsWithoutDate?`${num(zeroWinsWithoutDate)} of these wins also have no first quote date. `:''}The win rate remains ${pct(group.rate)} because it counts the recorded Won outcomes.</p>` : ''
+  const zeroTotal=amounts.zeroWon+amounts.zeroLost
+  const positiveTotal=amounts.positiveWon+amounts.positiveLost
+  const zeroRows=group.rows.filter(row=>row.amount===0)
+  const zeroWithoutDate=zeroRows.filter(row=>!row.date).length
+  const positiveRows=group.rows.filter(row=>row.amount>0).sort((a,b)=>b.amount-a.amount)
+  const projectTable=projects=>table(['Project','Recorded outcome','Final quote','First quote date'],projects.map(row=>[
+    `<button class="project-link" data-project="${row.id}">${esc(row.name || 'Unnamed project')}</button>`,row.won?'Won':'Lost',money(row.amount),esc(row.date || 'Not recorded')
+  ]),'explanation-table')
+  const wonNote=zeroWinValue ? `<p><b>Why win value is $0</b> All ${num(group.wins)} recorded wins have a final quoted amount of $0. The win rate remains ${pct(group.rate)} because it counts the recorded Won outcomes.</p>` : ''
   const lostNote=zeroLostValue ? `<p><b>Why lost value is $0</b> All ${num(group.losses)} recorded losses have a final quoted amount of $0. The loss rate still counts their recorded Lost outcomes.</p>` : ''
-  const examples=[...group.rows.filter(row=>row.won).sort((a,b)=>a.amount-b.amount).slice(0,3),...group.rows.filter(row=>!row.won).sort((a,b)=>b.amount-a.amount).slice(0,3)]
+  const examples=[...zeroRows.filter(row=>row.won).slice(0,3),...zeroRows.filter(row=>!row.won).slice(0,3)]
   return `<section class="evidence-callout sigma-missing-explanation">
     <h3>${headingLabel(fields.length?'Why data is not recorded':'Why quoted value is $0','reasons')}</h3>
     ${fields.length?`<p>These ${num(count)} bids have incomplete information for the selected factor${fields.length>1?'s':''}. Their final Won/Lost outcomes and recorded quote values remain included.</p>${fieldDetails}`:''}
-    <h4>Recorded values and outcomes</h4>
-    ${table(['Outcome','Bids','Bids at $0','Quoted value'],[['Won',num(group.wins),num(zero.won),money(group.won)],['Lost',num(group.losses),num(zero.lost),money(group.lost)]],'explanation-table sigma-missing-values')}
+    <h4>Reconciliation of recorded outcomes</h4>
+    <p>The outcomes come from the original Salesforce Won/Lost stage. Quoted amounts are separate source fields. A recorded outcome can exist with a $0 quote amount.</p>
+    ${table(['Recorded outcome','Total records','At $0','Above $0','Quoted value'],[
+      ['Won',num(group.wins),num(amounts.zeroWon),num(amounts.positiveWon),money(group.won)],
+      ['Lost',num(group.losses),num(amounts.zeroLost),num(amounts.positiveLost),money(group.lost)],
+      ['<b>Total</b>',`<b>${num(count)}</b>`,`<b>${num(zeroTotal)}</b>`,`<b>${num(positiveTotal)}</b>`,`<b>${money(group.won+group.lost)}</b>`]
+    ],'explanation-table sigma-missing-values')}
+    ${zeroTotal?`<p><b>Count reconciliation</b> ${num(zeroTotal)} records have a $0 quote amount and ${num(positiveTotal)} have a positive quote amount. ${zeroWithoutDate?`${num(zeroWithoutDate)} of the $0 records also lack a first quote date. `:''}${positiveTotal?`Among the ${num(positiveTotal)} records above $0, ${num(amounts.positiveWon)} were won and ${num(amounts.positiveLost)} were lost (${pct(amounts.positiveWon/positiveTotal)} win rate).`:''}</p>`:''}
     ${wonNote}${lostNote}
-    <p>Zero-value bids contribute $0 to quoted value. Check the source quote records to establish why amounts or fields are missing.</p>
-    <h4>Example source records</h4>
-    ${table(['Project','Outcome','Final quote','First quote date'],examples.map(row=>[`<button class="project-link" data-project="${row.id}">${esc(row.name || 'Unnamed project')}</button>`,row.won?'Won':'Lost',money(row.amount),esc(row.date || 'Not recorded')]),'explanation-table')}
+    ${positiveTotal?`<details class="sigma-positive-records"><summary>${positiveTotal<=20?`View all ${num(positiveTotal)} records with positive quote amounts`:`View the 20 largest of ${num(positiveTotal)} records with positive quote amounts`}</summary>${projectTable(positiveRows.slice(0,20))}</details>`:''}
+    ${examples.length?`<h4>Example $0 source records</h4>${projectTable(examples)}`:''}
+    <p>Open a project to check its recorded stage and quote evidence.</p>
     </section>`
 }
 
@@ -249,7 +263,7 @@ function showTable(id,groups,rows,keys,initial='lost'){
     g.group=[plain(g.a),plain(g.b)].filter(Boolean).join(' · ')
     g.lostRate=g.losses/g.count
     g.missing=missingFactors(g,keys)
-    g.zeroQuotes=zeroQuoteCounts(g.rows)
+    g.quoteAmounts=quoteAmountCounts(g.rows)
   }
   function draw(){
     const sorted=[...groups]
@@ -262,15 +276,22 @@ function showTable(id,groups,rows,keys,initial='lost'){
           return isMissingFactor(dimension,value)?`<span class="sigma-missing-pill">${esc(plain(value))}</span>`:esc(plain(value))
         }).join(' · ')
         const missingNote=g.missing.length?`<small class="sigma-missing-note">${esc(g.missing.map(field=>field.label).join(' · '))}</small>`:''
-        const zeroNote=(count,value)=>count && (g.missing.length || value===0)?`<small class="sigma-zero-note">${num(count)} ${count===1?'bid':'bids'} recorded at $0</small>`:''
-        return [`<button class="explain-label" data-explain-row="${i}" aria-label="Explain ${esc(g.group)}" title="${g.missing.length?'View missing data details':'View explanation'}">${groupLabel}<span class="explain-cue" aria-hidden="true">↗</span>${missingNote}</button>`,num(g.count),pct(g.rate),pct(g.lostRate),`<span class="good">${money(g.won)}</span>${zeroNote(g.zeroQuotes.won,g.won)}`,money(g.lost)+zeroNote(g.zeroQuotes.lost,g.lost)+track(100*g.lost/max)]
+        const zeroTotal=g.quoteAmounts.zeroWon+g.quoteAmounts.zeroLost
+        const positiveTotal=g.quoteAmounts.positiveWon+g.quoteAmounts.positiveLost
+        const countNote=g.missing.length && zeroTotal?`<small class="sigma-zero-note">${num(zeroTotal)} at $0 · ${num(positiveTotal)} above $0</small>`:''
+        const valueNote=(outcome,total,zero,positive,value)=>{
+          if(g.missing.length && zeroTotal) return `<small class="sigma-zero-note">${num(total)} ${outcome} records<br>${num(zero)} at $0 · ${num(positive)} above $0</small>`
+          return zero && value===0?`<small class="sigma-zero-note">${num(zero)} ${outcome} records at $0</small>`:''
+        }
+        return [`<button class="explain-label" data-explain-row="${i}" aria-label="Explain ${esc(g.group)}" title="${g.missing.length?'View missing data details':'View explanation'}">${groupLabel}<span class="explain-cue" aria-hidden="true">↗</span>${missingNote}</button>`,num(g.count)+countNote,pct(g.rate),pct(g.lostRate),`<span class="good">${money(g.won)}</span>${valueNote('won',g.wins,g.quoteAmounts.zeroWon,g.quoteAmounts.positiveWon,g.won)}`,money(g.lost)+valueNote('lost',g.losses,g.quoteAmounts.zeroLost,g.quoteAmounts.positiveLost,g.lost)+track(100*g.lost/max)]
       }),'sig-table')
+    box.querySelector('.sig-table').classList.toggle('sigma-short-table',sorted.length<=5)
     box.querySelectorAll('[data-explain-row]').forEach(button=>{
       const group=sorted[Number(button.dataset.explainRow)]
       if(group.missing.length) button.closest('tr').classList.add('sigma-missing-row')
       button.onclick=()=>{
         const membership=keys.map((dimension,i)=>option(dimension)[1]+' = '+plain(i?group.b:group.a)).join(' and ')+'. '+keys.map(dimension=>definitions[dimension]).join(' ')
-        explainGroup(group.group,group.rows,rows,membership,missingExplanation(group,group.missing,group.zeroQuotes))
+        explainGroup(group.group,group.rows,rows,membership,missingExplanation(group,group.missing,group.quoteAmounts))
       }
     })
     if(key) box.querySelector('[data-key="'+key+'"]').parentNode.setAttribute('aria-sort',dir===1?'ascending':'descending')
