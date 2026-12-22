@@ -74,7 +74,7 @@ labels={
  'crew':lambda r:{'W2':'Employees','1099':'Contractors','Both':'Mixed crew'}.get(r['crew']),
  'scopes':lambda r:sorted(set(r['scopes'] or [UNKNOWN])),'scopeCount':lambda r:str(r['scopeCount']) if r['scopeCount'] is not None else UNKNOWN,
  'type':lambda r:r['type'],'structure':lambda r:{'FB':'Fixed bid','HB':'Hourly bid'}.get(r['structure']),
- 'prep':lambda r:timing(r['prep']),'days':lambda r:timing(r['days']),
+ 'prep':lambda r:timing(r['prep']),'days':lambda r:timing(r['days']) if r['date'] else UNKNOWN,
  'revisions':lambda r:'5 or more' if r['revisions']>=5 else str(r['revisions']),
  'season':lambda r:r['season'],'year':lambda r:r['date'][:4] if r['date'] else None,'month':lambda r:r['date'][:7] if r['date'] else None
 }

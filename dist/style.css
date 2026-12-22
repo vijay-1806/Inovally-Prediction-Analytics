@@ -4423,3 +4423,10 @@ body[data-route="alpha"] .alpha-network-card > .chart-caption { display:block; m
 .sigma-missing-values tbody tr:last-child td { background:var(--surface-subtle); }
 .sigma-short-table { max-height:none; }
 body[data-route="sigma"] #page .sigma-zero-note { font-size:13px; line-height:1.4; }
+.sigma-data-note,.sigma-factor-note,.sigma-factor-example { background:var(--surface-subtle); border:1px solid var(--line); border-radius:8px; padding:10px 13px; margin:0 0 14px; color:var(--ink-secondary); font-size:var(--text-ui); line-height:1.5; }
+.sigma-data-note { display:flex; align-items:start; gap:12px; flex-wrap:wrap; margin-bottom:var(--gap-grid); }
+.sigma-data-note b { color:var(--ink); }
+.sigma-data-note span { flex:1; min-width:200px; }
+.sigma-factor-example p { margin:0; }
+.sigma-factor-example p+p { margin-top:8px; }
+.sigma-account-count { display:block; color:var(--muted); font-weight:400; font-size:var(--text-micro); margin-top:4px; }

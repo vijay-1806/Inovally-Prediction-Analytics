@@ -75,7 +75,7 @@ export const dimensions = {
   type:['Project type',r=>r.type],
   structure:['Bid structure',r=>({FB:'Fixed bid',HB:'Hourly bid'})[r.structure]],
   prep:['Days to first quote',r=>timing(r.prep)],
-  days:['Recorded quote to close',r=>timing(r.days)],
+  days:['Recorded quote to close',r=>r.date?timing(r.days):unknown],
   revisions:['Historical scope records',r=>r.revisions>=5?'5 or more':String(r.revisions)],
   season:['Quote season',r=>r.season],
   year:['Quote year',r=>r.date?.slice(0,4)],

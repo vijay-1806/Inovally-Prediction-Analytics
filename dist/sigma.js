@@ -6,66 +6,65 @@ import { explainGroup, showExplanation } from './workspace.js'
 const factors = [
   ['Sales Team','sales','estimator','owner'],
   ['Price & Margin','gap','band','tier','price','margin','target','floor','base'],
-  ['Labor Cost','labor','cost','share','crew','expense'],
+  ['Labor & Crew','labor','cost','share','crew','expense'],
   ['Scope','scopes','scopeCount'],
-  ['Phase','phase','days','prep','revisions'],
+  ['Phase & Timing','phase','days','prep','revisions'],
   ['Customer & Group','volume','customer','repeat','pricing','history','typical'],
   ['Business Line','line','type','structure']
 ]
 const names = {
-  tier:'Project size',gap:'Margin compared with target',band:'Margin tier',labor:'Quoted labor value',
-  share:'Labor share of quote',phase:'Project phase',days:'Days from quote to decision',
+  tier:'Project size',gap:'Margin compared with target (pp)',band:'Margin tier',labor:'Quoted labor value',
+  share:'Quoted labor share of total quote',phase:'Project phase (CRM export)',days:'Days from quote to recorded close',
   pricing:'Customer pricing tier (Green / Yellow / Red)',volume:'Number of bids per customer',
-  owner:'Project owner',sales:'Salesperson',repeat:'Customer group · repeat bids'
+  owner:'Project owner',sales:'Salesperson',repeat:'Customer group · repeat bids',history:'Customer group · historical win rate',typical:'Customer group · typical quote size'
 }
 const option = key=>[key,names[key]||dimensions[key][0]]
 const sizeBands = 'Dollar bands are $0, under $10K, $10K–under $25K, $25K–under $50K, $50K–under $100K and $100K+.'
 const marginBands = 'Percentage bands are 20% or less, over 20%–30%, over 30%–40%, and over 40%.'
 const timeBands = 'Day ranges are same day, 1–7, 8–30, 31–60, 61–90 and over 90. Negative durations are grouped as dates out of order.'
 const definitions = {
-  sales:'Groups by recorded salesperson. Compare similar deal sizes, business lines and customer mix when interpreting employee performance.',
-  estimator:'Groups by recorded estimator. Bid mix can influence each estimator’s observed conversion rate.',
-  owner:'Groups by recorded opportunity owner in Salesforce.',
+  sales:'Each row contains bids assigned to a recorded Salesforce salesperson. Compare similar deal sizes, business lines and customers before interpreting the observed win rate.',
+  estimator:'Each row contains bids assigned to the recorded estimator. Deal size and job mix can influence conversion.',
+  owner:'Groups by the Salesforce opportunity owner assigned to manage the record. This is a separate role from salesperson and estimator.',
   tier:'T1 is $100K+, T2 is $50K to under $100K, and T3 is under $50K, using final quoted amount.',
-  gap:'Quoted margin minus target margin, in percentage points. Groups are at or above target, up to 5 points below, over 5 to 10 below, and over 10 below.',
-  band:'Compares quoted margin against the project’s target and minimum margin. At or above target, minimum to below target, and below minimum form the recorded bands.',
-  price:'Groups by final quoted amount. '+sizeBands,
-  base:'Groups by authoritative non-change-order bid value. This is not a frozen initial quote snapshot. '+sizeBands,
-  margin:'Groups by project-level dollar-weighted quoted gross margin. '+marginBands,
-  target:'Groups by dollar-weighted target gross margin. '+marginBands,
-  floor:'Groups by dollar-weighted minimum gross margin. '+marginBands,
-  labor:'Groups by the quoted labor value charged to the customer. '+sizeBands,
-  cost:'Groups by internal labor cost from an optional supplemental CRM export. '+sizeBands,
-  share:'Quoted labor divided by final quote. Groups are under 50%, 50–under 75%, 75–under 100%, 100%, and over 100%. Zero-dollar quotes have no recorded share.',
-  crew:'Groups by recorded crew type: employees, contractors or mixed crews.',
-  expense:'Groups by total estimated expense, which can include later changes. '+sizeBands,
+  gap:'Margin gap (pp) = quoted gross margin % − pricebook target gross margin %. Both are quote-dollar-weighted across scopes. Example 28% − 40% = −12 percentage points (over 10 points below). The bands are below −10, −10 to below −5, −5 to below 0, and 0 or above.',
+  band:'Uses the recorded pricebook guardrails. Quoted margin ≥ target is at or above target. Quoted margin below target and ≥ minimum is minimum to below target. Quoted margin below minimum is below minimum. Missing source margins produce an unavailable band.',
+  price:'Final quoted amount sums authoritative quote scopes, including recorded change orders. '+sizeBands,
+  base:'Base bid sums authoritative non-change-order quote amounts. The first quote snapshot is unavailable. '+sizeBands,
+  margin:'Quoted gross margin is the recorded margin percentage after discounts, weighted by quote dollars across scopes. Zero-dollar records carry the stored margin value and require review. '+marginBands,
+  target:'Target is the recorded pricebook target gross margin, weighted by quoted scope dollars. '+marginBands,
+  floor:'Minimum is the recorded pricebook floor margin, weighted by quoted scope dollars. '+marginBands,
+  labor:'Quoted labor value uses total_labor_amount, summed from the recorded labor field across authoritative scopes. The bands apply to that amount. Total quoted value is a separate field. The locked export has no internal labor-cost-only field. '+sizeBands,
+  cost:'Internal labor cost uses the labor_cost field supplied through the optional project-details export. The locked dataset has no separate internal labor-cost-only field. '+sizeBands,
+  share:'Labor share = recorded quoted labor amount ÷ final project quote × 100. Example $20K labor on a $50K quote = 40%. Zero-dollar quotes have unavailable shares. Values above 100% indicate an inconsistency requiring source review.',
+  crew:'Groups by recorded crew arrangement. W2 = employees, 1099 = contractors, Both = mixed crew. Blank entries require review.',
+  expense:'Total estimated expense sums recorded estimated expenses across authoritative scopes, potentially including change orders. It covers total estimated expenses. Separate internal labor costs require an additional export. '+sizeBands,
   scopes:'Each project appears under every historical recorded scope name. This may include scope names from prior revisions; authoritative scope counts are separate. Scope rows overlap and their dollars cannot be added.',
-  scopeCount:'Groups by the number of distinct work scopes recorded for a project.',
-  phase:'Groups by project phase supplied through the optional project-details CSV.',
-  days:'Maximum recorded quote-to-close duration across authoritative primary rows. '+timeBands+' This is a historical, post-outcome measure.',
-  prep:'Elapsed days to first quote. '+timeBands,
+  scopeCount:'Counts distinct work scopes in the audited project roll-up. Zero means no scope recorded. Historical scope labels may also include earlier revisions.',
+  phase:'Project phase at the time of quotation requires the phase field in the optional project-details export. Closing durations describe elapsed time, and phase information requires its own recorded field.',
+  days:'Uses the maximum recorded quote-to-close duration across authoritative primary scope rows. A first quote date is required to interpret the duration. '+timeBands+' These observed durations are available after closing.',
+  prep:'Elapsed days from opportunity creation to first quote (estimating turnaround). '+timeBands,
   revisions:'Groups by the number of historical clean scope rows per opportunity, including revisions, with five or more grouped together.',
-  volume:'Groups accounts by total bids in the locked portfolio: 1–4, 5–19 and 20+.',
-  customer:'Groups by the recorded customer account name.',
-  repeat:'Groups customers with one bid versus multiple bids in the locked portfolio.',
-  pricing:'Groups by Green, Yellow or Red customer pricing level from a supplemental CRM export.',
-  history:'Groups by the account’s full historical portfolio conversion; this is not a quote-time customer history measure.',
-  typical:'Groups customers by their average quote across the locked portfolio. '+sizeBands,
-  line:'Groups by recorded business line, such as single-family remodeling or new construction.',
+  volume:'Each Salesforce account is assigned to 1–4, 5–19 or 20+ closed opportunities across the full locked portfolio. Every opportunity inherits its account’s group. Customer counts and bid counts are shown separately.',
+  customer:'Groups by recorded Salesforce customer account name. Account-level business types and specialization tags are available in Customer Intelligence.',
+  repeat:'One-bid accounts have exactly one closed opportunity in the locked portfolio. Repeat accounts have two or more. Each row counts all opportunities belonging to that account group.',
+  pricing:'Uses Green, Yellow or Red pricing levels supplied in a supplemental CRM export and matched by account or opportunity ID. The locked records have no such pricing-level field.',
+  history:'Accounts with fewer than 10 bids form a separate group. For accounts with 10+ bids, compare the 95% Wilson interval for their win rate with the overall portfolio rate. Higher means the interval is entirely above it, lower means entirely below it, and no clear difference means it overlaps. This uses the full closed history.',
+  typical:'Each account’s typical quote = sum of its final quoted dollars ÷ its total closed opportunities across the locked portfolio, including records at $0. Every bid inherits that account’s size group. '+sizeBands,
+  line:'Groups the bid by Solid’s recorded business line, including single-family, multifamily, commercial and industrial work. New construction and remodeling are separate lines.',
   type:'Groups by recorded project type.',
   structure:'Groups by fixed-bid or hourly-bid structure. Missing or invalid values appear as Not recorded.',
   season:'Groups by first-quote season; winter covers November–March.',
   year:'Groups by first-quote calendar year. 2023 and 2026 are partial years.',
   month:'Groups by first-quote calendar month.'
 }
-const tableDescription = 'Each row counts the projects matching its group. Win and lost rates are the respective outcome counts ÷ total bids. Win value sums won quotes and lost value sums lost quotes. The red bar compares lost values across the table. Click a group name to see average bid sizes, calculations and recorded loss reasons.'
+const tableDescription = 'Each row counts matching closed Salesforce records. Rates use the recorded Won/Lost stages, including $0 quotes. Values sum recorded final quotes. The red bar compares lost quoted value. Select a group for calculations and source evidence.'
 const labels = {
   'T1 · $100K+':'$100K+', 'T2 · $50K to under $100K':'$50K to under $100K','T3 · Under $50K':'Under $50K',
   'Floor to Target':'Minimum to below target','Above Target':'At or above target','Below Floor':'Below minimum',
   'Demo':'Demolition', 'Unmatched':'Not recorded'
 }
 const plain = value=>labels[value]||value
-const millions = n=>'$'+(n/1e6).toFixed(1)+'M'
 const heading=(title,sub,icon)=>`<div class="step"><div><h2>${headingLabel(title,icon)}</h2>${sub?`<small>${sub}</small>`:''}</div></div>`
 const pills=(items,id)=>`<div class="tier-controls" id="${id}">${items.map(([label],i)=>`<button data-choice="${i}" aria-pressed="${i===0}">${esc(label)}</button>`).join('')}</div>`
 const kpiLabel=(title,icon,key)=>headingLabel(title,icon)+`<button type="button" class="sig-info" data-kpi-info="${key}" aria-label="View details for ${esc(title)}" title="View details">i</button>`
@@ -113,18 +112,25 @@ function explainKpi(key,rows){
     <p class="chart-caption">Source: the project-level Salesforce dataset, counting each opportunity once using its final Won or Lost outcome. Compact KPI values are rounded; dollar amounts in tables retain cents where present.</p>`)
 }
 
+function quoteCoverage(rows) {
+  const zeros=rows.filter(row=>row.amount===0)
+  const positive=stats(rows.filter(row=>row.amount>0))
+  const won=zeros.filter(row=>row.won).length
+  return `<div class="sigma-data-note"><b>Quote coverage</b><span>${num(zeros.length)} closed records have a $0 final quote (${num(won)} won · ${num(zeros.length-won)} lost). They count toward recorded outcome rates. Among ${num(positive.count)} records above $0, ${num(positive.wins)} were won (${pct(positive.rate,1)}). Dollar figures use final quotes.</span></div>`
+}
+
 function core(rows){
   const s=stats(rows)
   const total=s.won+s.lost
-  return heading('Bid outcomes by deal size','Compare the amount won and lost, conversion rates, and average bid sizes.','bars')+
+  return heading('Bid outcomes by deal size','Recorded closed opportunities, final quoted dollars and outcome conversion.','bars')+
     cards([
       [kpiLabel('Total quoted','money','total'),compactMoney(total),num(s.count)+' closed bids','','Sum of final quoted amounts for all won and lost projects.'],
       [kpiLabel('Win value','win','won'),compactMoney(s.won),num(s.wins)+' won bids','success','Sum of final quoted amounts for projects marked Won.'],
       [kpiLabel('Lost value','loss','lost'),compactMoney(s.lost),num(s.losses)+' lost bids','risk','Sum of final quoted amounts for projects marked Lost.'],
       [kpiLabel('Win rate (count)','percent','winRate'),pct(s.rate,1),pct(s.dollarRate,1)+' dollar win rate','success',`${num(s.wins)} ÷ ${num(s.count)} bids. Dollar win rate is ${compactMoney(s.won)} ÷ ${compactMoney(total)} quoted.`],
       [kpiLabel('Lost rate (count)','percent','lossRate'),pct(s.losses/s.count,1),pct(s.lost/total,1)+' dollar loss rate','risk',`${num(s.losses)} ÷ ${num(s.count)} bids. Dollar loss rate is ${compactMoney(s.lost)} ÷ ${compactMoney(total)} quoted.`]
-    ])+`<div class="core-grid">
-    ${panel(headingLabel('Average bid size','gavel'),chartNote('Total quoted dollars for each outcome divided by its number of projects. Bar lengths compare the two averages.')+miniBars([['Won',s.avgWon,money(s.avgWon),num(s.wins)+' bids'],['Lost',s.avgLost,money(s.avgLost),num(s.losses)+' bids']],'outcome'))}
+    ])+quoteCoverage(rows)+`<div class="core-grid">
+    ${panel(headingLabel('Average bid size','gavel'),chartNote('Final quoted dollars divided by all recorded projects of that outcome, including records at $0. Bar lengths compare the two averages.')+miniBars([['Won',s.avgWon,money(s.avgWon),num(s.wins)+' bids'],['Lost',s.avgLost,money(s.avgLost),num(s.losses)+' bids']],'outcome'))}
     <section class="card"><h3>${headingLabel('Win rate by deal size','bars')}</h3><p class="card-sub">Under $50K wins ${pct(groupBy(rows,'tier').find(g=>g.a.startsWith('T3')).rate,1)} of the time; $100K+ wins ${pct(groupBy(rows,'tier').find(g=>g.a.startsWith('T1')).rate,1)}.</p>
     ${chartNote(definitions.tier+' '+tableDescription)}<div id="sizes"></div></section></div>
     <div class="pair">
@@ -155,7 +161,7 @@ const missingFieldDetails = {
   scopes:['No work scope recorded','No historical work-scope name is available on these projects.'],
   scopeCount:['No work scope count recorded','The source has no distinct work scopes available for this group.'],
   phase:['Project phase unavailable','Project phase requires the optional project_details.csv export with phase and matching opportunity IDs. No matching phase value is available for these bids.'],
-  days:['Closing duration missing','The recorded quote-to-close duration is unavailable.'],
+  days:['Closing duration unavailable','The recorded quote-to-close duration requires a first quote date. A stored zero without a quote date cannot establish a same-day close.'],
   prep:['Quote preparation time missing','The elapsed time to the first quote is unavailable because the required dates or duration are missing.'],
   revisions:['Historical scope records missing','The source does not contain a usable historical scope record count.'],
   volume:['Customer bid count unavailable','The account-level count of closed bids is unavailable.'],
@@ -174,7 +180,7 @@ const missingFieldDetails = {
 
 function isMissingFactor(key, value) {
   return ['Not recorded','Unmatched','Unknown','Unassigned','Undated',null,undefined,''].includes(value) ||
-    (key==='scopeCount' && String(value)==='0')
+    (key==='scopeCount' && String(value)==='0') || value==='Dates out of order' || (key==='share' && value==='Above 100% · check quote')
 }
 
 function missingFactors(group, keys) {
@@ -188,6 +194,8 @@ function missingFactors(group, keys) {
       else if(key==='band' && group.rows.every(row=>row.floor==null)) label='Minimum margin missing'
     }
     if(key==='share' && group.rows.every(row=>row.amount===0)) label='$0 quote amount prevents labor share calculation'
+    if(value==='Dates out of order') { label='Recorded duration is negative'; detail='The stored duration is negative, indicating inconsistent date ordering. Review the source dates before interpreting this timing group.' }
+    if(key==='share' && value==='Above 100% · check quote') { label='Quoted labor exceeds total quote'; detail='The recorded labor amount is greater than the final quoted amount. Review these source records before using labor-share comparisons.' }
     return [{key,label,detail}]
   })
 }
@@ -219,7 +227,7 @@ function missingExplanation(group, fields, amounts) {
       const n=missingCount('labor')
       if(n) counts.push(`${num(n)} bids have no quoted labor value.`)
     }
-    if(key==='prep') {
+    if(key==='prep' || key==='days') {
       const n=missingCount('date')
       if(n) counts.push(`${num(n)} bids have no recorded first quote date.`)
     }
@@ -236,9 +244,10 @@ function missingExplanation(group, fields, amounts) {
   const wonNote=zeroWinValue ? `<p><b>Why win value is $0</b> All ${num(group.wins)} recorded wins have a final quoted amount of $0. The win rate remains ${pct(group.rate)} because it counts the recorded Won outcomes.</p>` : ''
   const lostNote=zeroLostValue ? `<p><b>Why lost value is $0</b> All ${num(group.losses)} recorded losses have a final quoted amount of $0. The loss rate still counts their recorded Lost outcomes.</p>` : ''
   const examples=[...zeroRows.filter(row=>row.won).slice(0,3),...zeroRows.filter(row=>!row.won).slice(0,3)]
+  const hasAnomaly=fields.some(field=>['Recorded duration is negative','Quoted labor exceeds total quote'].includes(field.label))
   return `<section class="evidence-callout sigma-missing-explanation">
-    <h3>${headingLabel(fields.length?'Why data is not recorded':'Why quoted value is $0','reasons')}</h3>
-    ${fields.length?`<p>These ${num(count)} bids have incomplete information for the selected factor${fields.length>1?'s':''}. Their final Won/Lost outcomes and recorded quote values remain included.</p>${fieldDetails}`:''}
+    <h3>${headingLabel(hasAnomaly?'Data quality review':fields.length?'Why data is not recorded':'Why quoted value is $0','reasons')}</h3>
+    ${fields.length?`<p>These ${num(count)} records ${hasAnomaly?'have inconsistent source values':'have incomplete information'} for the selected factor${fields.length>1?'s':''}. Their final Won/Lost outcomes and recorded quote values remain included.</p>${fieldDetails}`:''}
     <h4>Reconciliation of recorded outcomes</h4>
     <p>The outcomes come from the original Salesforce Won/Lost stage. Quoted amounts are separate source fields. A recorded outcome can exist with a $0 quote amount.</p>
     ${table(['Recorded outcome','Total records','At $0','Above $0','Quoted value'],[
@@ -254,9 +263,42 @@ function missingExplanation(group, fields, amounts) {
     </section>`
 }
 
+function factorContext(key, rows, unavailable) {
+  const withQuote=rows.filter(row=>row.amount>0)
+  const notes=[]
+  if(['labor','share','crew','expense'].includes(key) && unavailable.has('cost')) notes.push('Internal labor-cost-only data is unavailable. The analysis guide interprets the recorded labor total as quoted labor value. The source lineage describes it as estimated labor total, so confirm the field definition with Salesforce before using it as a cost measure.')
+  if(key==='labor' || key==='share') {
+    const zeroLabor=withQuote.filter(row=>row.labor===0).length
+    const overQuote=withQuote.filter(row=>row.labor>row.amount).length
+    notes.push(`${num(zeroLabor)} positive-quote records have $0 labor. ${num(overQuote)} have labor above the final quote and require review.`)
+    const example=rows.find(row=>row.amount>=50000&&row.labor>=25000&&row.labor<50000)
+    if(key==='labor' && example) notes.push(`Recorded example — ${example.name}, ${money(example.amount)} total quote and ${money(example.labor)} labor, in the $25K–under $50K labor band.`)
+  }
+  if(key==='margin') notes.push(`${num(rows.filter(row=>row.amount===0).length)} $0 quote records carry stored quoted margins. These values require source review.`)
+  if(key==='floor') notes.push(`${num(rows.filter(row=>row.target==null && row.floor===0).length)} records have a missing target and a stored minimum margin of 0%.`)
+  if(key==='band') notes.push(`${num(rows.filter(row=>row.target!=null && row.floor>row.target).length)} records have minimum margin above target. The source margin bands are retained.`)
+  if(['days','prep','revisions'].includes(key) && unavailable.has('phase')) notes.push('Project phase is unavailable. These timing and record-count metrics are separate historical fields.')
+  if(key==='days') notes.push(`${num(rows.filter(row=>!row.date).length)} records lack a first quote date and are grouped as Not recorded. ${num(rows.filter(row=>row.date && row.days<0).length)} dated records have negative closing durations.`)
+  if(key==='prep') notes.push(`${num(rows.filter(row=>row.prep!=null&&row.prep<0).length)} records have negative preparation durations.`)
+  return notes.length?`<p class="sigma-factor-note">${esc(notes.join(' '))}</p>`:''
+}
+
+function factorExample(group, keys) {
+  const examples=[]
+  if(keys.includes('gap') || keys.includes('band')) {
+    const row=group.rows.find(row=>row.gap!=null && row.margin!=null && row.target!=null && Math.abs(row.margin-row.target-row.gap)<.00001)
+    if(row) examples.push(`<p><b>Recorded margin example.</b> <button class="project-link" data-project="${row.id}">${esc(row.name || 'Project')}</button> · ${row.margin.toFixed(4)}% quoted − ${row.target.toFixed(4)}% target = ${row.gap.toFixed(4)} percentage points.</p>`)
+  }
+  if(keys.includes('labor') || keys.includes('share')) {
+    const row=group.rows.find(row=>row.amount>0 && row.labor!=null)
+    if(row) examples.push(`<p><b>Recorded labor example.</b> <button class="project-link" data-project="${row.id}">${esc(row.name || 'Project')}</button> · ${money(row.labor)} quoted labor and ${money(row.amount)} final quote (${pct(row.labor/row.amount,1)} labor share).</p>`)
+  }
+  return examples.length?`<div class="sigma-factor-example">${examples.join('')}</div>`:''
+}
+
 function showTable(id,groups,rows,keys,initial='lost'){
   const box=$(id)
-  const columns=[['group','Group'],['count','Total Bids'],['rate','Win Rate'],['lostRate','Lost Rate'],['won','Win Value'],['lost','Lost Value']]
+  const columns=[['group',keys.length===1?option(keys[0])[1]:'Group'],['count','Total Bids'],['rate','Win Rate'],['lostRate','Lost Rate'],['won','Win Value'],['lost','Lost Value']]
   let key=initial,dir=-1
   const max=Math.max(1,...groups.map(g=>g.lost))
   for(const g of groups){
@@ -275,6 +317,7 @@ function showTable(id,groups,rows,keys,initial='lost'){
           const value=index?g.b:g.a
           return isMissingFactor(dimension,value)?`<span class="sigma-missing-pill">${esc(plain(value))}</span>`:esc(plain(value))
         }).join(' · ')
+        const customerNote=keys.some(dimension=>['volume','repeat','history','typical','customer','pricing'].includes(dimension))?`<small class="sigma-account-count">${num(new Set(g.rows.map(row=>row.customer)).size)} customer accounts</small>`:''
         const missingNote=g.missing.length?`<small class="sigma-missing-note">${esc(g.missing.map(field=>field.label).join(' · '))}</small>`:''
         const zeroTotal=g.quoteAmounts.zeroWon+g.quoteAmounts.zeroLost
         const positiveTotal=g.quoteAmounts.positiveWon+g.quoteAmounts.positiveLost
@@ -283,7 +326,7 @@ function showTable(id,groups,rows,keys,initial='lost'){
           if(g.missing.length && zeroTotal) return `<small class="sigma-zero-note">${num(total)} ${outcome} records<br>${num(zero)} at $0 · ${num(positive)} above $0</small>`
           return zero && value===0?`<small class="sigma-zero-note">${num(zero)} ${outcome} records at $0</small>`:''
         }
-        return [`<button class="explain-label" data-explain-row="${i}" aria-label="Explain ${esc(g.group)}" title="${g.missing.length?'View missing data details':'View explanation'}">${groupLabel}<span class="explain-cue" aria-hidden="true">↗</span>${missingNote}</button>`,num(g.count)+countNote,pct(g.rate),pct(g.lostRate),`<span class="good">${money(g.won)}</span>${valueNote('won',g.wins,g.quoteAmounts.zeroWon,g.quoteAmounts.positiveWon,g.won)}`,money(g.lost)+valueNote('lost',g.losses,g.quoteAmounts.zeroLost,g.quoteAmounts.positiveLost,g.lost)+track(100*g.lost/max)]
+        return [`<button class="explain-label" data-explain-row="${i}" aria-label="Explain ${esc(g.group)}" title="${g.missing.length?'View missing data details':'View explanation'}">${groupLabel}<span class="explain-cue" aria-hidden="true">↗</span>${missingNote}${customerNote}</button>`,num(g.count)+countNote,pct(g.rate),pct(g.lostRate),`<span class="good">${money(g.won)}</span>${valueNote('won',g.wins,g.quoteAmounts.zeroWon,g.quoteAmounts.positiveWon,g.won)}`,money(g.lost)+valueNote('lost',g.losses,g.quoteAmounts.zeroLost,g.quoteAmounts.positiveLost,g.lost)+track(100*g.lost/max)]
       }),'sig-table')
     box.querySelector('.sig-table').classList.toggle('sigma-short-table',sorted.length<=5)
     box.querySelectorAll('[data-explain-row]').forEach(button=>{
@@ -291,7 +334,7 @@ function showTable(id,groups,rows,keys,initial='lost'){
       if(group.missing.length) button.closest('tr').classList.add('sigma-missing-row')
       button.onclick=()=>{
         const membership=keys.map((dimension,i)=>option(dimension)[1]+' = '+plain(i?group.b:group.a)).join(' and ')+'. '+keys.map(dimension=>definitions[dimension]).join(' ')
-        explainGroup(group.group,group.rows,rows,membership,missingExplanation(group,group.missing,group.quoteAmounts))
+        explainGroup(group.group,group.rows,rows,membership,missingExplanation(group,group.missing,group.quoteAmounts)+factorExample(group,keys))
       }
     })
     if(key) box.querySelector('[data-key="'+key+'"]').parentNode.setAttribute('aria-sort',dir===1?'ascending':'descending')
@@ -328,10 +371,10 @@ function actionPlan(rows,reasons){
   const actions=[
     ['Check $50K+ bids before estimating','Confirm the budget, decision maker and award date before committing estimating hours.',`Bids of $50K+ accounted for ${pct(large.lost/portfolio.lost,1)} of portfolio lost value. Within those large bids, ${num(largeStalled.losses)} stalled projects represented ${compactMoney(largeStalled.lost)} in lost quotes. Earlier qualification can help identify bids that are unlikely to progress.`],
     ['Offer tiered scope options','Price essential work and optional upgrades separately so the buyer can stay within budget.',`Price or budget reasons were recorded on ${num(reasons[1].projects.length)} lost projects with ${compactMoney(reasons[1].value)} in combined quoted value. Separate scope options give customers more flexibility to fit their budget.`],
-    ['Review repeat-customer history','Prioritize large bids from returning customers with a record of awarding Solid similar work.',`Solid won ${num(repeat.wins)} of ${num(repeat.count)} large bids (${pct(repeat.rate,1)}) from customers with multiple bids in the dataset, compared with ${num(single.wins)} of ${num(single.count)} (${pct(single.rate,1)}) for one-bid customers. This historical comparison supports reviewing customer history when prioritizing bids.`]
+    ['Review repeat-customer history','Review previous awards, relationship history and comparable project scopes before estimating large bids.',`Solid won ${num(repeat.wins)} of ${num(repeat.count)} large bids (${pct(repeat.rate,1)}) from customers with multiple bids in the dataset, compared with ${num(single.wins)} of ${num(single.count)} (${pct(single.rate,1)}) for one-bid customers. This historical comparison supports reviewing customer history when prioritizing bids.`]
   ]
-  return heading('Loss drivers and actions to increase won value','Sales teams recorded these reasons. Each bid counts once per reason and may appear in several bars.','target')+
-    pair(panel(headingLabel('Three tracked loss-reason groups','reasons'),chartNote('Each bar sums the full quoted amount of lost projects tagged with a matching reason. Click a reason to inspect its calculations and projects.')+reasons.map((reason,i)=>`<div class="reason-row"><div class="spread"><button class="explain-label" data-reason="${i}" title="View supporting projects" aria-label="Explain ${esc(reason.label)}">${esc(reason.label)}<span class="explain-cue" aria-hidden="true">↗</span></button><b>${millions(reason.value)}</b></div>${track(100*reason.value/Math.max(1,...reasons.map(r=>r.value)),'coral',i*60)}<p class="reason-description">${reason.description} <strong>${num(reason.projects.length)} lost bids · ${pct(reason.value/portfolio.lost,1)} of lost quote value.</strong></p></div>`).join(''),'sig-reasons'),
+  return heading('Loss drivers and actions to increase won value','Documented CRM loss reasons and proposed commercial actions. Each project can carry several reason tags.','target')+
+    pair(panel(headingLabel('Three tracked loss-reason groups','reasons'),chartNote('Each bar sums the full quoted amount of lost projects tagged with a matching reason. Click a reason to inspect its calculations and projects.')+reasons.map((reason,i)=>`<div class="reason-row"><div class="spread"><button class="explain-label" data-reason="${i}" title="View supporting projects" aria-label="Explain ${esc(reason.label)}">${esc(reason.label)}<span class="explain-cue" aria-hidden="true">↗</span></button><b>${compactMoney(reason.value)}</b></div>${track(100*reason.value/Math.max(1,...reasons.map(r=>r.value)),'coral',i*60)}<p class="reason-description">${reason.description} <strong>${num(reason.projects.length)} lost bids · ${pct(reason.value/portfolio.lost,1)} of lost quote value.</strong></p></div>`).join(''),'sig-reasons'),
       panel(headingLabel('Actions to raise the amount won','target'),actions.map(([title,body,evidence])=>`<div class="sig-action"><b>${title}</b><div>${body}</div><p class="action-evidence"><strong>Why this action</strong> ${evidence}</p></div>`).join('')))
 }
 
@@ -343,18 +386,18 @@ export function sigma({rows,supplements}){
     ['Business Line + Project Size','line','tier'],
     unavailable.has('cost') ?
       ['Price/Margin + Quoted Labor Value','gap','labor'] :
-      ['Price/Margin + Labor Cost','gap','cost'],
+      ['Price/Margin + Internal Labor Cost','gap','cost'],
     unavailable.has('phase') ?
-      ['Customer Group + Days to Decision','repeat','days'] :
+      ['Customer Group + Close Timing','repeat','days'] :
       ['Customer Group + Phase','repeat','phase']
   ]
   const reasons=recordedReasons(rows)
   const options=[...new Set([...factors.flatMap(f=>f.slice(1)),...Object.keys(dimensions)])].map(option)
   $('#page').innerHTML=`<div class="sigma">
     ${core(rows)}
-    ${heading('Individual factor analysis','Analyze sales team, price, labor cost, scope, phase, customers and customer groups, and business line.','factors')}
+    ${heading('Individual factor analysis','Compare recorded sales assignments, price and margin, quoted labor, crews, scopes, timing, customer groups and business lines.','factors')}
     ${panel(headingLabel('Driver Scorecard','factors'),chartNote(tableDescription)+pills(factors,'scorePills')+'<div class="sig-tools"><strong id="finding" aria-live="polite"></strong><div id="measure"></div></div><div id="score-description"></div><div id="scores"></div>')}
-    ${heading('Combined factor analysis','Compare deal outcomes and values across combinations of two factors.','compare')}
+    ${heading('Combined factor analysis','Compare closed outcomes and quoted values using two recorded factors.','compare')}
     ${panel(headingLabel('Two-Factor Comparison','compare'),chartNote('Projects are grouped by both selected drivers simultaneously. '+tableDescription)+pills(presets,'comboPills')+'<div class="inputs">'+field('First driver','primary',options)+field('Second driver','secondary',options)+'<label>Search<input id="groupSearch" type="search" placeholder="Filter rows…"></label></div><p id="comparison" aria-live="polite"></p><div id="combo-description"></div><div id="combined"></div>')}
     ${actionPlan(rows,reasons)}</div>`
   $('#page').querySelectorAll('[data-kpi-info]').forEach(button=>{
@@ -372,7 +415,7 @@ export function sigma({rows,supplements}){
     const sub=rows.filter(r=>r.tier===t&&!r.won)
     return {label:t==='T1'?'T1 · $100K+':t==='T2'?'T2 · $50K–under $100K':'T3 · Under $50K',value:sub.reduce((s,r)=>s+r.amount,0),color:tierColors[t],extra:`${num(sub.length)} lost bids`}
   })
-  $('#sig-donut').innerHTML=donutChart(tierLoss,{centerTop:millions(tierLoss.reduce((sum,t)=>sum+t.value,0)),centerSub:'Lost value',size:230,formatVal:money})
+  $('#sig-donut').innerHTML=donutChart(tierLoss,{centerTop:compactMoney(tierLoss.reduce((sum,t)=>sum+t.value,0)),centerSub:'Lost value',size:230,formatVal:money})
   const qMap=new Map()
   for(const r of rows){
     if(!r.date||r.date.length<7) continue
@@ -411,20 +454,19 @@ export function sigma({rows,supplements}){
     const recorded=groups.filter(g=>!isMissingFactor(key,g.a))
     const featured={
       gap:['Over 10 points below'],
-      scopes:['Windows'],
-      labor:['$100K+'],
+            labor:['$100K+'],
       days:['31–60 days'],
       volume:['20+ bids','1–4 bids']
     }[key]
     const selected=featured ? featured.map(label=>recorded.find(g=>g.a===label)).filter(Boolean) :
-      recorded.slice(0,['sales','line'].includes(key)?2:1)
+      recorded.slice(0,['sales','line','scopes'].includes(key)?2:1)
     const describe=g=>{
       const label=plain(g.a)
       const subject={
         gap:label==='Over 10 points below'?'Bids over 10 percentage points below target margin':label,
         scopes:'Bids including '+label,
         labor:'Bids with '+label+' in quoted labor',
-        days:'Bids closed in '+label,
+        days:'Bids with a recorded close duration of '+label,
         volume:'Customers with '+label
       }[key] || label
       return `${subject} accounted for ${compactMoney(g.lost)} in lost bids and had a ${pct(g.rate,1)} win rate.`
@@ -435,7 +477,7 @@ export function sigma({rows,supplements}){
       if(g.avgWon!=null&&g.avgLost!=null) finding+=` Average won bid was ${money(g.avgWon)} and average lost bid was ${money(g.avgLost)}.`
     }
     $('#finding').textContent=finding || option(key)[1]+' is unavailable in the current dataset.'
-    $('#score-description').innerHTML=chartNote(esc(definitions[key])+' Highlighted groups have missing or unavailable factor data. Select a group to see the reason.')
+    $('#score-description').innerHTML=chartNote(esc(definitions[key])+(groups.some(g=>isMissingFactor(key,g.a))?' Highlighted groups identify missing or inconsistent source data.':''))+factorContext(key,rows,unavailable)
     showTable('#scores',groups,rows,[key])
   }
   function selectScore(i){
@@ -464,11 +506,11 @@ export function sigma({rows,supplements}){
     groups=groupBy(rows,a,b)
     const keys=[a,b]
     const notes=keys.map(k=>option(k)[1]+'. '+definitions[k])
-    if(keys.includes('labor')&&unavailable.has('cost')) notes.push('Internal labor cost is unavailable. Quoted labor value measures the amount charged to the customer.')
-    if(keys.includes('days')&&unavailable.has('phase')) notes.push('Project phase is unavailable. Days to decision measures the elapsed time between quote and closing decision.')
-    $('#combo-description').innerHTML=chartNote(esc(notes.join(' ')))
+    if(keys.includes('labor')&&unavailable.has('cost')) notes.push('Internal labor cost is unavailable in the locked export. Quoted labor value is the recorded customer-facing labor amount.')
+    if(keys.includes('days')&&unavailable.has('phase')) notes.push('Project phase is unavailable in the locked export. Close timing measures the recorded duration after quotation.')
+    $('#combo-description').innerHTML=chartNote(esc(notes.join(' ')))+[...new Set(keys.map(key=>factorContext(key,rows,unavailable)))].join('')
     const blank=keys.find(k=>unavailable.has(k))
-    const alternatives={cost:['labor','Compare quoted labor value'],phase:['days','Compare days to decision'],pricing:['volume','Compare customer bid counts']}
+    const alternatives={cost:['labor','Compare quoted labor value'],phase:['days','Compare recorded close timing'],pricing:['volume','Compare customer bid counts']}
     const note=$('#comparison')
     const top=groups.reduce((best,g)=>!best||g.lost>best.lost?g:best,null)
     note.textContent=blank ? option(blank)[1]+' is unavailable in the current dataset. ' :

@@ -107,9 +107,9 @@ Sigma answers: **"Why are lost bids bigger?"** (source code: `dist/sigma.js`).
 - 7 category pills controlling the `Group by` dropdown (`explorer.js` `groupBy` logic):
   1. **Sales Team:** `sales`, `estimator`, `owner`
   2. **Price & Margin:** `gap`, `band`, `tier`, `price`, `margin`, `target`, `floor`, `base`
-  3. **Labor Cost:** `labor`, `cost`, `share`, `crew`, `expense` *(note: `cost` requires an optional external CSV — defaults to `labor` note)*
+  3. **Labor & Crew:** `labor` is the recorded quoted labor amount, `cost` is internal labor cost from an optional external CSV, `share` is quoted labor ÷ final quote, `crew` is recorded staffing arrangement, and `expense` is total estimated expense. The source lineage calls the raw labor field estimated labor total. Confirm its definition before treating the field as internal cost.
   4. **Scope:** `scopes`, `scopeCount` *(overlapping — a project with 3 scopes counts in all 3 rows!)*
-  5. **Phase:** `phase`, `days`, `prep`, `revisions` *(note: `phase` is absent from locked export, so it defaults to `days`)*
+  5. **Phase & Timing:** `phase` is absent from the locked export, `days` is recorded quote-to-close duration, `prep` is elapsed time from creation to first quote, and `revisions` counts historical scope records. A closing duration requires a recorded first quote date. The 532 undated records have stored duration zero and are grouped as Not recorded.
   6. **Customer & Group:** `volume`, `customer`, `repeat`, `pricing`, `history`, `typical` *(`pricing` requires optional CSV)*
   7. **Business Line:** `line`, `type`, `structure`
 - **Curated findings shown in the banner** (verified against `dashboard_data.json`):
@@ -122,7 +122,7 @@ Sigma answers: **"Why are lost bids bigger?"** (source code: `dist/sigma.js`).
   - Customer volume `20+ bids`: **`48.05%`** win rate (1,638 bids) vs. `1–4 bids`: **`26.08%`** (602 bids).
 
 ### Step 3 — Two-Factor Comparison
-- Combines any two dimensions simultaneously with presets, search filter, and sortable table. The presets are *Business Line + Project Size*, *Price/Margin + Quoted Labor Value*, and *Customer Group + Days to Decision* when the optional internal labor cost and project phase fields are unavailable. When those fields are supplied, the corresponding presets use them directly.
+- Combines any two dimensions simultaneously with presets, search filter, and sortable table. The presets are *Business Line + Project Size*, *Price/Margin + Quoted Labor Value*, and *Customer Group + Close Timing* when the optional internal labor cost and project phase fields are unavailable. When those fields are supplied, the corresponding presets use them directly.
 - Default preset (`SF New Construction` × `T1 $100K+`): **`$20.36M`** in lost bids (152 bids, 16.4% win rate).
 - Optional fields (`cost`, `phase`, `pricing`) show a fallback button switching to `labor`, `days`, or `volume` when no supplemental CSV is loaded.
 
@@ -221,7 +221,7 @@ Every project in `dist/data/dashboard_data.json` → `rows`:
 | `type` | `project_type` | `Solid_LLC_Project_Type__c` | pre-bid | Detailed construction type (`735` missing). |
 | `crew` | `resource_type_final` | `Final_RT` | pre-bid | `W2` (Employees), `1099` (Contractors), `Both` (Mixed crew); `307` missing. |
 | `structure` | `record_type_name` | `Recordtype_Name` | pre-bid | `FB` (Fixed bid) or `HB` (Hourly bid). **See anomaly below (1 row).** |
-| `revisions` | `quote_revision_count` | derived | historical | Number of quote versions recorded (can reflect later revisions). |
+| `revisions` | `quote_revision_count` | derived | historical | Count of historical clean scope rows, including revisions. |
 | `scopeCount` | `distinct_scope_count` | `nunique(scope_name)` | pre-bid | Distinct trade scopes on the project. |
 | `target` | `weighted_target_margin_pct` | pricebook target margin | pre-bid | Dollar-weighted target gross margin % (`320` missing). |
 | `floor` | `weighted_floor_margin_pct` | pricebook floor margin | pre-bid | Dollar-weighted minimum (floor) gross margin %. |
@@ -249,7 +249,7 @@ Every project in `dist/data/dashboard_data.json` → `rows`:
 - **Timing (`prep`, `days`):** `Dates out of order` (`< 0`), `Same day` (`0`), `1–7 days`, `8–30 days`, `31–60 days`, `61–90 days`, `Over 90 days`
 - **Labor share (`labor / amount`):** `Under 50%`, `50% to under 75%`, `75% to under 100%`, `100%`, `Above 100% · check quote` (zero-dollar quotes = `Not recorded`)
 - **Customer bid count (`volume`):** `1–4 bids`, `5–19 bids`, `20+ bids`
-- **Quote versions (`revisions`):** `0`–`4`, `5 or more`
+- **Historical scope records (`revisions`):** recorded clean scope-row count, including revisions, with `5 or more` grouped together
 
 ---
 
@@ -261,7 +261,7 @@ Every project in `dist/data/dashboard_data.json` → `rows`:
 4. **Historical rollup / post-outcome fields.** `amount`, `labor`, `expense`, `revisions`, and `customerBids`/`customerAverage` reflect the locked project roll-up across all closed bids (732 projects contain change orders). `days` (`turnaround_quote_to_close_days`) and `lossReasons` are strictly **post-outcome** fields.
 5. **Zero-dollar quotes (`306` projects).** Retained in bid counts and count win rates; contribute `$0` to dollar metrics and have no labor share.
 6. **Missing values in the locked dataset:** `type` (`735`), `date` / `prep` / `season=Undated` (`532`), `lossReasons=No reason recorded` among lost bids (`445`), `target` / `gap` / `band` (`320`), `crew` (`307`), `scopes` (`305`).
-7. **Corrupted `structure` value (1 row).** `West Residence` has `structure = "Fhttps://github.com/vijay-1806/Solid-LLCB"` instead of `"FB"` in the locked dataset (`3,245` `FB`, `245` `HB`, `1` corrupted). Do not treat that as a separate bid type.
+7. **Bid structure.** The authenticity audit corrected the corrupted `West Residence` label to `FB`. The audited bundle contains 3,246 fixed-bid and 245 hourly-bid records.
 8. **Scope preview cap in Project Detail modal.** **33 projects** have more than 30 scope rows (`scope_rows > 30`); `dist/data/evidence/*.json` keeps the total `scope_rows` count and displays the first **30** rows.
 9. **Optional CRM fields not in the locked dataset.** Project `phase`, internal `labor_cost`, and `Customer Pricing Level (Green / Yellow / Red)` are absent from the locked exports. They show as `Not recorded` unless supplied via local CSV files when running `server.py`.
 10. **Partial years in quarterly trends.** `2023` starts `2023-03-16` and `2026` runs through `2026-12-01`.
