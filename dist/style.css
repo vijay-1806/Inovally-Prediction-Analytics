@@ -4407,3 +4407,14 @@ body[data-route="alpha"] .alpha-network-card > .chart-caption { display:block; m
 @media(prefers-reduced-motion:reduce) {
   body[data-route="alpha"] :is(.alpha-network-link,.alpha-network-node,.alpha-spotlight-project) { transition:none; }
 }
+/* Missing factor evidence in Sigma's individual and combined tables. */
+.sigma-missing-row > td { background:var(--amber-soft); }
+.sigma-missing-row:hover > td { background:var(--amber-soft); }
+.sigma-missing-pill { display:inline-block; border:1px solid var(--amber-border); color:var(--amber-text); background:var(--amber-soft); padding:3px 7px; border-radius:6px; font-weight:650; }
+.sigma-missing-note, .sigma-zero-note { display:block; color:var(--amber-text); font-size:var(--text-micro); line-height:1.4; margin-top:4px; white-space:normal; font-weight:400; }
+.sigma-missing-explanation { margin:12px 0 18px; }
+.sigma-missing-explanation h3 { margin:0 0 8px; }
+.sigma-missing-explanation h4 { margin:15px 0 7px; }
+.sigma-missing-explanation p + p, .sigma-missing-field { margin-top:10px; }
+.sigma-missing-field { padding-top:9px; border-top:1px solid var(--amber-border); }
+.sigma-missing-explanation .scroll { background:var(--surface); }

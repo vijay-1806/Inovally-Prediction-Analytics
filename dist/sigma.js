@@ -133,6 +133,113 @@ function core(rows){
     </div>`
 }
 
+// A missing factor is a data-availability group. Keep its recorded outcomes
+// and quote totals intact and explain the field that prevented classification.
+const missingFieldDetails = {
+  sales:['Salesperson not supplied','The recorded salesperson field is blank or unassigned for these bids.'],
+  estimator:['Estimator not assigned','These opportunities have no recorded assigned estimator.'],
+  owner:['Project owner not supplied','The Salesforce opportunity owner is blank or unassigned.'],
+  tier:['Deal-size tier unavailable','A usable quoted amount and derived deal-size tier are required.'],
+  price:['Final quote amount unavailable','The final quoted amount is missing from the project record.'],
+  base:['Base bid amount unavailable','The non-change-order bid amount is missing from the project record.'],
+  gap:['Margin comparison unavailable','The comparison requires a quoted gross margin and a target gross margin.'],
+  band:['Margin tier unavailable','The recorded margin tier requires quoted, target and minimum gross margins.'],
+  margin:['Quoted margin missing','The project-level quoted gross margin is missing.'],
+  target:['Target margin missing','The project has no recorded target gross margin, so the target cannot be evaluated.'],
+  floor:['Minimum margin missing','The project has no recorded minimum gross margin.'],
+  labor:['Quoted labor value missing','The customer-facing quoted labor amount is unavailable for these bids.'],
+  cost:['Internal labor cost unavailable','Internal labor cost requires the optional project_details.csv export with labor_cost and matching opportunity IDs. No matching cost value is available for these bids.'],
+  share:['Labor share unavailable','Labor share requires a recorded labor value and a nonzero final quoted amount.'],
+  crew:['Crew type missing','The source has no usable employee, contractor or mixed-crew classification for these bids.'],
+  expense:['Estimated expense missing','No total estimated expense is recorded for these bids.'],
+  scopes:['No work scope recorded','No historical work-scope name is available on these projects.'],
+  scopeCount:['No work scope count recorded','The source has no distinct work scopes available for this group.'],
+  phase:['Project phase unavailable','Project phase requires the optional project_details.csv export with phase and matching opportunity IDs. No matching phase value is available for these bids.'],
+  days:['Closing duration missing','The recorded quote-to-close duration is unavailable.'],
+  prep:['Quote preparation time missing','The elapsed time to the first quote is unavailable because the required dates or duration are missing.'],
+  revisions:['Historical scope records missing','The source does not contain a usable historical scope record count.'],
+  volume:['Customer bid count unavailable','The account-level count of closed bids is unavailable.'],
+  customer:['Customer name missing','No usable customer account name is recorded.'],
+  repeat:['Customer relationship unavailable','The record lacks the account-level bid history needed to group one-bid and repeat customers.'],
+  pricing:['Customer pricing tier unavailable','Green, Yellow or Red pricing levels require the optional customer_pricing.csv export. No matching pricing level is available for these bids.'],
+  history:['Historical customer conversion unavailable','The account-level historical conversion group is unavailable.'],
+  typical:['Customer average quote unavailable','The account-level average quoted value is missing.'],
+  line:['Business line missing','The project business-line classification is unavailable.'],
+  type:['Project type missing','The detailed construction project type is blank in these project records.'],
+  structure:['Bid structure unavailable','The recorded structure is blank or cannot be classified as fixed bid or hourly bid.'],
+  season:['First quote date missing','The first quote date is missing, so the quote season cannot be determined.'],
+  year:['First quote date missing','The first quote date is missing, so the quote year cannot be determined.'],
+  month:['First quote date missing','The first quote date is missing, so the quote month cannot be determined.']
+}
+
+function isMissingFactor(key, value) {
+  return ['Not recorded','Unmatched','Unknown','Unassigned','Undated',null,undefined,''].includes(value) ||
+    (key==='scopeCount' && String(value)==='0')
+}
+
+function missingFactors(group, keys) {
+  return keys.flatMap((key,index)=>{
+    const value=index?group.b:group.a
+    if(!isMissingFactor(key,value)) return []
+    let [label,detail]=missingFieldDetails[key] || ['Source field unavailable','The source does not contain a usable value for this grouping.']
+    if(['gap','band'].includes(key)) {
+      if(group.rows.every(row=>row.target==null)) label='Target margin missing'
+      else if(group.rows.every(row=>row.margin==null)) label='Quoted margin missing'
+      else if(key==='band' && group.rows.every(row=>row.floor==null)) label='Minimum margin missing'
+    }
+    if(key==='share' && group.rows.every(row=>row.amount===0)) label='$0 quote amount prevents labor share calculation'
+    return [{key,label,detail}]
+  })
+}
+
+function zeroQuoteCounts(rows) {
+  const zero=rows.filter(row=>row.amount===0)
+  const won=zero.filter(row=>row.won).length
+  return {won,lost:zero.length-won}
+}
+
+function missingExplanation(group, fields, zero) {
+  const zeroWinValue=group.wins>0 && zero.won===group.wins
+  const zeroLostValue=group.losses>0 && zero.lost===group.losses
+  if(!fields.length && !zeroWinValue && !zeroLostValue) return ''
+  const count=group.rows.length
+  const fieldDetails=fields.map(({key,label,detail})=>{
+    const missingCount=key=>group.rows.filter(row=>row[key]==null || row[key]==='').length
+    const counts=[]
+    if(['gap','band'].includes(key)) {
+      for(const [field,name] of [['target','target margin'],['margin','quoted margin'],...(key==='band'?[['floor','minimum margin']]:[])]) {
+        const n=missingCount(field)
+        if(n) counts.push(`${num(n)} of ${num(count)} bids have no recorded ${name}.`)
+      }
+    }
+    if(key==='share') {
+      if(zero.won+zero.lost) counts.push(`${num(zero.won+zero.lost)} bids have a final quote of $0.`)
+      const n=missingCount('labor')
+      if(n) counts.push(`${num(n)} bids have no quoted labor value.`)
+    }
+    if(key==='prep') {
+      const n=missingCount('date')
+      if(n) counts.push(`${num(n)} bids have no recorded first quote date.`)
+    }
+    return `<div class="sigma-missing-field"><b>${esc(option(key)[1])} · ${esc(label)}</b><p>${esc(detail)} ${esc(counts.join(' '))}</p></div>`
+  }).join('')
+  const zeroWins=group.rows.filter(row=>row.won && row.amount===0)
+  const zeroWinsWithoutDate=zeroWins.filter(row=>!row.date).length
+  const wonNote=zeroWinValue ? `<p><b>Why win value is $0</b> All ${num(group.wins)} recorded wins have a final quoted amount of $0. ${zeroWinsWithoutDate?`${num(zeroWinsWithoutDate)} of these wins also have no first quote date. `:''}The win rate remains ${pct(group.rate)} because it counts the recorded Won outcomes.</p>` : ''
+  const lostNote=zeroLostValue ? `<p><b>Why lost value is $0</b> All ${num(group.losses)} recorded losses have a final quoted amount of $0. The loss rate still counts their recorded Lost outcomes.</p>` : ''
+  const examples=[...group.rows.filter(row=>row.won).sort((a,b)=>a.amount-b.amount).slice(0,3),...group.rows.filter(row=>!row.won).sort((a,b)=>b.amount-a.amount).slice(0,3)]
+  return `<section class="evidence-callout sigma-missing-explanation">
+    <h3>${headingLabel(fields.length?'Why data is not recorded':'Why quoted value is $0','reasons')}</h3>
+    ${fields.length?`<p>These ${num(count)} bids have incomplete information for the selected factor${fields.length>1?'s':''}. Their final Won/Lost outcomes and recorded quote values remain included.</p>${fieldDetails}`:''}
+    <h4>Recorded values and outcomes</h4>
+    ${table(['Outcome','Bids','Bids at $0','Quoted value'],[['Won',num(group.wins),num(zero.won),money(group.won)],['Lost',num(group.losses),num(zero.lost),money(group.lost)]],'explanation-table sigma-missing-values')}
+    ${wonNote}${lostNote}
+    <p>Zero-value bids contribute $0 to quoted value. Check the source quote records to establish why amounts or fields are missing.</p>
+    <h4>Example source records</h4>
+    ${table(['Project','Outcome','Final quote','First quote date'],examples.map(row=>[`<button class="project-link" data-project="${row.id}">${esc(row.name || 'Unnamed project')}</button>`,row.won?'Won':'Lost',money(row.amount),esc(row.date || 'Not recorded')]),'explanation-table')}
+    </section>`
+}
+
 function showTable(id,groups,rows,keys,initial='lost'){
   const box=$(id)
   const columns=[['group','Group'],['count','Total Bids'],['rate','Win Rate'],['lostRate','Lost Rate'],['won','Win Value'],['lost','Lost Value']]
@@ -141,18 +248,29 @@ function showTable(id,groups,rows,keys,initial='lost'){
   for(const g of groups){
     g.group=[plain(g.a),plain(g.b)].filter(Boolean).join(' · ')
     g.lostRate=g.losses/g.count
+    g.missing=missingFactors(g,keys)
+    g.zeroQuotes=zeroQuoteCounts(g.rows)
   }
   function draw(){
     const sorted=[...groups]
     if(key) sorted.sort((a,b)=>a[key]==null||b[key]==null ? Number(a[key]==null)-Number(b[key]==null) :
       dir*(key==='group'?a.group.localeCompare(b.group):a[key]-b[key]))
     box.innerHTML=table(columns.map(([k,title])=>`<button data-key="${k}" aria-label="Sort by ${title}" title="Sort by ${title}">${title}</button>`),
-      sorted.map((g,i)=>[`<button class="explain-label" data-explain-row="${i}" aria-label="Explain ${esc(g.group)}" title="View explanation">${esc(g.group)}<span class="explain-cue" aria-hidden="true">↗</span></button>`,num(g.count),pct(g.rate),pct(g.lostRate),`<span class="good">${money(g.won)}</span>`,
-        money(g.lost)+track(100*g.lost/max)]),'sig-table')
+      sorted.map((g,i)=>{
+        const groupLabel=keys.map((dimension,index)=>{
+          const value=index?g.b:g.a
+          return isMissingFactor(dimension,value)?`<span class="sigma-missing-pill">${esc(plain(value))}</span>`:esc(plain(value))
+        }).join(' · ')
+        const missingNote=g.missing.length?`<small class="sigma-missing-note">${esc(g.missing.map(field=>field.label).join(' · '))}</small>`:''
+        const zeroNote=(count,value)=>count && (g.missing.length || value===0)?`<small class="sigma-zero-note">${num(count)} ${count===1?'bid':'bids'} recorded at $0</small>`:''
+        return [`<button class="explain-label" data-explain-row="${i}" aria-label="Explain ${esc(g.group)}" title="${g.missing.length?'View missing data details':'View explanation'}">${groupLabel}<span class="explain-cue" aria-hidden="true">↗</span>${missingNote}</button>`,num(g.count),pct(g.rate),pct(g.lostRate),`<span class="good">${money(g.won)}</span>${zeroNote(g.zeroQuotes.won,g.won)}`,money(g.lost)+zeroNote(g.zeroQuotes.lost,g.lost)+track(100*g.lost/max)]
+      }),'sig-table')
     box.querySelectorAll('[data-explain-row]').forEach(button=>{
+      const group=sorted[Number(button.dataset.explainRow)]
+      if(group.missing.length) button.closest('tr').classList.add('sigma-missing-row')
       button.onclick=()=>{
-        const group=sorted[Number(button.dataset.explainRow)]
-        explainGroup(group.group,group.rows,rows,keys.map((dimension,i)=>option(dimension)[1]+' = '+plain(i?group.b:group.a)).join(' and ')+'. '+keys.map(dimension=>definitions[dimension]).join(' '))
+        const membership=keys.map((dimension,i)=>option(dimension)[1]+' = '+plain(i?group.b:group.a)).join(' and ')+'. '+keys.map(dimension=>definitions[dimension]).join(' ')
+        explainGroup(group.group,group.rows,rows,membership,missingExplanation(group,group.missing,group.zeroQuotes))
       }
     })
     if(key) box.querySelector('[data-key="'+key+'"]').parentNode.setAttribute('aria-sort',dir===1?'ascending':'descending')
@@ -269,7 +387,7 @@ export function sigma({rows,supplements}){
   }
   function score(key){
     const groups=groupBy(rows,key).sort((a,b)=>b.lost-a.lost)
-    const recorded=groups.filter(g=>plain(g.a)!=='Not recorded')
+    const recorded=groups.filter(g=>!isMissingFactor(key,g.a))
     const featured={
       gap:['Over 10 points below'],
       scopes:['Windows'],
@@ -296,7 +414,7 @@ export function sigma({rows,supplements}){
       if(g.avgWon!=null&&g.avgLost!=null) finding+=` Average won bid was ${money(g.avgWon)} and average lost bid was ${money(g.avgLost)}.`
     }
     $('#finding').textContent=finding || option(key)[1]+' is unavailable in the current dataset.'
-    $('#score-description').innerHTML=chartNote(esc(definitions[key])+' Missing values are shown as Not recorded.')
+    $('#score-description').innerHTML=chartNote(esc(definitions[key])+' Highlighted groups have missing or unavailable factor data. Select a group to see the reason.')
     showTable('#scores',groups,rows,[key])
   }
   function selectScore(i){

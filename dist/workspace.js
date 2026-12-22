@@ -25,7 +25,7 @@ export function showExplanation(title, content) {
   dialog.scrollTop = 0
 }
 
-export function explainGroup(title, rows, portfolio, membership) {
+export function explainGroup(title, rows, portfolio, membership, additionalExplanation = '') {
   const [count, rate, wonValue, lostValue] = totals(rows)
   if (!count) {
     showExplanation(title, '<p>No projects match this group.</p>')
@@ -55,6 +55,7 @@ export function explainGroup(title, rows, portfolio, membership) {
   const largest = [...lost].sort((a,b) => b.amount-a.amount).slice(0, 10)
   showExplanation(title, `
     <p><b>Projects included.</b> ${esc(membership)}</p>
+    ${additionalExplanation}
     <div class="cohort-metrics">${metric('Total bids', num(count), `${num(won.length)} won · ${num(lost.length)} lost`)}
       ${metric('Win rate', pct(rate), `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} pp vs portfolio`)}
       ${metric('Lost value', money(lostValue), portfolioLost ? pct(lostValue / portfolioLost, 1) + ' of portfolio losses' : '')}
