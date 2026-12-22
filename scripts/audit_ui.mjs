@@ -69,7 +69,7 @@ assert(!insightsHtml.includes('NaN')&&!insightsHtml.includes('undefined'))
 assert(!/Honest limitations|LightGBM|model context|prediction accuracy|72\.39%|73\.96%/i.test(insightsHtml))
 assert(insightsHtml.includes('Large bid opportunity')&&insightsHtml.includes('Executive discussion & next steps'))
 assert(insightsHtml.includes('43.4%')&&insightsHtml.includes('44.5%')&&insightsHtml.includes('36.9%')&&insightsHtml.includes('42.0%')&&insightsHtml.includes('22.8%')&&insightsHtml.includes('445')&&insightsHtml.includes('$50.44M')&&insightsHtml.includes('$36.95M')&&insightsHtml.includes('$10.32M'))
-assert(['Field / Data Point','Current Availability','How It Helps','Suggested Next Step','Good to Have','Not in export yet','Partially filled','Needs alignment'].every(label=>insightsHtml.includes(label)))
+assert(['Field / Data Point','Historical availability','How It Helps','Suggested Next Step','Good to Have','Not in historical export','Partially filled','Needs alignment'].every(label=>insightsHtml.includes(label)))
 assert(!/Salesforce Admin|Sales Ops|Sales Operations|Project Operations|insight-action-owner|Admin should|Owner:|Operator/i.test(insightsHtml))
 assert(['Capture the primary loss reason when closing each bid.','Include customer pricing level (Green/Yellow/Red) with an effective date.','Log comparable competitor quotes alongside scope differences when available.','Confirm budget, funding status, and timeline before preparing $100K+ estimates.'].every(step=>insightsHtml.includes(step)))
 assert(insightsHtml.includes('Note: One project can carry multiple loss reasons, so dollar amounts may count the same project twice.'))
@@ -77,7 +77,7 @@ const page={innerHTML:'',querySelectorAll:()=>[]}
 const hero={innerHTML:'',querySelectorAll:()=>[]}
 globalThis.document={querySelector:selector=>selector==='#page-brief'?hero:page}
 insights(data)
-assert(hero.innerHTML.includes('From <strong>3,491</strong> bids (<strong>$125.85M</strong> quoted), here is what the data shows—and a few helpful details worth capturing next.'))
+assert(hero.innerHTML.includes('From <strong>3,491</strong> bids (<strong>$125.85M</strong> quoted), here is what the historical data shows—and a few helpful details worth capturing next.'))
 assert(hero.innerHTML.includes('3,491')&&hero.innerHTML.includes('$125.85M'))
 assert(page.innerHTML===insightsHtml)
 assert.equal(m.count,data.rows.length)
